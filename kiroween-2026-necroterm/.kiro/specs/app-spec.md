@@ -1,50 +1,50 @@
-# NecroTerm 94 — 앱 스펙
+# NecroTerm 94 — App Spec
 
-| 항목 | 값 |
+| Field | Value |
 | --- | --- |
-| 스펙 ID | KIROWEEN-1994-001 |
-| 리비전 | 3 (최종) |
-| 상태 | EXORCISED — 구현 완료 |
-| 카테고리 | Kiroween Resurrection + Costume Contest |
-| 최초 작성 | 1994-10-31 23:59 |
-| 부활 | 2026-12-02 |
+| Spec ID | KIROWEEN-1994-001 |
+| Revision | 3 (final) |
+| Status | EXORCISED — implemented |
+| Category | Kiroween Resurrection + Costume Contest |
+| First written | 1994-10-31 23:59 |
+| Resurrected | 2026-12-02 |
 
-## 1. 한 줄 정의
+## 1. One-line definition
 
-1994년에 종료된 MS-DOS 터미널을 부활시켜, 그 안에 남아 있는 유령 프로세스를 발굴하고 정화하는 CRT 터미널 워크벤치.
+A CRT terminal workbench that resurrects an MS-DOS terminal shut down in 1994 and digs out the ghost processes still running inside it.
 
-## 2. 문제 정의
+## 2. Problem
 
-레거시 코드는 삭제되지 않는다. 파일 이름만 바뀐 채 프로세스 테이블에 남아
-메모리를 붙잡고, 종료 신호를 무시하고, 30년 전 로그를 계속 기록한다.
-NecroTerm 94는 그 잔해를 "유령"이라는 인터페이스로 보이게 만들고,
-사용자가 직접 정화(exorcise)할 수 있게 한다.
+Legacy code is never deleted. It stays in the process table under a different file name,
+holding onto memory, ignoring termination signals, and still writing the same 30-year-old log.
+NecroTerm 94 turns that debris into an interface called "ghosts" and lets the
+user exorcise them by hand.
 
-## 3. 사용자 스토리
+## 3. User stories
 
-US-1  사용자로서, 터미널에 명령을 입력해 유령 프로세스 목록을 보고 싶다.
-US-2  사용자로서, 유령 하나를 골라 상태·메모리·마지막 로그를 확인하고 싶다.
-US-3  사용자로서, 정화 의식을 실행해 유령을 해방시키고 즉시 피드백을 받고 싶다.
-US-4  사용자로서, .kiro 폴더를 열어 이 앱이 어떤 스펙과 훅으로 만들어졌는지 보고 싶다.
-US-5  사용자로서, 30초 안에 16진수를 해독하는 미니 퍼즐로 봉인을 풀고 싶다.
-US-6  사용자로서, 화면 테마(인광 그린/앰버)와 CRT 효과를 내 취향대로 바꾸고 싶다.
+US-1  As a user, I want to type commands into the terminal and see the list of ghost processes.
+US-2  As a user, I want to pick one ghost and read its state, memory and last log.
+US-3  As a user, I want to run the exorcism ritual, free the ghost and get feedback right away.
+US-4  As a user, I want to open the .kiro folder and see which spec and hooks built this app.
+US-5  As a user, I want to break the seal with a mini puzzle that decodes hex within 30 seconds.
+US-6  As a user, I want to change the screen theme (phosphor green / amber) and the CRT effect to my taste.
 
-## 4. 수용 기준 (EARS)
+## 4. Acceptance criteria (EARS)
 
-AC-1  WHEN 사용자가 `help`를 입력하면 THEN 시스템은 사용 가능한 모든 명령과 한 줄 설명을 출력한다.
-AC-2  WHEN 사용자가 `ls`를 입력하면 THEN 시스템은 가상 루트와 `.kiro` 하위 구조를 트리로 보여준다.
-AC-3  WHEN 사용자가 `cat <경로>`를 입력하면 THEN 시스템은 해당 파일 내용을 원문으로 출력하고, 없는 파일이면 가장 비슷한 경로를 제안한다.
-AC-4  WHEN 사용자가 `scan`을 입력하면 THEN 시스템은 7개의 유령 프로세스를 탐지하고 1.2초 이내에 프로세스 테이블을 갱신한다.
-AC-5  WHEN 사용자가 `exorcise <pid>`를 입력하면 THEN 시스템은 정화 시퀀스를 출력하고 해당 프로세스를 EXORCISED 상태로 바꾼다.
-AC-6  WHEN 이미 해방된 pid를 다시 정화하려 하면 THEN 시스템은 "이미 해방됨"을 알리고 상태를 바꾸지 않는다.
-AC-7  WHEN 사용자가 `theme green` 또는 `theme amber`를 입력하면 THEN 시스템은 즉시 인광 색을 전환하고 선택을 저장한다.
-AC-8  WHEN 사용자가 `crt off`를 입력하면 THEN 시스템은 스캔라인·플리커·비네트를 끄고 텍스트 대비를 높인다.
-AC-9  WHEN 사용자가 퍼즐에서 정답을 맞히면 THEN 시스템은 남은 시간과 콤보에 따라 영혼 수를 가산한다.
-AC-10 WHEN 남은 시간이 0이 되면 THEN 시스템은 결과 화면을 보여주고 최고 기록을 갱신한다.
-AC-11 WHEN 사용자가 모든 유령을 해방하면 THEN 시스템은 엔딩 시퀀스를 출력한다.
-AC-12 WHEN 화면 폭이 920px 이상이면 THEN 시스템은 터미널과 작업 패널을 2열로 배치한다.
+AC-1  WHEN the user types `help` THEN the system prints every available command with a one-line description.
+AC-2  WHEN the user types `ls` THEN the system shows the virtual root and the `.kiro` subtree as a tree.
+AC-3  WHEN the user types `cat <path>` THEN the system prints that file verbatim, and for a missing file suggests the closest path.
+AC-4  WHEN the user types `scan` THEN the system detects 7 ghost processes and refreshes the process table within 1.2 seconds.
+AC-5  WHEN the user types `exorcise <pid>` THEN the system prints the exorcism sequence and sets that process to EXORCISED.
+AC-6  WHEN the user tries to exorcise an already freed pid THEN the system reports "already freed" and leaves the state unchanged.
+AC-7  WHEN the user types `theme green` or `theme amber` THEN the system switches the phosphor color immediately and saves the choice.
+AC-8  WHEN the user types `crt off` THEN the system turns off scanlines, flicker and vignette and raises text contrast.
+AC-9  WHEN the user answers a puzzle correctly THEN the system adds souls according to the time left and the combo.
+AC-10 WHEN the remaining time reaches 0 THEN the system shows the result screen and updates the best record.
+AC-11 WHEN the user frees every ghost THEN the system prints the ending sequence.
+AC-12 WHEN the screen width is 920px or more THEN the system lays out the terminal and the work panel in two columns.
 
-## 5. 화면 구조
+## 5. Screen structure
 
     +--------------------------------------------------+
     |  APP BAR   NECROTERM 94   [GRN][AMB][CRT][♪]     |
@@ -53,62 +53,62 @@ AC-12 WHEN 화면 폭이 920px 이상이면 THEN 시스템은 터미널과 작�
     |  C:\NECRO94> _            |  GHOSTS / .KIRO / HEX|
     |                           |                      |
     +---------------------------+----------------------+
-    |  TAB BAR (모바일에서만 4개 탭으로 전환)           |
+    |  TAB BAR (switches between 4 tabs on mobile only) |
     +--------------------------------------------------+
 
-모바일(세로): 한 번에 패널 하나. 하단 탭바로 전환.
-데스크톱/태블릿(가로): 터미널은 항상 왼쪽, 오른쪽은 선택된 작업 패널.
+Mobile (portrait): one panel at a time. Switch with the bottom tab bar.
+Desktop/tablet (landscape): terminal always on the left, the selected work panel on the right.
 
-## 6. 명령어 계약
+## 6. Command contract
 
-| 명령 | 인자 | 동작 | 실패 시 |
+| Command | Argument | Behavior | On failure |
 | --- | --- | --- | --- |
-| help | [명령] | 전체 명령 목록 / 특정 명령 상세 | 알 수 없는 명령 안내 |
-| ls | [경로] | 가상 파일 시스템 목록 | "no such directory" |
-| cat | <경로> | 파일 원문 출력 | 유사 경로 제안 |
-| scan | - | 유령 탐지 시퀀스 | - |
-| ps | - | 프로세스 테이블 출력 | - |
-| exorcise | <pid> | 정화 의식 실행 | pid 없음 / 이미 해방 |
-| theme | green\|amber | 인광 색 전환 | 사용법 출력 |
-| crt | on\|off | CRT 효과 토글 | 사용법 출력 |
-| sound | on\|off | 비프음 토글 | 사용법 출력 |
-| kiro | - | .kiro 스펙·스티어링·훅 요약 | - |
-| hex | - | HEX EXORCISM 패널 열기 | - |
-| clear | - | 터미널 지우기 | - |
-| reset | [--force] | 저장된 상태 초기화 | 확인 문구 출력 |
+| help | [command] | full command list / detail for one command | unknown command hint |
+| ls | [path] | virtual file system listing | "no such directory" |
+| cat | <path> | print the file verbatim | suggest a close path |
+| scan | - | ghost detection sequence | - |
+| ps | - | print the process table | - |
+| exorcise | <pid> | run the exorcism ritual | no such pid / already freed |
+| theme | green\|amber | switch the phosphor color | print usage |
+| crt | on\|off | toggle the CRT effect | print usage |
+| sound | on\|off | toggle the beep | print usage |
+| kiro | - | summary of .kiro spec, steering and hooks | - |
+| hex | - | open the HEX EXORCISM panel | - |
+| clear | - | clear the terminal | - |
+| reset | [--force] | clear saved state | print the confirmation line |
 
-## 7. 상태 모델
+## 7. State model
 
     [DORMANT] --scan--> [HAUNTED] --exorcise--> [SEALING] --1.4s--> [EXORCISED]
                             |                                          |
-                            +--(PID 4096 봉인)--> [SEALED] --souls>=3--> [EXORCISED]
+                            +--(PID 4096 sealed)--> [SEALED] --souls>=3--> [EXORCISED]
 
-- 저장 키: `necroterm94:exorcised`, `necroterm94:best`, `necroterm94:souls`, `necroterm94:theme`, `necroterm94:crt`, `necroterm94:sound`
-- 부팅 로그는 `sessionStorage`에만 기록해 재방문 시 반복하지 않는다.
-- 저장 값은 항목별로 분리한다. 배열 하나를 통째로 덮어쓰지 않는다.
+- Saved keys: `necroterm94:exorcised`, `necroterm94:best`, `necroterm94:souls`, `necroterm94:theme`, `necroterm94:crt`, `necroterm94:sound`
+- The boot log goes to `sessionStorage` only, so a revisit does not repeat it.
+- Saved values are kept per item. Never overwrite a whole array at once.
 
-## 8. 구현 태스크
+## 8. Implementation tasks
 
-- [x] T1  CRT 베젤 + 스캔라인 + 플리커 레이어
-- [x] T2  인광 그린 / 앰버 테마 토큰 전환
-- [x] T3  명령 파서 + 히스토리 + 탭 자동완성
-- [x] T4  가상 파일 시스템과 `.kiro` 뷰어
-- [x] T5  유령 프로세스 테이블 + 실시간 메모리/CPU 스파크라인
-- [x] T6  정화 시퀀스와 글리치 피드백
-- [x] T7  HEX EXORCISM 30초 퍼즐 (해독 / 주소 매칭)
-- [x] T8  모바일 탭바 + 데스크톱 2열 + safe-area 패딩
-- [x] T9  엔딩 시퀀스와 최고 기록 저장
+- [x] T1  CRT bezel + scanline + flicker layers
+- [x] T2  phosphor green / amber theme token switching
+- [x] T3  command parser + history + tab completion
+- [x] T4  virtual file system and `.kiro` viewer
+- [x] T5  ghost process table + live memory/CPU sparklines
+- [x] T6  exorcism sequence and glitch feedback
+- [x] T7  HEX EXORCISM 30-second puzzle (decode / address match)
+- [x] T8  mobile tab bar + desktop two columns + safe-area padding
+- [x] T9  ending sequence and best-score saving
 
-## 9. Kiro 사용 기록
+## 9. Kiro usage record
 
-- `.kiro/steering/theme.md` — 모든 작업에 항상 포함되는 테마·카피 규칙
-- `.kiro/specs/app-spec.md` — 이 문서. 요구사항 → 수용 기준 → 태스크 순서로 구현
-- `.kiro/hooks/exorcise-guard.json` — 유령 기록 파일이 바뀌면 스펙과 어긋나지 않았는지 에이전트에게 검사시킴
-- `.kiro/hooks/hex-seal.json` — 사용자가 수동으로 봉인 검증을 실행하는 훅
-- `.kiro/hooks/spec-sync.json` — 스펙이 바뀌면 구현 태스크 목록을 다시 대조
+- `.kiro/steering/theme.md` — theme and copy rules included in every task
+- `.kiro/specs/app-spec.md` — this document. Requirements → acceptance criteria → tasks, in that order
+- `.kiro/hooks/exorcise-guard.json` — when a ghost record file changes, has the agent check it against the spec
+- `.kiro/hooks/hex-seal.json` — a hook the user triggers by hand to verify the seal
+- `.kiro/hooks/spec-sync.json` — when the spec changes, re-check the implementation task list
 
-## 10. 하지 않은 것
+## 10. What this does not do
 
-- 외부 API 호출 없음. 모든 유령은 로컬 시뮬레이션이다.
-- 실제 프로세스를 종료하지 않는다. `exorcise`는 화면 안의 상태만 바꾼다.
-- 제출용 데모 영상은 촬영하지 않았다. 이 앱은 로컬 체험용이다.
+- No external API calls. Every ghost is a local simulation.
+- It never terminates a real process. `exorcise` only changes state inside the screen.
+- No submission demo video was shot. This app is for local play.

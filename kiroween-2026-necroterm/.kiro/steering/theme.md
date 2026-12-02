@@ -1,60 +1,60 @@
 ---
 inclusion: always
 ---
-# 테마 & 보이스 — NecroTerm 94
+# Theme & Voice — NecroTerm 94
 
-이 문서는 모든 응답과 모든 화면에 항상 적용된다. 스타일 판단이 갈릴 때는 이 문서가 이긴다.
+This document applies to every response and every screen. When a style call is close, this document wins.
 
-## 1. 색
+## 1. Color
 
-인광 그린(P1)이 기본이다. 1994년 흑백 VGA 모니터의 잔상에서 가져왔다.
+Phosphor green (P1) is the default. It comes from the afterglow of a 1994 monochrome VGA monitor.
 
-| 토큰 | 값 | 쓰임 |
+| Token | Value | Use |
 | --- | --- | --- |
-| --phosphor | #7dffa8 | 기본 텍스트 |
-| --phosphor-bright | #d8ffe6 | 강조, 프롬프트 |
-| --phosphor-dim | #2f8a58 | 보조 설명, 타임스탬프 |
-| --danger | #ff6b6b | 오류, 경고 태그 |
-| --warn | #ffd479 | 주의, 잠금 상태 |
-| --screen | #04120a | 화면 바탕 |
+| --phosphor | #7dffa8 | body text |
+| --phosphor-bright | #d8ffe6 | emphasis, prompt |
+| --phosphor-dim | #2f8a58 | secondary copy, timestamps |
+| --danger | #ff6b6b | errors, warning tags |
+| --warn | #ffd479 | caution, locked state |
+| --screen | #04120a | screen background |
 
-앰버 테마는 같은 명도로 `#ffb84d / #ffe6b3 / #8a5a1f / #1a0f00`을 쓴다.
-색은 CSS 변수로만 바꾼다. 컴포넌트에 하드코딩하지 않는다.
+The amber theme uses the same brightness steps: `#ffb84d / #ffe6b3 / #8a5a1f / #1a0f00`.
+Colors change only through CSS variables. Never hard-code them in a component.
 
-## 2. 타이포그래피
+## 2. Typography
 
-- 터미널: `JetBrains Mono`, `monospace`. 한글은 `Pretendard`로 폴백.
-- 라벨/로고: `Press Start 2P` (영문 대문자만).
-- 자간은 터미널 텍스트에 넣지 않는다. 모노 폰트의 고정폭이 이미 리듬을 만든다.
-- 본문 최대 폭은 72자. 그보다 넓어지면 읽기 리듬이 깨진다.
+- Terminal: `JetBrains Mono`, `monospace`. Hangul falls back to `Pretendard`.
+- Labels/logo: `Press Start 2P` (English capitals only).
+- No letter-spacing on terminal text. The fixed width of a mono font already sets the rhythm.
+- Body copy stops at 72 characters. Widen it and the reading rhythm breaks.
 
-## 3. CRT 규칙
+## 3. CRT rules
 
-- 스캔라인 주기 3px, 불투명도 0.18. 더 진하면 글자가 뭉개진다.
-- 플리커는 0.4% 이하. 눈에 띄면 실패다.
-- 비네트는 모서리만. 화면 중앙 80%는 건드리지 않는다.
-- CRT를 끄면 글로우와 스캔라인을 모두 제거하고 대비를 올린다. 접근성 우선.
-- 움직임을 줄이는 설정(`prefers-reduced-motion`)에서는 플리커와 글리치를 끈다.
+- Scanline period 3px, opacity 0.18. Darker and the letters smear.
+- Flicker at or below 0.4%. If it is noticeable, it fails.
+- Vignette on the corners only. Leave the middle 80% of the screen alone.
+- Turning CRT off removes glow and scanlines both and raises contrast. Accessibility first.
+- Under `prefers-reduced-motion`, turn flicker and glitch off.
 
-## 4. 카피 톤
+## 4. Copy tone
 
-1994년 시스템 메시지처럼 건조하게 쓴다.
+Write dry, the way a 1994 system message reads.
 
-- 좋은 예: `[OK] PID 0666 해방됨. 잔여 영혼 4/7.`
-- 나쁜 예: `와! 유령을 물리쳤어요! 정말 대단해요!`
-- 시스템 태그는 대문자 대괄호: `[SCAN] [SEAL] [ERR] [OK] [WARN]`
-- 설명이 필요한 곳에만 한국어 해설을 붙인다. 명령과 경로는 원문 그대로 둔다.
-- 감탄부호를 쓰지 않는다. 마침표로 끝낸다.
+- Good: `[OK] PID 0666 freed. Souls remaining 4/7.`
+- Bad: `Wow! You beat a ghost! That is amazing!`
+- System tags are uppercase in brackets: `[SCAN] [SEAL] [ERR] [OK] [WARN]`
+- Add a note only where something needs explaining. Leave commands and paths exactly as they read.
+- No exclamation marks. End with a period.
 
-## 5. 금지
+## 5. Prohibited
 
-- 브라우저 기본 대화상자(`alert`, `confirm`, `prompt`) 사용 금지. 확인이 필요하면 화면 안에서 두 단계로 처리한다.
-- 외부 CDN, 외부 폰트, 외부 이미지 금지. 파일 하나로 완결한다.
-- 자동 재생 소리 금지. 소리는 사용자가 켠 뒤에만 난다.
-- 실제 프로세스 종료, 실제 파일 삭제 금지. 모든 것은 시뮬레이션이다.
+- No browser dialogs (`alert`, `confirm`, `prompt`). When something needs confirming, do it inside the screen in two steps.
+- No external CDN, fonts or images. One file is the whole build.
+- No autoplaying sound. Sound plays only after the user turns it on.
+- No real process termination, no real file deletion. Everything is a simulation.
 
-## 6. 레이아웃
+## 6. Layout
 
-- 세로 폰: 한 번에 패널 하나, 하단 탭바, `env(safe-area-inset-bottom)` 패딩 필수.
-- 가로/데스크톱(920px 이상): 터미널 좌측 고정, 작업 패널 우측. 둘 다 독립 스크롤.
-- 모든 터치 타깃은 최소 32px 높이 (하단 탭은 44px). 10px 글자는 읽히지만 누르기 어렵다.
+- Portrait phone: one panel at a time, bottom tab bar, `env(safe-area-inset-bottom)` padding required.
+- Landscape/desktop (920px and up): terminal pinned left, work panel right. Both scroll independently.
+- Every touch target is at least 32px high (bottom tabs 44px). 10px text reads fine but is hard to hit.

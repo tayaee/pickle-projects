@@ -300,7 +300,7 @@ function __submit(cmd){
 __runFor(1500);
 var outEl = document.getElementById('out');
 __assert('boot printed lines', outEl.children.length >= 8, 'lines=' + outEl.children.length);
-__assert('boot mentions ghosts', outEl.textContent.indexOf('유령') >= 0);
+__assert('boot mentions ghosts', outEl.textContent.indexOf('ghosts remain') >= 0);
 
 __submit('help');
 __assert('help lists exorcise', outEl.textContent.indexOf('exorcise <pid>') >= 0);
@@ -312,13 +312,13 @@ __assert('ls .kiro shows specs', outEl.textContent.indexOf('specs/') >= 0);
 __submit('cat app-spec.md');
 __assert('cat resolved app-spec', outEl.textContent.indexOf('KIROWEEN-1994-001') >= 0);
 __submit('cat nope.md');
-__assert('cat unknown path errors', outEl.textContent.indexOf('파일이 없습니다') >= 0);
+__assert('cat unknown path errors', outEl.textContent.indexOf('No such file') >= 0);
 __submit('cat necroterm.exe');
 __assert('binary cat hexdumps', outEl.textContent.indexOf('|NECROTERM94') >= 0);
 __submit('ps');
 __assert('ps lists COMMAND.COM', outEl.textContent.indexOf('COMMAND.COM') >= 0);
 __submit('bogus');
-__assert('unknown command handled', outEl.textContent.indexOf('알 수 없는 명령') >= 0);
+__assert('unknown command handled', outEl.textContent.indexOf('Unknown command') >= 0);
 
 __submit('scan');
 __runFor(1600);
@@ -326,7 +326,7 @@ var list = document.getElementById('ghostList');
 __assert('ghost cards rendered', list.children.length === 7, 'cards=' + list.children.length);
 
 __submit('exorcise 4096');
-__assert('sealed ghost blocked', outEl.textContent.indexOf('봉인되어 있습니다') >= 0);
+__assert('sealed ghost blocked', outEl.textContent.indexOf('is sealed') >= 0);
 
 __submit('exorcise 0666');
 __runFor(2200);
@@ -349,7 +349,7 @@ for (var i=0;i<nodes.length;i++){ if (nodes[i].getAttribute('data-file') === '.k
 __assert('tree has theme.md', !!fileNode);
 if (fileNode){ __fire(fileNode, 'click'); }
 __assert('viewer switched file', __txt('vpath') === '.kiro/steering/theme.md', __txt('vpath'));
-__assert('theme.md rendered', viewer.textContent.indexOf('인광') >= 0);
+__assert('theme.md rendered', viewer.textContent.indexOf('phosphor') >= 0);
 
 /* chips navigate to the right panel */
 var hexChip = document.querySelector('[data-cmd="kiro"]');
@@ -401,7 +401,7 @@ __assert('sealed agent freed after hex', __txt('soulHud') === '3', 'hud=' + __tx
 var rest = ['0041','1024','1337','2048','3492'];
 for (var k=0;k<rest.length;k++){ __submit('exorcise ' + rest[k]); __runFor(2200); }
 __assert('all ghosts freed', __txt('soulHud') === '7', 'hud=' + __txt('soulHud'));
-__assert('ending printed', outEl.textContent.indexOf('잔여 유령 0') >= 0);
+__assert('ending printed', outEl.textContent.indexOf('0 ghosts remain') >= 0);
 
 /* theme + crt + sound */
 __submit('theme amber');

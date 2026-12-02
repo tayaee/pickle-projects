@@ -17,14 +17,13 @@ RelayGrid #336 · 12 moves (par 12) · 🔥4
 🟨🟩🟩🟩🟨⬜
 ```
 
-## 왜 매일 다시 오게 되는가 (Korean summary)
+## Why players come back every day
 
-- **매일 00:05 UTC에 새 퍼즐 포스트가 자동 발행**됩니다 (`devvit.json` scheduler).
-- 퍼즐은 **UTC 날짜로 결정**됩니다 — 서버와 브라우저가 완전히 같은 보드를 계산합니다.
-- **모든 퍼즐은 풀 수 있음이 보장**됩니다: 생성기가 최단 경로를 먼저 계산해 par를 정하고,
-  그 경로가 자기 자신을 지나지 않는 경우에만 보드로 채택합니다 (아래 *Engine* 참고).
-- **연속 출석(streak)**, **서브레딧 일일 리더보드**, **원탭 코멘트용 이모지 그리드**가 기본 제공됩니다.
-- 로컬 데모(`demo/index.html`)는 Reddit 앱과 **동일한 퍼즐 엔진**을 쓰는 단일 HTML 파일입니다.
+- **Automated daily post** at `00:05 UTC` via the `devvit.json` scheduler.
+- **Deterministic UTC date seeding** — server and client always compute the exact same board.
+- **Guaranteed solvable** — the generator verifies the shortest path first and accepts a board only when its par path is simple/non-revisiting (see *Engine* below).
+- **Daily streak**, **subreddit leaderboard**, and **one-tap Reddit comment emoji grid** built in.
+- **Local demo (`demo/index.html`)** uses the exact same puzzle engine as the Reddit Devvit app in a single self-contained HTML file.
 
 ## Rules
 

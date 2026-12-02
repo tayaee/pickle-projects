@@ -1,17 +1,18 @@
 # pickle-projects
 
-응모 및 데모 프로젝트 모노레포.
+Monorepo for hackathon submissions and interactive project demos.
 
-## 구조
+## Structure
 
-- 루트에는 이 `README.md`만 둔다.
-- 모든 프로젝트는 각각의 서브 디렉토리에서 독립적으로 관리한다.
-- 각 프로젝트 디렉토리에는 데모 실행을 위한 표준 스크립트(`start.sh`, `stop.sh`, `status.sh`, `restart.sh`)를 포함한다.
+- Keep only this `README.md` at the repository root.
+- Each project lives in its own subdirectory.
+- Every project subdirectory includes standardized demo control scripts: `start.sh`, `stop.sh`, `status.sh`, and `restart.sh`.
+- All source code, UI strings, comments, and documentation in this repository are written in English.
 
-## 프로젝트 목록
+## Projects
 
-| 디렉토리 | 설명 | 상태 |
+| Directory | Description | Status |
 | --- | --- | --- |
-| `kiroween-2026-necroterm/` | NecroTerm 94 — 1994 CRT 터미널 부활 로컬 데모 (Kiroween 2026 컨셉) | 로컬 데모 |
-| `codegeist-2026-contextforge/` | ContextForge — Teamwork Graph & Rovo/MCP 시뮬레이터 (Codegeist 2026 컨셉) | 로컬 데모 |
-| `reddit-2026-daily-game/` | RelayGrid — Reddit 데일리 6×6 논리 서킷 퍼즐 (Devvit Web + 로컬 데모) | Devvit 앱 + 로컬 데모 |
+| `kiroween-2026-necroterm/` | NecroTerm 94 — 1994 CRT terminal resurrection local demo (Kiroween 2026 concept) | Local demo |
+| `codegeist-2026-contextforge/` | ContextForge — Teamwork Graph & Rovo/MCP simulator (Codegeist 2026 concept) | Local demo |
+| `reddit-2026-daily-game/` | RelayGrid — Daily 6x6 logic circuit puzzle (Reddit Game of the Day, Devvit Web + local demo) | Submission-ready |

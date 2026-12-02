@@ -1,11 +1,11 @@
 <!doctype html>
-<html lang="ko" data-wide>
+<html lang="en" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#04120a">
-<title>NecroTerm 94 — 유령 터미널</title>
+<title>NecroTerm 94 — Ghost Terminal</title>
 <style>
 /* ============================================================
    NECROTERM 94 — 1994 CRT Terminal Resurrection
@@ -432,24 +432,24 @@ body.amber .hex-opt.good{background:rgba(255,184,77,.18)}
             <span class="ab-sub">C:\NECRO94</span>
           </div>
           <div class="ab-mid">
-            <span class="soul">해방 <b id="soulHud">0</b>/7</span>
+            <span class="soul">FREED <b id="soulHud">0</b>/7</span>
             <span class="clock" id="clock">--:--:--</span>
           </div>
           <div class="ab-right">
-            <button class="btn" id="btnGreen" title="인광 그린(P1)" aria-label="인광 그린 테마">GRN</button>
-            <button class="btn" id="btnAmber" title="앰버(P3)" aria-label="앰버 테마">AMB</button>
-            <button class="btn" id="btnCrt" title="스캔라인·플리커" aria-label="CRT 효과 전환">CRT</button>
-            <button class="btn" id="btnSound" title="비프음" aria-label="소리 전환">♪</button>
+            <button class="btn" id="btnGreen" title="Phosphor green (P1)" aria-label="Phosphor green theme">GRN</button>
+            <button class="btn" id="btnAmber" title="Amber (P3)" aria-label="Amber theme">AMB</button>
+            <button class="btn" id="btnCrt" title="Scanlines and flicker" aria-label="Toggle CRT effect">CRT</button>
+            <button class="btn" id="btnSound" title="Beep" aria-label="Toggle sound">♪</button>
           </div>
         </header>
 
         <main class="layout">
 
-          <section class="panel is-active" data-panel="terminal" aria-label="터미널">
+          <section class="panel is-active" data-panel="terminal" aria-label="Terminal">
             <div class="term-head">
               <span class="th-dot"></span>
               <span id="termState">GHOST DAEMON v0.94 · 640K</span>
-              <span class="th-right" id="thEnemy">유령 7</span>
+              <span class="th-right" id="thEnemy">GHOSTS 7</span>
             </div>
             <div class="term-out" id="out"></div>
             <div class="chips" id="chips">
@@ -466,32 +466,32 @@ body.amber .hex-opt.good{background:rgba(255,184,77,.18)}
               <span class="prompt">C:\NECRO94&gt;</span>
               <input id="cmd" name="cmd" type="text" autocomplete="off" autocapitalize="off"
                      autocorrect="off" spellcheck="false" enterkeyhint="send"
-                     placeholder="명령 입력 (help)" aria-label="명령 입력">
-              <button class="send" type="submit" aria-label="명령 실행">↵</button>
+                     placeholder="type a command (help)" aria-label="Command input">
+              <button class="send" type="submit" aria-label="Run command">↵</button>
             </form>
           </section>
 
           <div class="side">
 
-            <nav class="side-tabs" role="tablist" aria-label="작업 패널">
+            <nav class="side-tabs" role="tablist" aria-label="Workbench panels">
               <button class="tabbtn" role="tab" aria-selected="true" data-tab="ghosts"><span class="ico">☠</span>GHOSTS</button>
               <button class="tabbtn" role="tab" aria-selected="false" data-tab="kiro"><span class="ico">⌘</span>.KIRO</button>
               <button class="tabbtn" role="tab" aria-selected="false" data-tab="hex"><span class="ico">⌗</span>HEX</button>
             </nav>
 
-            <section class="panel" data-panel="ghosts" aria-label="유령 프로세스">
+            <section class="panel" data-panel="ghosts" aria-label="Ghost processes">
               <div class="phead">
                 <h2>GHOST DAEMON</h2>
-                <span class="pmeta" id="ghostMeta">7개 탐지</span>
+                <span class="pmeta" id="ghostMeta">7 detected</span>
               </div>
               <div class="pbody" id="ghostList"></div>
               <div class="pfoot">
-                <button class="btn wide" id="scanBtn">scan 재실행</button>
-                <button class="btn wide" id="termBtn">터미널로</button>
+                <button class="btn wide" id="scanBtn">Run scan again</button>
+                <button class="btn wide" id="termBtn">To terminal</button>
               </div>
             </section>
 
-            <section class="panel" data-panel="kiro" aria-label="Kiro 스펙">
+            <section class="panel" data-panel="kiro" aria-label="Kiro specs">
               <div class="phead">
                 <h2>.KIRO</h2>
                 <span class="pmeta">spec-driven</span>
@@ -509,31 +509,31 @@ body.amber .hex-opt.good{background:rgba(255,184,77,.18)}
               </div>
             </section>
 
-            <section class="panel" data-panel="hex" aria-label="HEX EXORCISM 퍼즐">
+            <section class="panel" data-panel="hex" aria-label="HEX EXORCISM puzzle">
               <div class="phead">
                 <h2>HEX EXORCISM</h2>
-                <span class="pmeta">최고 <b id="hexBest">0</b> 영혼</span>
+                <span class="pmeta">BEST <b id="hexBest">0</b> SOULS</span>
               </div>
               <div class="hex-body" id="hexBody">
                 <div class="hex-hud">
-                  <div><span>남은 시간</span><b id="hexTime">30.0</b></div>
-                  <div><span>해방</span><b id="hexScore">0</b></div>
-                  <div><span>콤보</span><b id="hexCombo">x1</b></div>
+                  <div><span>TIME LEFT</span><b id="hexTime">30.0</b></div>
+                  <div><span>FREED</span><b id="hexScore">0</b></div>
+                  <div><span>COMBO</span><b id="hexCombo">x1</b></div>
                 </div>
                 <div class="hex-bar" id="hexBarWrap"><i id="hexBar" style="width:100%"></i></div>
                 <div class="hex-q">
-                  <div class="hex-prompt" id="hexQ">대기 중</div>
+                  <div class="hex-prompt" id="hexQ">STANDBY</div>
                   <div class="hex-str" id="hexStr"></div>
-                  <div class="hex-hint" id="hexHint">30초 안에 16진수를 해독해 영혼을 해방하라.</div>
+                  <div class="hex-hint" id="hexHint">Decode the hex inside 30 seconds to free souls.</div>
                 </div>
                 <div class="hex-opts" id="hexOpts"></div>
                 <div class="hex-feed" id="hexFeed"></div>
                 <div class="hex-overlay show" id="hexOverlay">
                   <div class="ho-inner">
                     <div class="ho-title" id="hoTitle">HEX EXORCISM</div>
-                    <p class="ho-text" id="hoText">1994년에 봉인된 주소를 해독해 영혼을 해방하세요. 30초.</p>
+                    <p class="ho-text" id="hoText">Decode the addresses sealed in 1994 to free souls. 30 seconds.</p>
                     <div class="ho-stats" id="hoStats"></div>
-                    <button class="btn wide" id="hexStart">강신 강행</button>
+                    <button class="btn wide" id="hexStart">BEGIN RITUAL</button>
                   </div>
                 </div>
               </div>
@@ -542,11 +542,11 @@ body.amber .hex-opt.good{background:rgba(255,184,77,.18)}
           </div>
         </main>
 
-        <nav class="tabbar" role="tablist" aria-label="화면 전환">
-          <button class="tabbtn on" role="tab" aria-selected="true" data-tab="terminal"><span class="ico">▮</span>터미널</button>
-          <button class="tabbtn" role="tab" aria-selected="false" data-tab="ghosts"><span class="ico">☠</span>유령</button>
+        <nav class="tabbar" role="tablist" aria-label="Screens">
+          <button class="tabbtn on" role="tab" aria-selected="true" data-tab="terminal"><span class="ico">▮</span>TERMINAL</button>
+          <button class="tabbtn" role="tab" aria-selected="false" data-tab="ghosts"><span class="ico">☠</span>GHOSTS</button>
           <button class="tabbtn" role="tab" aria-selected="false" data-tab="kiro"><span class="ico">⌘</span>.kiro</button>
-          <button class="tabbtn" role="tab" aria-selected="false" data-tab="hex"><span class="ico">⌗</span>퍼즐</button>
+          <button class="tabbtn" role="tab" aria-selected="false" data-tab="hex"><span class="ico">⌗</span>HEX</button>
         </nav>
 
       </div>
@@ -566,7 +566,7 @@ body.amber .hex-opt.good{background:rgba(255,184,77,.18)}
 </div>
 
 <noscript>
-  <p style="padding:16px;color:#7dffa8;font-family:monospace">이 화면은 자바스크립트가 필요합니다. NECROTERM 94는 스크립트 없이 부팅되지 않습니다.</p>
+  <p style="padding:16px;color:#7dffa8;font-family:monospace">This screen requires JavaScript. NECROTERM 94 will not boot without it.</p>
 </noscript>
 
 <script>
@@ -574,7 +574,7 @@ body.amber .hex-opt.good{background:rgba(255,184,77,.18)}
 'use strict';
 
 /* ============================================================
-   0. 파일 데이터 (빌드 시 .kiro 실제 파일에서 주입됨)
+   0. File data (injected from the real .kiro files at build time)
    ============================================================ */
 /*__FILES_START__*/
 var FILE_DATA = {
@@ -586,42 +586,42 @@ var FILE_DATA = {
  "ghosts.log": {
   "path": "GHOSTS.LOG",
   "kind": "log",
-  "body": "NECROTERM 94 - GHOST DAEMON LOG\n================================\n기록 형식: 1994년 시스템 시계는 2026년을 표현하지 못한다. 연도는 수동으로 덧붙였다.\n\n1994-10-31 23:41:07  [BOOT ]  NECROTERM 94 기동. 640K 상주 프로그램 11개.\n1994-10-31 23:44:19  [WARN ]  PID 0041 COMMAND.COM 이 프롬프트를 반환하지 않는다.\n1994-10-31 23:47:55  [WARN ]  PID 0666 DOOM.EXE 에 TERM 신호 3회 무시됨.\n1994-10-31 23:52:02  [ERR  ]  PID 1024 TSR_GHOST.SYS 자기 복제 시작. 메모리 4K 손실.\n1994-10-31 23:56:30  [ERR  ]  PID 1337 MODEM.INIT 회선을 끊지 않는다. 2400bps 유지.\n1994-10-31 23:59:59  [FATAL]  시스템 종료 실패. 전원 차단.  이후 기록 없음.\n2026-12-02 00:00:00  [BOOT ]  NECROTERM 94 재기동. 32년 만의 부팅.\n2026-12-02 00:00:01  [WARN ]  프로세스 테이블에 유령 7개 탐지. 모두 종료 신호에 응답하지 않음.\n2026-12-02 00:00:02  [INFO ]  정화 명령은 exorcise <pid> 이다. 실제 프로세스는 종료되지 않는다.\n2026-12-02 00:00:03  [INFO ]  PID 4096 KIRO_SPECS.AGENT 는 봉인 상태. HEX EXORCISM 영혼 3개가 필요하다."
+  "body": "NECROTERM 94 - GHOST DAEMON LOG\n================================\nLOG FORMAT: the 1994 system clock cannot represent 2026. The year is appended by hand.\n\n1994-10-31 23:41:07  [BOOT ]  NECROTERM 94 up. 11 resident programs in 640K.\n1994-10-31 23:44:19  [WARN ]  PID 0041 COMMAND.COM will not return the prompt.\n1994-10-31 23:47:55  [WARN ]  PID 0666 DOOM.EXE ignored TERM 3 times.\n1994-10-31 23:52:02  [ERR  ]  PID 1024 TSR_GHOST.SYS began replicating itself. 4K lost.\n1994-10-31 23:56:30  [ERR  ]  PID 1337 MODEM.INIT will not drop the line. Holding 2400bps.\n1994-10-31 23:59:59  [FATAL]  System shutdown failed. Power cut. No entries after this.\n2026-12-02 00:00:00  [BOOT ]  NECROTERM 94 restarted. First boot in 32 years.\n2026-12-02 00:00:01  [WARN ]  7 ghosts found in the process table. None answer a termination signal.\n2026-12-02 00:00:02  [INFO ]  The purge command is exorcise <pid>. No real process is terminated.\n2026-12-02 00:00:03  [INFO ]  PID 4096 KIRO_SPECS.AGENT is sealed. It needs 3 HEX EXORCISM souls."
  },
  "readme.txt": {
   "path": "README.TXT",
   "kind": "text",
-  "body": " __   _  ___  ___  ___  ___  _____ ___  ___\n|  \\ | || __|/ __|| _ \\/ _ \\|_   _| __|| _ \\\n| |\\|| || _|| (__ |   / (_) | | | | _| |   /\n|_| \\__||___|\\___||_|_\\\\___/  |_| |___||_|_\\\n\n         9 4   -   R E S U R R E C T E D\n\nNECROTERM 94\n------------\n1994년에 전원이 꺼진 터미널을 부활시킨 워크벤치.\n프로세스 테이블에 남은 유령 7개를 찾아 정화한다.\n\n시작하기\n  help            사용 가능한 명령 보기\n  scan            유령 탐지\n  exorcise 0666   PID 0666 정화\n  hex             30초 퍼즐 시작\n  kiro            .kiro 스펙/스티어링/훅 열기\n\n주의\n  이 앱은 시뮬레이션이다. 실제 프로세스를 종료하지 않는다.\n  저장된 상태를 지우려면: reset  (한 번 더 확인)\n\n(C) 1994 RESURRECTION UNIT / 2026 로컬 체험판"
+  "body": " __   _  ___  ___  ___  ___  _____ ___  ___\n|  \\ | || __|/ __|| _ \\/ _ \\|_   _| __|| _ \\\n| |\\|| || _|| (__ |   / (_) | | | | _| |   /\n|_| \\__||___|\\___||_|_\\\\___/  |_| |___||_|_\\\n\n         9 4   -   R E S U R R E C T E D\n\nNECROTERM 94\n------------\nA workbench that resurrects a terminal powered down in 1994.\nFind the seven ghosts left in the process table and exorcise them.\n\nGETTING STARTED\n  help            List the available commands\n  scan            Detect ghosts\n  exorcise 0666   Exorcise PID 0666\n  hex             Start the 30-second puzzle\n  kiro            Open the .kiro specs / steering / hooks\n\nNOTES\n  This app is a simulation. It does not terminate real processes.\n  To clear saved state: reset  (it asks once more)\n\n(C) 1994 RESURRECTION UNIT / 2026 LOCAL DEMO BUILD"
  },
  ".kiro/readme.md": {
   "path": ".kiro/README.md",
   "kind": "text",
-  "body": "# .kiro/\n\n이 폴더는 Kiroween 2026 (Resurrection + Costume Contest) 제출 구조를 그대로 흉내 낸 것입니다.\n앱 안의 `KIRO` 탭에서 이 파일들을 그대로 열어볼 수 있습니다.\n\n## 구성\n\n    .kiro/\n    |-- specs/\n    |   `-- app-spec.md        요구사항, 수용 기준, 태스크\n    |-- steering/\n    |   `-- theme.md           모든 작업에 항상 포함되는 테마 규칙\n    `-- hooks/\n        |-- exorcise-guard.json  유령 기록이 바뀌면 스펙과 대조 (fileEdited)\n        |-- hex-seal.json        사용자가 수동으로 봉인 검증 (userTriggered)\n        `-- spec-sync.json       스펙 변경 시 구현 태스크 대조 (fileEdited)\n\n## 흐름\n\n1. `steering/theme.md`가 항상 컨텍스트에 포함되어 색·카피·금지 규칙을 고정한다.\n2. `specs/app-spec.md`의 수용 기준(AC-1 ~ AC-12)이 구현의 판정 기준이 된다.\n3. 훅이 파일 변경을 감지해 에이전트에게 검사를 요청한다.\n4. 구현이 끝나면 8장 태스크 체크리스트를 갱신한다.\n\n## 참고\n\n- 이 앱은 시뮬레이션입니다. 어떤 명령도 실제 프로세스를 종료하지 않습니다.\n- 외부 네트워크를 쓰지 않습니다. 파일 하나로 완결됩니다."
+  "body": "# .kiro/\n\nThis folder mirrors the structure of a Kiroween 2026 (Resurrection + Costume Contest) submission.\nThe `KIRO` tab inside the app opens these files exactly as they sit on disk.\n\n## Layout\n\n    .kiro/\n    |-- specs/\n    |   `-- app-spec.md        requirements, acceptance criteria, tasks\n    |-- steering/\n    |   `-- theme.md           theme rules included in every task\n    `-- hooks/\n        |-- exorcise-guard.json  checks ghost records against the spec (fileEdited)\n        |-- hex-seal.json        manual seal verification (userTriggered)\n        `-- spec-sync.json       checks tasks against spec changes (fileEdited)\n\n## Flow\n\n1. `steering/theme.md` is always in context and pins the color, copy and prohibition rules.\n2. The acceptance criteria in `specs/app-spec.md` (AC-1 to AC-12) decide whether the implementation passes.\n3. Hooks watch for file changes and ask the agent to check them.\n4. When the work is done, the task checklist in section 8 is updated.\n\n## Notes\n\n- This app is a simulation. No command terminates a real process.\n- It uses no external network. A single file is the whole build."
  },
  ".kiro/specs/app-spec.md": {
   "path": ".kiro/specs/app-spec.md",
   "kind": "spec",
-  "body": "# NecroTerm 94 — 앱 스펙\n\n| 항목 | 값 |\n| --- | --- |\n| 스펙 ID | KIROWEEN-1994-001 |\n| 리비전 | 3 (최종) |\n| 상태 | EXORCISED — 구현 완료 |\n| 카테고리 | Kiroween Resurrection + Costume Contest |\n| 최초 작성 | 1994-10-31 23:59 |\n| 부활 | 2026-12-02 |\n\n## 1. 한 줄 정의\n\n1994년에 종료된 MS-DOS 터미널을 부활시켜, 그 안에 남아 있는 유령 프로세스를 발굴하고 정화하는 CRT 터미널 워크벤치.\n\n## 2. 문제 정의\n\n레거시 코드는 삭제되지 않는다. 파일 이름만 바뀐 채 프로세스 테이블에 남아\n메모리를 붙잡고, 종료 신호를 무시하고, 30년 전 로그를 계속 기록한다.\nNecroTerm 94는 그 잔해를 \"유령\"이라는 인터페이스로 보이게 만들고,\n사용자가 직접 정화(exorcise)할 수 있게 한다.\n\n## 3. 사용자 스토리\n\nUS-1  사용자로서, 터미널에 명령을 입력해 유령 프로세스 목록을 보고 싶다.\nUS-2  사용자로서, 유령 하나를 골라 상태·메모리·마지막 로그를 확인하고 싶다.\nUS-3  사용자로서, 정화 의식을 실행해 유령을 해방시키고 즉시 피드백을 받고 싶다.\nUS-4  사용자로서, .kiro 폴더를 열어 이 앱이 어떤 스펙과 훅으로 만들어졌는지 보고 싶다.\nUS-5  사용자로서, 30초 안에 16진수를 해독하는 미니 퍼즐로 봉인을 풀고 싶다.\nUS-6  사용자로서, 화면 테마(인광 그린/앰버)와 CRT 효과를 내 취향대로 바꾸고 싶다.\n\n## 4. 수용 기준 (EARS)\n\nAC-1  WHEN 사용자가 `help`를 입력하면 THEN 시스템은 사용 가능한 모든 명령과 한 줄 설명을 출력한다.\nAC-2  WHEN 사용자가 `ls`를 입력하면 THEN 시스템은 가상 루트와 `.kiro` 하위 구조를 트리로 보여준다.\nAC-3  WHEN 사용자가 `cat <경로>`를 입력하면 THEN 시스템은 해당 파일 내용을 원문으로 출력하고, 없는 파일이면 가장 비슷한 경로를 제안한다.\nAC-4  WHEN 사용자가 `scan`을 입력하면 THEN 시스템은 7개의 유령 프로세스를 탐지하고 1.2초 이내에 프로세스 테이블을 갱신한다.\nAC-5  WHEN 사용자가 `exorcise <pid>`를 입력하면 THEN 시스템은 정화 시퀀스를 출력하고 해당 프로세스를 EXORCISED 상태로 바꾼다.\nAC-6  WHEN 이미 해방된 pid를 다시 정화하려 하면 THEN 시스템은 \"이미 해방됨\"을 알리고 상태를 바꾸지 않는다.\nAC-7  WHEN 사용자가 `theme green` 또는 `theme amber`를 입력하면 THEN 시스템은 즉시 인광 색을 전환하고 선택을 저장한다.\nAC-8  WHEN 사용자가 `crt off`를 입력하면 THEN 시스템은 스캔라인·플리커·비네트를 끄고 텍스트 대비를 높인다.\nAC-9  WHEN 사용자가 퍼즐에서 정답을 맞히면 THEN 시스템은 남은 시간과 콤보에 따라 영혼 수를 가산한다.\nAC-10 WHEN 남은 시간이 0이 되면 THEN 시스템은 결과 화면을 보여주고 최고 기록을 갱신한다.\nAC-11 WHEN 사용자가 모든 유령을 해방하면 THEN 시스템은 엔딩 시퀀스를 출력한다.\nAC-12 WHEN 화면 폭이 920px 이상이면 THEN 시스템은 터미널과 작업 패널을 2열로 배치한다.\n\n## 5. 화면 구조\n\n    +--------------------------------------------------+\n    |  APP BAR   NECROTERM 94   [GRN][AMB][CRT][♪]     |\n    +---------------------------+----------------------+\n    |  TERMINAL                 |  WORKBENCH           |\n    |  C:\\NECRO94> _            |  GHOSTS / .KIRO / HEX|\n    |                           |                      |\n    +---------------------------+----------------------+\n    |  TAB BAR (모바일에서만 4개 탭으로 전환)           |\n    +--------------------------------------------------+\n\n모바일(세로): 한 번에 패널 하나. 하단 탭바로 전환.\n데스크톱/태블릿(가로): 터미널은 항상 왼쪽, 오른쪽은 선택된 작업 패널.\n\n## 6. 명령어 계약\n\n| 명령 | 인자 | 동작 | 실패 시 |\n| --- | --- | --- | --- |\n| help | [명령] | 전체 명령 목록 / 특정 명령 상세 | 알 수 없는 명령 안내 |\n| ls | [경로] | 가상 파일 시스템 목록 | \"no such directory\" |\n| cat | <경로> | 파일 원문 출력 | 유사 경로 제안 |\n| scan | - | 유령 탐지 시퀀스 | - |\n| ps | - | 프로세스 테이블 출력 | - |\n| exorcise | <pid> | 정화 의식 실행 | pid 없음 / 이미 해방 |\n| theme | green\\|amber | 인광 색 전환 | 사용법 출력 |\n| crt | on\\|off | CRT 효과 토글 | 사용법 출력 |\n| sound | on\\|off | 비프음 토글 | 사용법 출력 |\n| kiro | - | .kiro 스펙·스티어링·훅 요약 | - |\n| hex | - | HEX EXORCISM 패널 열기 | - |\n| clear | - | 터미널 지우기 | - |\n| reset | [--force] | 저장된 상태 초기화 | 확인 문구 출력 |\n\n## 7. 상태 모델\n\n    [DORMANT] --scan--> [HAUNTED] --exorcise--> [SEALING] --1.4s--> [EXORCISED]\n                            |                                          |\n                            +--(PID 4096 봉인)--> [SEALED] --souls>=3--> [EXORCISED]\n\n- 저장 키: `necroterm94:exorcised`, `necroterm94:best`, `necroterm94:souls`, `necroterm94:theme`, `necroterm94:crt`, `necroterm94:sound`\n- 부팅 로그는 `sessionStorage`에만 기록해 재방문 시 반복하지 않는다.\n- 저장 값은 항목별로 분리한다. 배열 하나를 통째로 덮어쓰지 않는다.\n\n## 8. 구현 태스크\n\n- [x] T1  CRT 베젤 + 스캔라인 + 플리커 레이어\n- [x] T2  인광 그린 / 앰버 테마 토큰 전환\n- [x] T3  명령 파서 + 히스토리 + 탭 자동완성\n- [x] T4  가상 파일 시스템과 `.kiro` 뷰어\n- [x] T5  유령 프로세스 테이블 + 실시간 메모리/CPU 스파크라인\n- [x] T6  정화 시퀀스와 글리치 피드백\n- [x] T7  HEX EXORCISM 30초 퍼즐 (해독 / 주소 매칭)\n- [x] T8  모바일 탭바 + 데스크톱 2열 + safe-area 패딩\n- [x] T9  엔딩 시퀀스와 최고 기록 저장\n\n## 9. Kiro 사용 기록\n\n- `.kiro/steering/theme.md` — 모든 작업에 항상 포함되는 테마·카피 규칙\n- `.kiro/specs/app-spec.md` — 이 문서. 요구사항 → 수용 기준 → 태스크 순서로 구현\n- `.kiro/hooks/exorcise-guard.json` — 유령 기록 파일이 바뀌면 스펙과 어긋나지 않았는지 에이전트에게 검사시킴\n- `.kiro/hooks/hex-seal.json` — 사용자가 수동으로 봉인 검증을 실행하는 훅\n- `.kiro/hooks/spec-sync.json` — 스펙이 바뀌면 구현 태스크 목록을 다시 대조\n\n## 10. 하지 않은 것\n\n- 외부 API 호출 없음. 모든 유령은 로컬 시뮬레이션이다.\n- 실제 프로세스를 종료하지 않는다. `exorcise`는 화면 안의 상태만 바꾼다.\n- 제출용 데모 영상은 촬영하지 않았다. 이 앱은 로컬 체험용이다."
+  "body": "# NecroTerm 94 — App Spec\n\n| Field | Value |\n| --- | --- |\n| Spec ID | KIROWEEN-1994-001 |\n| Revision | 3 (final) |\n| Status | EXORCISED — implemented |\n| Category | Kiroween Resurrection + Costume Contest |\n| First written | 1994-10-31 23:59 |\n| Resurrected | 2026-12-02 |\n\n## 1. One-line definition\n\nA CRT terminal workbench that resurrects an MS-DOS terminal shut down in 1994 and digs out the ghost processes still running inside it.\n\n## 2. Problem\n\nLegacy code is never deleted. It stays in the process table under a different file name,\nholding onto memory, ignoring termination signals, and still writing the same 30-year-old log.\nNecroTerm 94 turns that debris into an interface called \"ghosts\" and lets the\nuser exorcise them by hand.\n\n## 3. User stories\n\nUS-1  As a user, I want to type commands into the terminal and see the list of ghost processes.\nUS-2  As a user, I want to pick one ghost and read its state, memory and last log.\nUS-3  As a user, I want to run the exorcism ritual, free the ghost and get feedback right away.\nUS-4  As a user, I want to open the .kiro folder and see which spec and hooks built this app.\nUS-5  As a user, I want to break the seal with a mini puzzle that decodes hex within 30 seconds.\nUS-6  As a user, I want to change the screen theme (phosphor green / amber) and the CRT effect to my taste.\n\n## 4. Acceptance criteria (EARS)\n\nAC-1  WHEN the user types `help` THEN the system prints every available command with a one-line description.\nAC-2  WHEN the user types `ls` THEN the system shows the virtual root and the `.kiro` subtree as a tree.\nAC-3  WHEN the user types `cat <path>` THEN the system prints that file verbatim, and for a missing file suggests the closest path.\nAC-4  WHEN the user types `scan` THEN the system detects 7 ghost processes and refreshes the process table within 1.2 seconds.\nAC-5  WHEN the user types `exorcise <pid>` THEN the system prints the exorcism sequence and sets that process to EXORCISED.\nAC-6  WHEN the user tries to exorcise an already freed pid THEN the system reports \"already freed\" and leaves the state unchanged.\nAC-7  WHEN the user types `theme green` or `theme amber` THEN the system switches the phosphor color immediately and saves the choice.\nAC-8  WHEN the user types `crt off` THEN the system turns off scanlines, flicker and vignette and raises text contrast.\nAC-9  WHEN the user answers a puzzle correctly THEN the system adds souls according to the time left and the combo.\nAC-10 WHEN the remaining time reaches 0 THEN the system shows the result screen and updates the best record.\nAC-11 WHEN the user frees every ghost THEN the system prints the ending sequence.\nAC-12 WHEN the screen width is 920px or more THEN the system lays out the terminal and the work panel in two columns.\n\n## 5. Screen structure\n\n    +--------------------------------------------------+\n    |  APP BAR   NECROTERM 94   [GRN][AMB][CRT][♪]     |\n    +---------------------------+----------------------+\n    |  TERMINAL                 |  WORKBENCH           |\n    |  C:\\NECRO94> _            |  GHOSTS / .KIRO / HEX|\n    |                           |                      |\n    +---------------------------+----------------------+\n    |  TAB BAR (switches between 4 tabs on mobile only) |\n    +--------------------------------------------------+\n\nMobile (portrait): one panel at a time. Switch with the bottom tab bar.\nDesktop/tablet (landscape): terminal always on the left, the selected work panel on the right.\n\n## 6. Command contract\n\n| Command | Argument | Behavior | On failure |\n| --- | --- | --- | --- |\n| help | [command] | full command list / detail for one command | unknown command hint |\n| ls | [path] | virtual file system listing | \"no such directory\" |\n| cat | <path> | print the file verbatim | suggest a close path |\n| scan | - | ghost detection sequence | - |\n| ps | - | print the process table | - |\n| exorcise | <pid> | run the exorcism ritual | no such pid / already freed |\n| theme | green\\|amber | switch the phosphor color | print usage |\n| crt | on\\|off | toggle the CRT effect | print usage |\n| sound | on\\|off | toggle the beep | print usage |\n| kiro | - | summary of .kiro spec, steering and hooks | - |\n| hex | - | open the HEX EXORCISM panel | - |\n| clear | - | clear the terminal | - |\n| reset | [--force] | clear saved state | print the confirmation line |\n\n## 7. State model\n\n    [DORMANT] --scan--> [HAUNTED] --exorcise--> [SEALING] --1.4s--> [EXORCISED]\n                            |                                          |\n                            +--(PID 4096 sealed)--> [SEALED] --souls>=3--> [EXORCISED]\n\n- Saved keys: `necroterm94:exorcised`, `necroterm94:best`, `necroterm94:souls`, `necroterm94:theme`, `necroterm94:crt`, `necroterm94:sound`\n- The boot log goes to `sessionStorage` only, so a revisit does not repeat it.\n- Saved values are kept per item. Never overwrite a whole array at once.\n\n## 8. Implementation tasks\n\n- [x] T1  CRT bezel + scanline + flicker layers\n- [x] T2  phosphor green / amber theme token switching\n- [x] T3  command parser + history + tab completion\n- [x] T4  virtual file system and `.kiro` viewer\n- [x] T5  ghost process table + live memory/CPU sparklines\n- [x] T6  exorcism sequence and glitch feedback\n- [x] T7  HEX EXORCISM 30-second puzzle (decode / address match)\n- [x] T8  mobile tab bar + desktop two columns + safe-area padding\n- [x] T9  ending sequence and best-score saving\n\n## 9. Kiro usage record\n\n- `.kiro/steering/theme.md` — theme and copy rules included in every task\n- `.kiro/specs/app-spec.md` — this document. Requirements → acceptance criteria → tasks, in that order\n- `.kiro/hooks/exorcise-guard.json` — when a ghost record file changes, has the agent check it against the spec\n- `.kiro/hooks/hex-seal.json` — a hook the user triggers by hand to verify the seal\n- `.kiro/hooks/spec-sync.json` — when the spec changes, re-check the implementation task list\n\n## 10. What this does not do\n\n- No external API calls. Every ghost is a local simulation.\n- It never terminates a real process. `exorcise` only changes state inside the screen.\n- No submission demo video was shot. This app is for local play."
  },
  ".kiro/steering/theme.md": {
   "path": ".kiro/steering/theme.md",
   "kind": "steering",
-  "body": "---\ninclusion: always\n---\n# 테마 & 보이스 — NecroTerm 94\n\n이 문서는 모든 응답과 모든 화면에 항상 적용된다. 스타일 판단이 갈릴 때는 이 문서가 이긴다.\n\n## 1. 색\n\n인광 그린(P1)이 기본이다. 1994년 흑백 VGA 모니터의 잔상에서 가져왔다.\n\n| 토큰 | 값 | 쓰임 |\n| --- | --- | --- |\n| --phosphor | #7dffa8 | 기본 텍스트 |\n| --phosphor-bright | #d8ffe6 | 강조, 프롬프트 |\n| --phosphor-dim | #2f8a58 | 보조 설명, 타임스탬프 |\n| --danger | #ff6b6b | 오류, 경고 태그 |\n| --warn | #ffd479 | 주의, 잠금 상태 |\n| --screen | #04120a | 화면 바탕 |\n\n앰버 테마는 같은 명도로 `#ffb84d / #ffe6b3 / #8a5a1f / #1a0f00`을 쓴다.\n색은 CSS 변수로만 바꾼다. 컴포넌트에 하드코딩하지 않는다.\n\n## 2. 타이포그래피\n\n- 터미널: `JetBrains Mono`, `monospace`. 한글은 `Pretendard`로 폴백.\n- 라벨/로고: `Press Start 2P` (영문 대문자만).\n- 자간은 터미널 텍스트에 넣지 않는다. 모노 폰트의 고정폭이 이미 리듬을 만든다.\n- 본문 최대 폭은 72자. 그보다 넓어지면 읽기 리듬이 깨진다.\n\n## 3. CRT 규칙\n\n- 스캔라인 주기 3px, 불투명도 0.18. 더 진하면 글자가 뭉개진다.\n- 플리커는 0.4% 이하. 눈에 띄면 실패다.\n- 비네트는 모서리만. 화면 중앙 80%는 건드리지 않는다.\n- CRT를 끄면 글로우와 스캔라인을 모두 제거하고 대비를 올린다. 접근성 우선.\n- 움직임을 줄이는 설정(`prefers-reduced-motion`)에서는 플리커와 글리치를 끈다.\n\n## 4. 카피 톤\n\n1994년 시스템 메시지처럼 건조하게 쓴다.\n\n- 좋은 예: `[OK] PID 0666 해방됨. 잔여 영혼 4/7.`\n- 나쁜 예: `와! 유령을 물리쳤어요! 정말 대단해요!`\n- 시스템 태그는 대문자 대괄호: `[SCAN] [SEAL] [ERR] [OK] [WARN]`\n- 설명이 필요한 곳에만 한국어 해설을 붙인다. 명령과 경로는 원문 그대로 둔다.\n- 감탄부호를 쓰지 않는다. 마침표로 끝낸다.\n\n## 5. 금지\n\n- 브라우저 기본 대화상자(`alert`, `confirm`, `prompt`) 사용 금지. 확인이 필요하면 화면 안에서 두 단계로 처리한다.\n- 외부 CDN, 외부 폰트, 외부 이미지 금지. 파일 하나로 완결한다.\n- 자동 재생 소리 금지. 소리는 사용자가 켠 뒤에만 난다.\n- 실제 프로세스 종료, 실제 파일 삭제 금지. 모든 것은 시뮬레이션이다.\n\n## 6. 레이아웃\n\n- 세로 폰: 한 번에 패널 하나, 하단 탭바, `env(safe-area-inset-bottom)` 패딩 필수.\n- 가로/데스크톱(920px 이상): 터미널 좌측 고정, 작업 패널 우측. 둘 다 독립 스크롤.\n- 모든 터치 타깃은 최소 32px 높이 (하단 탭은 44px). 10px 글자는 읽히지만 누르기 어렵다."
+  "body": "---\ninclusion: always\n---\n# Theme & Voice — NecroTerm 94\n\nThis document applies to every response and every screen. When a style call is close, this document wins.\n\n## 1. Color\n\nPhosphor green (P1) is the default. It comes from the afterglow of a 1994 monochrome VGA monitor.\n\n| Token | Value | Use |\n| --- | --- | --- |\n| --phosphor | #7dffa8 | body text |\n| --phosphor-bright | #d8ffe6 | emphasis, prompt |\n| --phosphor-dim | #2f8a58 | secondary copy, timestamps |\n| --danger | #ff6b6b | errors, warning tags |\n| --warn | #ffd479 | caution, locked state |\n| --screen | #04120a | screen background |\n\nThe amber theme uses the same brightness steps: `#ffb84d / #ffe6b3 / #8a5a1f / #1a0f00`.\nColors change only through CSS variables. Never hard-code them in a component.\n\n## 2. Typography\n\n- Terminal: `JetBrains Mono`, `monospace`. Hangul falls back to `Pretendard`.\n- Labels/logo: `Press Start 2P` (English capitals only).\n- No letter-spacing on terminal text. The fixed width of a mono font already sets the rhythm.\n- Body copy stops at 72 characters. Widen it and the reading rhythm breaks.\n\n## 3. CRT rules\n\n- Scanline period 3px, opacity 0.18. Darker and the letters smear.\n- Flicker at or below 0.4%. If it is noticeable, it fails.\n- Vignette on the corners only. Leave the middle 80% of the screen alone.\n- Turning CRT off removes glow and scanlines both and raises contrast. Accessibility first.\n- Under `prefers-reduced-motion`, turn flicker and glitch off.\n\n## 4. Copy tone\n\nWrite dry, the way a 1994 system message reads.\n\n- Good: `[OK] PID 0666 freed. Souls remaining 4/7.`\n- Bad: `Wow! You beat a ghost! That is amazing!`\n- System tags are uppercase in brackets: `[SCAN] [SEAL] [ERR] [OK] [WARN]`\n- Add a note only where something needs explaining. Leave commands and paths exactly as they read.\n- No exclamation marks. End with a period.\n\n## 5. Prohibited\n\n- No browser dialogs (`alert`, `confirm`, `prompt`). When something needs confirming, do it inside the screen in two steps.\n- No external CDN, fonts or images. One file is the whole build.\n- No autoplaying sound. Sound plays only after the user turns it on.\n- No real process termination, no real file deletion. Everything is a simulation.\n\n## 6. Layout\n\n- Portrait phone: one panel at a time, bottom tab bar, `env(safe-area-inset-bottom)` padding required.\n- Landscape/desktop (920px and up): terminal pinned left, work panel right. Both scroll independently.\n- Every touch target is at least 32px high (bottom tabs 44px). 10px text reads fine but is hard to hit."
  },
  ".kiro/hooks/exorcise-guard.json": {
   "path": ".kiro/hooks/exorcise-guard.json",
   "kind": "hook",
-  "body": "{\n  \"name\": \"Exorcise Guard\",\n  \"version\": \"1\",\n  \"description\": \"유령 기록이 바뀌면 스펙의 상태 모델과 어긋나지 않았는지 검사한다.\",\n  \"when\": {\n    \"type\": \"fileEdited\",\n    \"patterns\": [\"ghosts/*.json\", \"src/ghosts/**\"]\n  },\n  \"then\": {\n    \"type\": \"askAgent\",\n    \"prompt\": \"ghosts/*.json 이 수정되었다. .kiro/specs/app-spec.md 의 7장 상태 모델(HAUNTED -> SEALING -> EXORCISED)과 비교해, 새로 추가되거나 빠진 상태 전이가 있는지 확인하고, 있으면 스펙 갱신안을 diff로 제안해라. 실제 프로세스를 종료하는 코드는 어떤 경우에도 추가하지 마라.\"\n  }\n}"
+  "body": "{\n  \"name\": \"Exorcise Guard\",\n  \"version\": \"1\",\n  \"description\": \"Checks that changes to the ghost records still match the state model in the spec.\",\n  \"when\": {\n    \"type\": \"fileEdited\",\n    \"patterns\": [\"ghosts/*.json\", \"src/ghosts/**\"]\n  },\n  \"then\": {\n    \"type\": \"askAgent\",\n    \"prompt\": \"ghosts/*.json has been edited. Compare it with the state model in section 7 of .kiro/specs/app-spec.md (HAUNTED -> SEALING -> EXORCISED) and report any state transition that was added or dropped. If there is one, propose a spec update as a diff. Never add code that terminates a real process, under any circumstances.\"\n  }\n}"
  },
  ".kiro/hooks/hex-seal.json": {
   "path": ".kiro/hooks/hex-seal.json",
   "kind": "hook",
-  "body": "{\n  \"name\": \"Hex Seal\",\n  \"version\": \"1\",\n  \"description\": \"사용자가 수동으로 호출하는 봉인 검증. HEX EXORCISM 점수와 봉인된 PID를 대조한다.\",\n  \"when\": {\n    \"type\": \"userTriggered\"\n  },\n  \"then\": {\n    \"type\": \"askAgent\",\n    \"prompt\": \"저장된 영혼 수(necroterm94:souls)를 읽고, PID 4096 봉인 해제 조건(영혼 3개 이상)을 만족하는지 보고해라. 만족하면 봉인 해제 명령을 대화에 제시하고, 부족하면 남은 개수를 한 줄로 알려라.\"\n  }\n}"
+  "body": "{\n  \"name\": \"Hex Seal\",\n  \"version\": \"1\",\n  \"description\": \"Seal verification the user triggers by hand. Compares the HEX EXORCISM score with the sealed PID.\",\n  \"when\": {\n    \"type\": \"userTriggered\"\n  },\n  \"then\": {\n    \"type\": \"askAgent\",\n    \"prompt\": \"Read the saved soul count (necroterm94:souls) and report whether the release condition for PID 4096 (3 souls or more) is met. If it is, offer the unseal command in the conversation; if it is not, say in one line how many are still missing.\"\n  }\n}"
  },
  ".kiro/hooks/spec-sync.json": {
   "path": ".kiro/hooks/spec-sync.json",
   "kind": "hook",
-  "body": "{\n  \"name\": \"Spec Sync\",\n  \"version\": \"1\",\n  \"description\": \"스펙 문서가 바뀌면 구현 태스크 목록과 화면 코드를 대조한다.\",\n  \"when\": {\n    \"type\": \"fileEdited\",\n    \"patterns\": [\".kiro/specs/**/*.md\", \".kiro/steering/**/*.md\"]\n  },\n  \"then\": {\n    \"type\": \"askAgent\",\n    \"prompt\": \"스펙 또는 스티어링 문서가 수정되었다. app-spec.md 8장의 태스크 체크리스트와 index.html 의 실제 구현을 대조해, 스펙에만 있고 구현에 없는 항목을 찾아라. 발견한 항목은 파일과 줄 번호를 붙여 보고하고, 스펙이 틀렸다면 스펙 쪽 수정안을 먼저 제안해라.\"\n  }\n}"
+  "body": "{\n  \"name\": \"Spec Sync\",\n  \"version\": \"1\",\n  \"description\": \"Checks the implementation task list and the screen code against changes to the spec documents.\",\n  \"when\": {\n    \"type\": \"fileEdited\",\n    \"patterns\": [\".kiro/specs/**/*.md\", \".kiro/steering/**/*.md\"]\n  },\n  \"then\": {\n    \"type\": \"askAgent\",\n    \"prompt\": \"The spec or steering document has been edited. Compare the task checklist in section 8 of app-spec.md with what index.html actually implements, and find items that exist in the spec but not in the code. Report each one with its file and line number, and if the spec is the one that is wrong, propose the spec fix first.\"\n  }\n}"
  }
 };
 /*__FILES_END__*/
@@ -634,7 +634,7 @@ var FILES = {};
 })();
 
 /* ============================================================
-   1. 상태
+   1. State
    ============================================================ */
 var PFX = 'necroterm94:';
 
@@ -668,37 +668,37 @@ var S = {
 };
 
 /* ============================================================
-   2. 유령 프로세스
+   2. Ghost processes
    ============================================================ */
 var GHOSTS = [
-  { pid:'0041', name:'COMMAND.COM', ghost:'1994년의 마지막 관리자',
-    cause:'프롬프트를 반환하지 않음', mem:'640K', base:6, since:'1994-10-31 23:41',
-    log:['> whoami','SYSOP','> exit','명령을 찾을 수 없습니다: exit','> exit','명령을 찾을 수 없습니다: exit','(32년째 같은 대화 중)'] },
+  { pid:'0041', name:'COMMAND.COM', ghost:'The last admin of 1994',
+    cause:'Will not return the prompt', mem:'640K', base:6, since:'1994-10-31 23:41',
+    log:['> whoami','SYSOP','> exit','Bad command or file name','> exit','Bad command or file name','(the same conversation for 32 years)'] },
 
-  { pid:'0666', name:'DOOM.EXE', ghost:'종료를 거부하는 게임 루프',
-    cause:'SIGTERM 3회 무시', mem:'4.0M', base:82, since:'1994-10-31 23:47',
-    log:['프레임 1,048,576 렌더링','적 1 남음','저장 지점 없음','> terminate','DENIED (이유: 아직 재미있음)'] },
+  { pid:'0666', name:'DOOM.EXE', ghost:'A game loop that refuses to quit',
+    cause:'Ignored SIGTERM 3 times', mem:'4.0M', base:82, since:'1994-10-31 23:47',
+    log:['frame 1,048,576 rendered','1 enemy left','no save point','> terminate','DENIED (reason: still fun)'] },
 
-  { pid:'1024', name:'TSR_GHOST.SYS', ghost:'자기 복제 상주 프로그램',
-    cause:'메모리 4K씩 손실', mem:'1.2M', base:24, since:'1994-10-31 23:52',
-    log:['TSR 1개 상주','TSR 2개 상주','TSR 4개 상주','TSR 8개 상주','메모리 부족: 계속'] },
+  { pid:'1024', name:'TSR_GHOST.SYS', ghost:'A self-replicating resident program',
+    cause:'Leaking 4K per copy', mem:'1.2M', base:24, since:'1994-10-31 23:52',
+    log:['1 TSR resident','2 TSRs resident','4 TSRs resident','8 TSRs resident','out of memory: continue'] },
 
-  { pid:'1337', name:'MODEM.INIT', ghost:'끊지 못한 2400bps 연결',
-    cause:'회선 점유 32년', mem:'64K', base:14, since:'1994-10-31 23:56',
-    log:['ATDT 555-0194','CONNECT 2400','....','(상대가 받지 않았습니다. 계속 연결 중)'] },
+  { pid:'1337', name:'MODEM.INIT', ghost:'A 2400bps line it could not drop',
+    cause:'Holding the line 32 years', mem:'64K', base:14, since:'1994-10-31 23:56',
+    log:['ATDT 555-0194','CONNECT 2400','....','(nobody answered. still dialing)'] },
 
-  { pid:'2048', name:'BACKUP.SCHED', ghost:'1999년 이후 실행되지 않은 백업',
-    cause:'스케줄 잠금', mem:'512K', base:3, since:'1999-12-31 23:59',
-    log:['1999-12-31 백업 시작','1999-12-31 백업 실패','1999-12-31 재시도 예약','(재시도 대기 중: 27년)'] },
+  { pid:'2048', name:'BACKUP.SCHED', ghost:'A backup that has not run since 1999',
+    cause:'Schedule locked', mem:'512K', base:3, since:'1999-12-31 23:59',
+    log:['1999-12-31 backup start','1999-12-31 backup failed','1999-12-31 retry scheduled','(retry pending: 27 years)'] },
 
-  { pid:'3492', name:'FONT_CACHE.DLL', ghost:'완성형 폰트 캐시의 잔향',
-    cause:'글리프 8,822개 누수', mem:'2.8M', base:9, since:'1994-10-31 23:50',
-    log:['한글 완성형 2,350자 로드','글리프 캐시 미해제','다음 부팅에서 정리 예정','(다음 부팅 없음)'] },
+  { pid:'3492', name:'FONT_CACHE.DLL', ghost:'Echo of a full-width font cache',
+    cause:'8,822 glyphs leaked', mem:'2.8M', base:9, since:'1994-10-31 23:50',
+    log:['2,350 precomposed Hangul glyphs loaded','glyph cache never released','cleanup scheduled for next boot','(there is no next boot)'] },
 
-  { pid:'4096', name:'KIRO_SPECS.AGENT', ghost:'스펙을 읽다 멈춘 에이전트',
-    cause:'봉인됨 — HEX 영혼 3개 필요', mem:'8.0M', base:0, since:'2026-12-02 00:00',
+  { pid:'4096', name:'KIRO_SPECS.AGENT', ghost:'An agent that stopped halfway through a spec',
+    cause:'Sealed - needs 3 HEX souls', mem:'8.0M', base:0, since:'2026-12-02 00:00',
     sealed:true,
-    log:['.kiro/specs/app-spec.md 읽는 중','요구사항 12개 확인','수용 기준 대조 중 ...','(여기서 멈춤)','해방 조건: HEX EXORCISM 영혼 3개'] }
+    log:['reading .kiro/specs/app-spec.md','12 requirements found','checking acceptance criteria ...','(stopped here)','release condition: 3 HEX EXORCISM souls'] }
 ];
 GHOSTS.forEach(function(g){ g.busy = false; g.spark = []; });
 
@@ -724,7 +724,7 @@ function saveEx(){
 }
 
 /* ============================================================
-   3. DOM & 유틸
+   3. DOM and helpers
    ============================================================ */
 function $(id){ return document.getElementById(id); }
 var out, input, form, screenEl, ghostList, treeEl, vbodyEl;
@@ -758,7 +758,7 @@ function randHexBytes(n){
 }
 
 /* ============================================================
-   4. 터미널 출력
+   4. Terminal output
    ============================================================ */
 function print(text, cls){
   if (!out) return;
@@ -774,7 +774,7 @@ function printBlock(text, cls){
 function scrollDown(){ if (out) out.scrollTop = out.scrollHeight; }
 
 /* ============================================================
-   5. 효과
+   5. Effects
    ============================================================ */
 var glitchTimer = null;
 function glitch(ms){
@@ -811,7 +811,7 @@ function beep(kind){
 }
 
 /* ============================================================
-   6. 테마 / CRT / 사운드
+   6. Theme / CRT / sound
    ============================================================ */
 function applyTheme(){
   document.body.classList.toggle('amber', S.theme === 'amber');
@@ -844,7 +844,7 @@ function applySound(){
 }
 
 /* ============================================================
-   7. 탭
+   7. Tabs
    ============================================================ */
 function isWide(){ return window.matchMedia('(min-width:920px)').matches; }
 
@@ -875,7 +875,7 @@ function bindTabs(){
 }
 
 /* ============================================================
-   8. 유령 패널
+   8. Ghost panel
    ============================================================ */
 var lastSpark = 0;
 function sparkHeights(g){
@@ -937,17 +937,17 @@ function ghostCard(g){
 
   if (dead){
     det.appendChild(el('div', 'tomb', '   _____\n  /     \\\n | R.I.P.|\n | 1 9 9 4 |\n | 2 0 2 6 |\n |_________|'));
-    det.appendChild(el('div', 'gmeta', '해방 완료. 프로세스 테이블에 흔적만 남았습니다.'));
+    det.appendChild(el('div', 'gmeta', 'Release complete. Only a trace is left in the process table.'));
   } else if (g.busy){
-    det.appendChild(el('div', 'gmeta', '[SEAL] 봉인 해제 중 ...'));
+    det.appendChild(el('div', 'gmeta', '[SEAL] Lifting seal ...'));
     var sb = el('div', 'sealbar');
     sb.appendChild(el('i'));
     det.appendChild(sb);
   } else {
     var act = el('div', 'gact');
-    var b1 = el('button', 'btn', '정화 의식');
+    var b1 = el('button', 'btn', 'EXORCISE');
     b1.setAttribute('data-act', 'seal');
-    var b2 = el('button', 'btn', '터미널에서 보기');
+    var b2 = el('button', 'btn', 'SHOW LOG');
     b2.setAttribute('data-act', 'term');
     act.appendChild(b1); act.appendChild(b2);
     det.appendChild(act);
@@ -963,11 +963,11 @@ function renderGhosts(){
   for (var i=0;i<GHOSTS.length;i++) ghostList.appendChild(ghostCard(GHOSTS[i]));
   var ex = countEx();
   var meta = $('ghostMeta');
-  if (meta) meta.textContent = (GHOSTS.length - ex) + '개 잔존 · ' + ex + ' 해방';
+  if (meta) meta.textContent = (GHOSTS.length - ex) + ' remaining · ' + ex + ' freed';
   var hud = $('soulHud');
   if (hud) hud.textContent = String(ex);
   var th = $('thEnemy');
-  if (th) th.textContent = '유령 ' + (GHOSTS.length - ex);
+  if (th) th.textContent = 'GHOSTS ' + (GHOSTS.length - ex);
   var term = $('termState');
   if (term) term.textContent = ex === GHOSTS.length ? 'GHOST DAEMON v0.94 · QUIET' : 'GHOST DAEMON v0.94 · 640K';
 }
@@ -1019,23 +1019,23 @@ function bindGhosts(){
 }
 
 /* ============================================================
-   9. 정화
+   9. Exorcism
    ============================================================ */
 function doExorcise(pid, fromTerminal){
   var g = byPid(pid);
-  if (!g) { print('[ERR] PID ' + pid + ' 는 프로세스 테이블에 없습니다.', 'err'); beep('err'); return; }
+  if (!g) { print('[ERR] PID ' + pid + ' is not in the process table.', 'err'); beep('err'); return; }
 
   if (isEx(g.pid)){
-    if (fromTerminal) print('[WARN] PID ' + g.pid + ' 는 이미 해방되었습니다. (1994–2026)', 'warn');
+    if (fromTerminal) print('[WARN] PID ' + g.pid + ' was already freed. (1994-2026)', 'warn');
     beep('err');
     return;
   }
   if (g.busy) return;
 
   if (g.sealed && S.souls < 3){
-    print('[ERR] PID ' + g.pid + ' 는 봉인되어 있습니다.', 'err');
-    print('      HEX EXORCISM에서 영혼 3개를 해방해야 합니다. (현재 ' + S.souls + '개)', 'dim');
-    print('      hex 를 입력해 퍼즐을 여세요.', 'dim');
+    print('[ERR] PID ' + g.pid + ' is sealed.', 'err');
+    print('      Free 3 souls in HEX EXORCISM first. (' + S.souls + ' so far)', 'dim');
+    print('      Type hex to open the puzzle.', 'dim');
     glitch(300); beep('err');
     setTab('hex');
     return;
@@ -1046,8 +1046,8 @@ function doExorcise(pid, fromTerminal){
   renderGhosts();
 
   if (fromTerminal){
-    print('[SEAL] PID ' + g.pid + ' ' + g.name + ' 봉인 해제 중 ...', 'dim');
-    print('[SEAL] 정령: ' + g.ghost, 'dim');
+    print('[SEAL] PID ' + g.pid + ' ' + g.name + ' - lifting seal ...', 'dim');
+    print('[SEAL] Spirit: ' + g.ghost, 'dim');
     print('[RITUAL] ' + randHexBytes(8), 'mid');
     print('[RITUAL] ' + randHexBytes(8), 'mid');
     print('[RITUAL] ' + randHexBytes(8), 'mid');
@@ -1061,7 +1061,7 @@ function doExorcise(pid, fromTerminal){
     renderGhosts();
     glitch(260);
     beep('seal');
-    print('[OK] PID ' + g.pid + ' 해방됨. 잔여 영혼 ' + left + '/' + GHOSTS.length + '.', 'ok');
+    print('[OK] PID ' + g.pid + ' freed. Souls remaining ' + left + '/' + GHOSTS.length + '.', 'ok');
     if (left === 0 && !endedThisSession){ endedThisSession = true; setTimeout(ending, 420); }
   }, 1700);
 }
@@ -1075,18 +1075,18 @@ function ending(){
   print('      | 2 0 2 6 |', 'art');
   print('      |_________|', 'art');
   print('', '');
-  print('[OK] 잔여 유령 0. 터미널이 조용해졌습니다.', 'ok');
-  print('     NECROTERM 94 는 32년 만에 정상 종료 절차에 들어갑니다.', 'dim');
-  print('     하지만 전원은 꺼지지 않습니다. 이 화면은 로컬 체험판이기 때문입니다.', 'dim');
+  print('[OK] 0 ghosts remain. The terminal is quiet.', 'ok');
+  print('     NECROTERM 94 begins a clean shutdown after 32 years.', 'dim');
+  print('     The power will not go out. This screen is a local demo build.', 'dim');
   print('', '');
-  print('     HEX EXORCISM 최고 기록 : ' + S.best + ' 영혼', 'mid');
-  print('     누적 해방 영혼        : ' + S.souls, 'mid');
-  print('     처음부터 다시         : reset --force', 'dim');
+  print('     HEX EXORCISM best  : ' + S.best + ' souls', 'mid');
+  print('     Souls freed total  : ' + S.souls, 'mid');
+  print('     Start over         : reset --force', 'dim');
   beep('win');
 }
 
 /* ============================================================
-   10. 파일 시스템
+   10. File system
    ============================================================ */
 var DIRS = {};
 
@@ -1135,7 +1135,7 @@ function resolveFile(q){
 }
 
 /* ============================================================
-   11. 마크다운 라이트 렌더
+   11. Light Markdown rendering
    ============================================================ */
 function lineClass(l){
   if (/^#{1,2}\s/.test(l)) return 'md-h md-h2';
@@ -1244,9 +1244,9 @@ function roundDecode(){
   shuffle(opts);
   return {
     type:'decode',
-    prompt:'[DECODE] 다음 16진수를 해독하라',
+    prompt:'[DECODE] Decode the following hex',
     str: bytes.join(' '),
-    hint:'각 바이트를 ASCII 문자로 바꾸면 단어가 됩니다.',
+    hint:'Each byte is one ASCII character. Together they spell a word.',
     options: opts.map(function(o){ return { label:o, sub:'', ok:o === w }; })
   };
 }
@@ -1267,9 +1267,9 @@ function roundMatch(){
   shuffle(opts);
   return {
     type:'match',
-    prompt:'[MATCH] XOR 체크섬이 0x' + hex2num(target) + ' 인 주소를 찾아라',
+    prompt:'[MATCH] Find the address whose XOR checksum is 0x' + hex2num(target),
     str:'',
-    hint:'체크섬 = 첫 바이트 XOR 둘째 바이트.',
+    hint:'Checksum = first byte XOR second byte.',
     options: opts
   };
 }
@@ -1327,7 +1327,7 @@ function answer(btn, opt){
     HEX.score += gain;
     HEX.streak++;
     HEX.mult = Math.min(3, 1 + Math.floor(HEX.streak / 3));
-    addFeed('+ ' + gain + ' 영혼 해방 (연속 ' + HEX.streak + ')', 'f-ok');
+    addFeed('+ ' + gain + ' souls freed (streak ' + HEX.streak + ')', 'f-ok');
     updateHexHud();
     beep('ok');
     setTimeout(function(){ if (HEX.running) newRound(); }, 300);
@@ -1337,7 +1337,7 @@ function answer(btn, opt){
     HEX.mult = 1;
     HEX.endsAt -= 3000;
     if (HEX.endsAt - Date.now() < 0) HEX.endsAt = Date.now() + 60;
-    addFeed('오답. 3초를 잃었다.', 'f-bad');
+    addFeed('Wrong answer. Lost 3 seconds.', 'f-bad');
     updateHexHud();
     beep('err');
     var body = $('hexBody');
@@ -1397,10 +1397,10 @@ function hexEnd(){
   var boss = byPid('4096');
   var bossOpen = boss && !isEx(boss.pid) && S.souls >= 3;
 
-  $('hoTitle').textContent = isBest && HEX.score > 0 ? 'NEW BEST' : '시간 종료';
+  $('hoTitle').textContent = isBest && HEX.score > 0 ? 'NEW BEST' : 'TIME UP';
   $('hoText').textContent = HEX.score > 0
-    ? '영혼 ' + HEX.score + '개를 해방했습니다. 누적 ' + S.souls + '개.'
-    : '해방한 영혼이 없습니다. 봉인이 그대로입니다.';
+    ? 'Freed ' + HEX.score + ' souls. ' + S.souls + ' in total.'
+    : 'No souls freed. The seal holds.';
   $('hoStats').innerHTML = '';
   var statBox = $('hoStats');
   function hoItem(val, label){
@@ -1409,16 +1409,16 @@ function hexEnd(){
     d.appendChild(el('span', '', label));
     statBox.appendChild(d);
   }
-  hoItem(HEX.score, '해방');
-  hoItem(S.best, '최고');
-  hoItem(S.souls, '누적');
-  $('hexStart').textContent = '다시 강신';
+  hoItem(HEX.score, 'FREED');
+  hoItem(S.best, 'BEST');
+  hoItem(S.souls, 'TOTAL');
+  $('hexStart').textContent = 'SUMMON AGAIN';
   $('hexOverlay').classList.add('show');
 
   if (bossOpen){
-    addFeed('PID 4096 봉인이 약해졌습니다. exorcise 4096', 'f-warn');
-    print('[WARN] PID 4096 KIRO_SPECS.AGENT 의 봉인이 약해졌습니다.', 'warn');
-    print('       터미널에 exorcise 4096 을 입력하세요. (누적 영혼 ' + S.souls + ')', 'dim');
+    addFeed('PID 4096 seal is weakening. exorcise 4096', 'f-warn');
+    print('[WARN] The seal on PID 4096 KIRO_SPECS.AGENT is weakening.', 'warn');
+    print('       Type exorcise 4096 in the terminal. (souls total ' + S.souls + ')', 'dim');
   }
 }
 
@@ -1428,46 +1428,46 @@ function bindHex(){
 }
 
 /* ============================================================
-   13. 명령
+   13. Commands
    ============================================================ */
 var HISTORY = [];
 var histIdx = -1;
 
 var HELP_ROWS = [
-  ['help',            '이 목록 (help <명령> 으로 상세)'],
-  ['ls [경로]',        '가상 파일 시스템 보기'],
-  ['cat <파일>',       '파일 원문 출력'],
-  ['scan',            '유령 프로세스 탐지'],
-  ['ps',              '프로세스 테이블 출력'],
-  ['exorcise <pid>',  '정화 의식 실행 (kill 도 같음)'],
-  ['theme green|amber','인광 색 전환'],
-  ['crt on|off',      '스캔라인·플리커 전환'],
-  ['sound on|off',    '비프음 전환'],
-  ['kiro',            '.kiro 스펙·스티어링·훅 열기'],
-  ['hex',             'HEX EXORCISM 퍼즐 열기'],
-  ['clear',           '터미널 지우기 (cls)'],
-  ['reset [--force]', '저장된 상태 초기화'],
-  ['date/ver/about',  '시계 · 버전 · 이 앱에 대하여']
+  ['help',            'This list (help <command> for detail)'],
+  ['ls [path]',       'List the virtual file system'],
+  ['cat <file>',      'Print a file verbatim'],
+  ['scan',            'Detect ghost processes'],
+  ['ps',              'Print the process table'],
+  ['exorcise <pid>',  'Run the exorcism ritual (kill works too)'],
+  ['theme green|amber','Switch the phosphor color'],
+  ['crt on|off',      'Toggle scanlines and flicker'],
+  ['sound on|off',    'Toggle the beep'],
+  ['kiro',            'Open the .kiro specs, steering and hooks'],
+  ['hex',             'Open the HEX EXORCISM puzzle'],
+  ['clear',           'Clear the terminal (cls)'],
+  ['reset [--force]', 'Clear saved state'],
+  ['date/ver/about',  'Clock, version, about this app']
 ];
 
 function cmdHelp(args){
   if (args && args.length){
     var key = String(args[0]).toLowerCase();
     var c = COMMANDS[key];
-    if (!c){ print('[ERR] 그런 명령은 없습니다: ' + key, 'err'); return; }
+    if (!c){ print('[ERR] No such command: ' + key, 'err'); return; }
     print('[' + key.toUpperCase() + '] ' + c.d, 'mid');
-    print('  사용법: ' + c.u, 'dim');
-    if (c.ex) print('  예시: ' + c.ex, 'dim');
+    print('  usage: ' + c.u, 'dim');
+    if (c.ex) print('  example: ' + c.ex, 'dim');
     return;
   }
-  print('[HELP] NECROTERM 94 — 사용 가능한 명령 ' + HELP_ROWS.length + '개', 'mid');
+  print('[HELP] NECROTERM 94 — ' + HELP_ROWS.length + ' commands available', 'mid');
   print('', '');
   for (var i=0;i<HELP_ROWS.length;i++){
     print('  ' + pad(HELP_ROWS[i][0], 20) + HELP_ROWS[i][1], 'dim');
   }
   print('', '');
-  print('  위쪽 화살표: 이전 명령 · Tab: 자동완성', 'dim');
-  print('  화면이 좁으면 아래 탭으로 유령·스펙·퍼즐을 전환합니다.', 'dim');
+  print('  Up arrow: previous command · Tab: completion', 'dim');
+  print('  On a narrow screen, use the tabs below for ghosts, specs and the puzzle.', 'dim');
 }
 
 function cmdLs(args){
@@ -1476,8 +1476,8 @@ function cmdLs(args){
   if (p === '.' || p === '/') p = '';
   var d = DIRS[p];
   if (!d){
-    print('[ERR] 디렉터리가 없습니다: ' + (raw || '(root)'), 'err');
-    print('      ls 또는 ls .kiro 를 시도하세요.', 'dim');
+    print('[ERR] No such directory: ' + (raw || '(root)'), 'err');
+    print('      Try ls or ls .kiro.', 'dim');
     return;
   }
   var label = p ? p + '/' : 'C:\\NECRO94';
@@ -1493,18 +1493,18 @@ function cmdLs(args){
     var size = f && f.body ? f.body.length : 0;
     print('  ' + pad(fn, 22) + pad(String(size), 8) + (f ? (f.kind || 'text').toUpperCase() : ''), 'dim');
   }
-  print('  ' + (d.dirs.length + d.files.length) + ' 개 항목.', 'dim');
+  print('  ' + (d.dirs.length + d.files.length) + ' entries.', 'dim');
 }
 
 function cmdCat(args){
-  if (!args || !args.length){ print('[ERR] 사용법: cat <파일>', 'err'); return; }
+  if (!args || !args.length){ print('[ERR] usage: cat <file>', 'err'); return; }
   var q = args[0];
   var lower = normPath(q).toLowerCase();
 
   var m = /^proc\/(\d+)\/ghost$/.exec(lower);
   if (m){
     var g = byPid(m[1]);
-    if (!g){ print('[ERR] 그런 PID는 없습니다: ' + m[1], 'err'); return; }
+    if (!g){ print('[ERR] No such PID: ' + m[1], 'err'); return; }
     printBlock('cat /proc/' + g.pid + '/ghost', 'dim');
     printBlock(g.log.join('\n'), 'dim');
     return;
@@ -1512,19 +1512,19 @@ function cmdCat(args){
 
   var f = resolveFile(q);
   if (!f){
-    print('[ERR] 파일이 없습니다: ' + q, 'err');
+    print('[ERR] No such file: ' + q, 'err');
     var near = nearestPath(lower);
-    if (near) print('      혹시: ' + near, 'dim');
+    if (near) print('      Did you mean: ' + near, 'dim');
     return;
   }
   if (f.kind === 'bin'){
-    print('[WARN] 바이너리 파일입니다. 16진수로 표시합니다.', 'warn');
+    print('[WARN] Binary file. Showing a hex dump.', 'warn');
     hexDump();
     return;
   }
   printBlock('# ' + (f.path || q), 'dim');
   printBlock(f.body || '', '');
-  print('[EOF] ' + ((f.body || '').split('\n').length) + ' 줄', 'dim');
+  print('[EOF] ' + ((f.body || '').split('\n').length) + ' lines', 'dim');
 }
 
 function nearestPath(p){
@@ -1568,17 +1568,17 @@ function hexDump(){
     }
     print(pad((r*16).toString(16).toUpperCase(), 8) + ' ' + pad(hex.join(' '), 47) + ' |' + asc + '|', 'dim');
   }
-  print('[WARN] 여기서 더 들어가면 돌아올 수 없습니다.', 'warn');
+  print('[WARN] Past this point there is no way back.', 'warn');
 }
 
 function cmdScan(){
-  print('[SCAN] 프로세스 테이블 스캔 중 ...', 'dim');
+  print('[SCAN] Scanning the process table ...', 'dim');
   var steps = [
-    ['[SCAN] 메모리 맵 0x0000-0x9FFF 검사', 'dim'],
-    ['[SCAN] TSR 체인 11개 순회', 'dim'],
-    ['[SCAN] 유령 신호 ' + GHOSTS.length + '개 감지', 'warn'],
-    ['[WARN] PID 4096 KIRO_SPECS.AGENT 봉인 상태', 'warn'],
-    ['[OK] GHOST DAEMON 패널 갱신 완료', 'ok']
+    ['[SCAN] Memory map 0x0000-0x9FFF checked', 'dim'],
+    ['[SCAN] Walked 11 TSR chain entries', 'dim'],
+    ['[SCAN] ' + GHOSTS.length + ' ghost signals detected', 'warn'],
+    ['[WARN] PID 4096 KIRO_SPECS.AGENT is sealed', 'warn'],
+    ['[OK] GHOST DAEMON panel refreshed', 'ok']
   ];
   for (var i=0;i<steps.length;i++){
     (function(s, idx){
@@ -1600,64 +1600,64 @@ function cmdPs(){
     var st = isEx(g.pid) ? 'EXORCISED' : (g.busy ? 'SEALING' : (g.sealed ? 'SEALED' : 'HAUNTED'));
     print('     ' + pad(g.pid, 5) + pad(g.name, 18) + pad(st, 12) + pad(g.mem, 8) + (isEx(g.pid) ? '0%' : g.base + '%'), 'dim');
   }
-  print('     ' + (GHOSTS.length - countEx()) + '개 잔존 · ' + countEx() + '개 해방', 'dim');
+  print('     ' + (GHOSTS.length - countEx()) + ' remaining · ' + countEx() + ' freed', 'dim');
 }
 
 function cmdTheme(args){
   var v = args && args[0] ? String(args[0]).toLowerCase() : '';
   if (v !== 'green' && v !== 'amber'){
-    print('[WARN] 사용법: theme green | theme amber (현재: ' + S.theme + ')', 'warn');
+    print('[WARN] usage: theme green | theme amber (current: ' + S.theme + ')', 'warn');
     return;
   }
   S.theme = v;
   lsSet('theme', v);
   applyTheme();
-  print('[OK] 인광 색상: ' + (v === 'amber' ? 'AMBER (P3)' : 'GREEN (P1)'), 'ok');
+  print('[OK] Phosphor color: ' + (v === 'amber' ? 'AMBER (P3)' : 'GREEN (P1)'), 'ok');
   beep('tap');
 }
 
 function cmdCrt(args){
   var v = args && args[0] ? String(args[0]).toLowerCase() : '';
   if (v !== 'on' && v !== 'off'){
-    print('[WARN] 사용법: crt on | crt off (현재: ' + S.crt + ')', 'warn');
+    print('[WARN] usage: crt on | crt off (current: ' + S.crt + ')', 'warn');
     return;
   }
   S.crt = v;
   lsSet('crt', v);
   applyCrt();
-  print('[OK] CRT 효과 ' + (v === 'on' ? 'ON — 스캔라인 3px, 플리커 0.4%' : 'OFF — 대비 우선'), 'ok');
+  print('[OK] CRT effect ' + (v === 'on' ? 'ON - scanlines 3px, flicker 0.4%' : 'OFF - contrast first'), 'ok');
 }
 
 function cmdSound(args){
   var v = args && args[0] ? String(args[0]).toLowerCase() : '';
   if (v !== 'on' && v !== 'off'){
-    print('[WARN] 사용법: sound on | sound off (현재: ' + S.sound + ')', 'warn');
+    print('[WARN] usage: sound on | sound off (current: ' + S.sound + ')', 'warn');
     return;
   }
   S.sound = v;
   lsSet('sound', v);
   applySound();
   beep('tap');
-  print('[OK] 비프음 ' + (v === 'on' ? 'ON' : 'OFF'), 'ok');
+  print('[OK] Beep ' + (v === 'on' ? 'ON' : 'OFF'), 'ok');
 }
 
 function cmdKiro(){
   print('[KIRO] .kiro/ — spec-driven development', 'mid');
-  print('  specs/app-spec.md            요구사항 · 수용 기준 AC-1..AC-12 · 태스크 9', 'dim');
-  print('  steering/theme.md            항상 포함되는 테마·카피·금지 규칙', 'dim');
-  print('  hooks/exorcise-guard.json    fileEdited → askAgent (상태 모델 대조)', 'dim');
-  print('  hooks/hex-seal.json          userTriggered → askAgent (봉인 검증)', 'dim');
-  print('  hooks/spec-sync.json         fileEdited → askAgent (태스크 대조)', 'dim');
+  print('  specs/app-spec.md            requirements · AC-1..AC-12 · 9 tasks', 'dim');
+  print('  steering/theme.md            always-included theme, copy and prohibitions', 'dim');
+  print('  hooks/exorcise-guard.json    fileEdited → askAgent (state model check)', 'dim');
+  print('  hooks/hex-seal.json          userTriggered → askAgent (seal check)', 'dim');
+  print('  hooks/spec-sync.json         fileEdited → askAgent (task check)', 'dim');
   print('', '');
-  print('[OK] .KIRO 패널을 엽니다.', 'ok');
+  print('[OK] Opening the .KIRO panel.', 'ok');
   beep('tap');
   setTab('kiro');
   if (currentFile) showFile(currentFile);
 }
 
 function cmdHex(){
-  print('[OK] HEX EXORCISM. 30초 안에 16진수를 해독하세요.', 'ok');
-  print('     정답마다 영혼 +1, 3연속부터 콤보 x2. 오답은 -3초.', 'dim');
+  print('[OK] HEX EXORCISM. Decode the hex in 30 seconds.', 'ok');
+  print('     +1 soul per correct answer, combo x2 from a streak of 3. A miss costs 3 seconds.', 'dim');
   setTab('hex');
   beep('tap');
 }
@@ -1666,8 +1666,8 @@ function cmdClear(){ if (out) out.innerHTML = ''; }
 
 function cmdReset(args){
   if (!args || args[0] !== '--force'){
-    print('[WARN] 저장된 상태(해방한 유령, 최고 기록, 누적 영혼, 테마, CRT, 소리)를 모두 지웁니다.', 'warn');
-    print('       계속하려면: reset --force', 'dim');
+    print('[WARN] This clears all saved state (freed ghosts, best score, total souls, theme, CRT, sound).', 'warn');
+    print('       To continue: reset --force', 'dim');
     return;
   }
   ['exorcised','best','souls','theme','crt','sound'].forEach(lsDel);
@@ -1683,62 +1683,62 @@ function cmdReset(args){
   HEX.score = 0; HEX.streak = 0; HEX.mult = 1;
   updateHexHud();
   endedThisSession = false;
-  print('[OK] 상태를 초기화했습니다. 유령 7개가 다시 깨어납니다.', 'ok');
+  print('[OK] State cleared. All 7 ghosts wake again.', 'ok');
   glitch(400);
 }
 
 function cmdDate(){
   var d = new Date();
-  print('[OK] 시스템 시계: ' + d.toString(), 'ok');
-  print('     1994년 시계는 2026년을 표현하지 못합니다. 수동 보정 중.', 'dim');
+  print('[OK] System clock: ' + d.toString(), 'ok');
+  print('     The 1994 clock cannot represent 2026. Correcting by hand.', 'dim');
 }
 function cmdVer(){
   print('NECROTERM 94 — BIOS v0.94 / GHOST DAEMON v0.94', 'mid');
   print('RESURRECTION UNIT · MODEL NT-1994 · 640K base memory', 'dim');
-  print('단일 파일 · 외부 연결 없음 · 로컬 체험판', 'dim');
+  print('Single file · no external connections · local demo build', 'dim');
 }
 
 var COMMANDS = {
-  help:     { d:'명령 목록과 사용법', u:'help [명령]', ex:'help cat', f:cmdHelp },
-  ls:       { d:'가상 파일 시스템 목록', u:'ls [경로]', ex:'ls .kiro/hooks', f:cmdLs },
-  dir:      { d:'ls 와 같음', u:'dir [경로]', f:cmdLs },
-  cat:      { d:'파일 원문 출력', u:'cat <파일>', ex:'cat .kiro/steering/theme.md', f:cmdCat },
-  scan:     { d:'유령 프로세스 탐지', u:'scan', f:cmdScan },
-  ps:       { d:'프로세스 테이블', u:'ps', f:cmdPs },
-  exorcise: { d:'유령 정화', u:'exorcise <pid>', ex:'exorcise 0666', f:function(a){ if(!a||!a.length){ print('[ERR] 사용법: exorcise <pid> (ps 로 목록 확인)','err'); return; } var g=byPid(a[0]); if(!g){ print('[ERR] PID '+a[0]+' 는 프로세스 테이블에 없습니다.','err'); beep('err'); return; } doExorcise(g.pid, true); } },
-  kill:     { d:'exorcise 와 같음', u:'kill <pid>', f:function(a){ if(!a||!a.length){ print('[ERR] 사용법: kill <pid>','err'); return; } doExorcise(a[0], true); } },
-  theme:    { d:'인광 색 전환', u:'theme green|amber', f:cmdTheme },
-  crt:      { d:'CRT 효과 전환', u:'crt on|off', f:cmdCrt },
-  sound:    { d:'비프음 전환', u:'sound on|off', f:cmdSound },
-  kiro:     { d:'.kiro 스펙·스티어링·훅', u:'kiro', f:cmdKiro },
-  hex:      { d:'HEX EXORCISM 퍼즐', u:'hex', f:cmdHex },
-  clear:    { d:'터미널 지우기', u:'clear', f:cmdClear },
-  cls:      { d:'clear 와 같음', u:'cls', f:cmdClear },
-  reset:    { d:'저장된 상태 초기화', u:'reset [--force]', f:cmdReset },
-  date:     { d:'시스템 시계', u:'date', f:cmdDate },
-  ver:      { d:'버전 정보', u:'ver', f:cmdVer },
-  about:    { d:'이 앱에 대하여', u:'about', f:function(){
-      print('NECROTERM 94 — Kiroween 2026 (Resurrection + Costume Contest) 컨셉', 'mid');
-      print('제출용이 아니라 로컬 체험용으로 다시 살린 데모입니다.', 'dim');
-      print('1994년 CRT 터미널의 옷을 입은 프로세스 정화 워크벤치.', 'dim');
-      print('실제 프로세스를 종료하지 않고, 외부로 아무것도 보내지 않습니다.', 'dim');
+  help:     { d:'Command list and usage', u:'help [command]', ex:'help cat', f:cmdHelp },
+  ls:       { d:'Virtual file system listing', u:'ls [path]', ex:'ls .kiro/hooks', f:cmdLs },
+  dir:      { d:'Same as ls', u:'dir [path]', f:cmdLs },
+  cat:      { d:'Print a file verbatim', u:'cat <file>', ex:'cat .kiro/steering/theme.md', f:cmdCat },
+  scan:     { d:'Detect ghost processes', u:'scan', f:cmdScan },
+  ps:       { d:'Process table', u:'ps', f:cmdPs },
+  exorcise: { d:'Exorcise a ghost', u:'exorcise <pid>', ex:'exorcise 0666', f:function(a){ if(!a||!a.length){ print('[ERR] usage: exorcise <pid> (ps lists them)','err'); return; } var g=byPid(a[0]); if(!g){ print('[ERR] PID '+a[0]+' is not in the process table.','err'); beep('err'); return; } doExorcise(g.pid, true); } },
+  kill:     { d:'Same as exorcise', u:'kill <pid>', f:function(a){ if(!a||!a.length){ print('[ERR] usage: kill <pid>','err'); return; } doExorcise(a[0], true); } },
+  theme:    { d:'Switch the phosphor color', u:'theme green|amber', f:cmdTheme },
+  crt:      { d:'Toggle the CRT effect', u:'crt on|off', f:cmdCrt },
+  sound:    { d:'Toggle the beep', u:'sound on|off', f:cmdSound },
+  kiro:     { d:'.kiro specs, steering, hooks', u:'kiro', f:cmdKiro },
+  hex:      { d:'HEX EXORCISM puzzle', u:'hex', f:cmdHex },
+  clear:    { d:'Clear the terminal', u:'clear', f:cmdClear },
+  cls:      { d:'Same as clear', u:'cls', f:cmdClear },
+  reset:    { d:'Clear saved state', u:'reset [--force]', f:cmdReset },
+  date:     { d:'System clock', u:'date', f:cmdDate },
+  ver:      { d:'Version information', u:'ver', f:cmdVer },
+  about:    { d:'About this app', u:'about', f:function(){
+      print('NECROTERM 94 — a Kiroween 2026 (Resurrection + Costume Contest) concept', 'mid');
+      print('A demo revived for local play, not for submission.', 'dim');
+      print('A process-purge workbench dressed as a 1994 CRT terminal.', 'dim');
+      print('It terminates no real process and sends nothing off the machine.', 'dim');
     } },
-  exit:     { d:'종료 시도', u:'exit', f:function(){
-      print('[ERR] 종료할 수 없습니다. 1994년에 이미 시도했습니다.', 'err');
-      print('      전원 스위치는 이 데모에 없습니다.', 'dim');
+  exit:     { d:'Attempt to quit', u:'exit', f:function(){
+      print('[ERR] Cannot quit. That was tried in 1994.', 'err');
+      print('      This demo has no power switch.', 'dim');
     } }
 };
 
 function unknown(name){
-  print('[ERR] 알 수 없는 명령: ' + name, 'err');
+  print('[ERR] Unknown command: ' + name, 'err');
   var best = null, bestD = 99;
   for (var k in COMMANDS){
     if (!Object.prototype.hasOwnProperty.call(COMMANDS,k)) continue;
     var d = lev(k, name);
     if (d < bestD){ bestD = d; best = k; }
   }
-  if (best && bestD <= 3) print('      혹시: ' + best + ' ?', 'dim');
-  print('      help 를 입력하면 명령 목록을 봅니다.', 'dim');
+  if (best && bestD <= 3) print('      Did you mean: ' + best + ' ?', 'dim');
+  print('      Type help for the command list.', 'dim');
 }
 
 function runCommand(raw){
@@ -1755,12 +1755,12 @@ function runCommand(raw){
   var c = COMMANDS[name];
   if (!c){ unknown(name); beep('err'); return; }
   try { c.f(args); } catch(e){
-    print('[ERR] 내부 오류: ' + (e && e.message ? e.message : 'unknown'), 'err');
+    print('[ERR] Internal error: ' + (e && e.message ? e.message : 'unknown'), 'err');
   }
 }
 
 /* ============================================================
-   14. 입력
+   14. Input
    ============================================================ */
 function bindInput(){
   form.addEventListener('submit', function(e){
@@ -1835,18 +1835,18 @@ function complete(){
 }
 
 /* ============================================================
-   15. 부팅 / 시계
+   15. Boot / clock
    ============================================================ */
 var BOOT = [
   ['NECROTERM 94 BIOS v0.94  (C) 1994 RESURRECTION UNIT', 'mid'],
   ['640K BASE MEMORY ......... OK', 'dim'],
-  ['EXTENDED MEMORY .......... 0K (1994년 이후 증설 없음)', 'dim'],
+  ['EXTENDED MEMORY .......... 0K (none added since 1994)', 'dim'],
   ['GHOST DAEMON v0.94 ....... LOADED', 'dim'],
   ['.kiro SPEC ENGINE ........ ' + (Object.keys(FILES).length) + ' FILES', 'dim'],
   ['RESTORING TERMINAL STATE ..', 'dim'],
-  ['[WARN] 프로세스 테이블에 유령 ' + GHOSTS.length + '개가 남아 있습니다.', 'warn'],
-  ['[OK] 명령 대기 중. help 를 입력하세요.', 'ok'],
-  ['     직접 입력하거나 아래 버튼을 누르면 됩니다.', 'dim']
+  ['[WARN] ' + GHOSTS.length + ' ghosts remain in the process table.', 'warn'],
+  ['[OK] Ready. Type help for the command list.', 'ok'],
+  ['     Or press a chip below.', 'dim']
 ];
 
 var ART = [
@@ -1862,8 +1862,8 @@ function boot(){
   var seen = false;
   try { seen = window.sessionStorage.getItem(PFX + 'booted') === '1'; } catch(e){}
   if (seen){
-    print('[OK] NECROTERM 94 재개. 저장된 상태를 복원했습니다.', 'ok');
-    print('     help — 명령 목록 / scan — 유령 탐지 / hex — 퍼즐', 'dim');
+    print('[OK] NECROTERM 94 resumed. Saved state restored.', 'ok');
+    print('     help — commands / scan — find ghosts / hex — puzzle', 'dim');
     return;
   }
   try { window.sessionStorage.setItem(PFX + 'booted', '1'); } catch(e){}
@@ -1890,23 +1890,23 @@ function startClock(){
 }
 
 /* ============================================================
-   16. 초기화
+   16. Init
    ============================================================ */
 var currentFile = '.kiro/specs/app-spec.md';
 
 function bindButtons(){
-  $('btnGreen').addEventListener('click', function(){ S.theme='green'; lsSet('theme','green'); applyTheme(); beep('tap'); print('[OK] 인광 색상: GREEN (P1)','ok'); });
-  $('btnAmber').addEventListener('click', function(){ S.theme='amber'; lsSet('theme','amber'); applyTheme(); beep('tap'); print('[OK] 인광 색상: AMBER (P3)','ok'); });
+  $('btnGreen').addEventListener('click', function(){ S.theme='green'; lsSet('theme','green'); applyTheme(); beep('tap'); print('[OK] Phosphor color: GREEN (P1)','ok'); });
+  $('btnAmber').addEventListener('click', function(){ S.theme='amber'; lsSet('theme','amber'); applyTheme(); beep('tap'); print('[OK] Phosphor color: AMBER (P3)','ok'); });
   $('btnCrt').addEventListener('click', function(){
     S.crt = S.crt === 'on' ? 'off' : 'on';
     lsSet('crt', S.crt); applyCrt(); beep('tap');
-    print('[OK] CRT 효과 ' + (S.crt === 'on' ? 'ON' : 'OFF'), 'ok');
+    print('[OK] CRT effect ' + (S.crt === 'on' ? 'ON' : 'OFF'), 'ok');
   });
   $('btnSound').addEventListener('click', function(){
     S.sound = S.sound === 'on' ? 'off' : 'on';
     lsSet('sound', S.sound); applySound();
     if (S.sound === 'on') beep('ok');
-    print('[OK] 비프음 ' + (S.sound === 'on' ? 'ON' : 'OFF'), 'ok');
+    print('[OK] Beep ' + (S.sound === 'on' ? 'ON' : 'OFF'), 'ok');
   });
   $('scanBtn').addEventListener('click', function(){ setTab('terminal'); cmdScan(); });
   $('termBtn').addEventListener('click', function(){ setTab('terminal'); input.focus(); });

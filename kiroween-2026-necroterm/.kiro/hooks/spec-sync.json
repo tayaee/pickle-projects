@@ -1,13 +1,13 @@
 {
   "name": "Spec Sync",
   "version": "1",
-  "description": "스펙 문서가 바뀌면 구현 태스크 목록과 화면 코드를 대조한다.",
+  "description": "Checks the implementation task list and the screen code against changes to the spec documents.",
   "when": {
     "type": "fileEdited",
     "patterns": [".kiro/specs/**/*.md", ".kiro/steering/**/*.md"]
   },
   "then": {
     "type": "askAgent",
-    "prompt": "스펙 또는 스티어링 문서가 수정되었다. app-spec.md 8장의 태스크 체크리스트와 index.html 의 실제 구현을 대조해, 스펙에만 있고 구현에 없는 항목을 찾아라. 발견한 항목은 파일과 줄 번호를 붙여 보고하고, 스펙이 틀렸다면 스펙 쪽 수정안을 먼저 제안해라."
+    "prompt": "The spec or steering document has been edited. Compare the task checklist in section 8 of app-spec.md with what index.html actually implements, and find items that exist in the spec but not in the code. Report each one with its file and line number, and if the spec is the one that is wrong, propose the spec fix first."
   }
 }

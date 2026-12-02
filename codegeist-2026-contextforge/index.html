@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko" data-wide>
+<html lang="en" data-wide>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<title>ContextForge — 팀워크 그래프 & Rovo 에이전트</title>
+<title>ContextForge — Teamwork Graph & Rovo</title>
 <style>
 /* ============================================================
    ContextForge — Codegeist 2026 concept demo
@@ -102,7 +102,7 @@
 html{-webkit-text-size-adjust:100%}
 body{
   margin:0;
-  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Noto Sans KR',sans-serif;
+  font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif;
   background-color:var(--bg);
   background-image:radial-gradient(70rem 32rem at 12% -12%, var(--glow), transparent 62%);
   background-repeat:no-repeat;
@@ -334,7 +334,7 @@ main{max-width:1440px;margin:0 auto;padding:16px 16px 24px}
 .dt-desc{font-size:12.5px;color:var(--ink-2);line-height:1.7;margin-bottom:14px}
 .meta{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:12px;margin:0 0 14px}
 .meta dt{color:var(--ink-3);white-space:nowrap}
-.meta dd{margin:0;color:var(--ink);font-weight:600;text-align:right;word-break:keep-all}
+.meta dd{margin:0;color:var(--ink);font-weight:600;text-align:right;word-break:normal;overflow-wrap:break-word}
 .dt-sec{border-top:1px solid var(--line);padding-top:11px;margin-top:2px}
 .dt-sec h3{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-bottom:8px}
 .dt-sec h3 span{color:var(--ink-2)}
@@ -668,29 +668,29 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
       </div>
     </div>
     <div class="appbar-spacer"></div>
-    <span class="pill t-danger" id="hdrGate"><span class="pdot"></span><span id="hdrGateText">게이트 차단</span></span>
-    <button class="theme-btn" id="themeBtn" type="button" aria-label="테마 변경">
-      <span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">자동</span>
+    <span class="pill t-danger" id="hdrGate"><span class="pdot"></span><span id="hdrGateText">Gate blocked</span></span>
+    <button class="theme-btn" id="themeBtn" type="button" aria-label="Change theme">
+      <span id="themeIcon" aria-hidden="true">◐</span><span id="themeLabel">Auto</span>
     </button>
   </div>
 </header>
 
 <div class="navwrap">
-  <nav class="tabbar" role="tablist" aria-label="데모 화면">
+  <nav class="tabbar" role="tablist" aria-label="Demo views">
     <button class="tab is-active" data-view="graph" role="tab" aria-selected="true" type="button">
       <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <circle cx="5" cy="5" r="2.1" stroke="currentColor" stroke-width="1.6"/>
         <circle cx="15" cy="5" r="2.1" stroke="currentColor" stroke-width="1.6"/>
         <circle cx="10" cy="14.5" r="2.1" stroke="currentColor" stroke-width="1.6"/>
         <path d="M6.8 6.2 9 12.5M13.2 6.2 11 12.5M7.1 5h5.8" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
-      </svg><span>그래프</span>
+      </svg><span>Graph</span>
     </button>
     <button class="tab" data-view="board" role="tab" aria-selected="false" type="button">
       <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
         <rect x="3" y="4" width="4" height="12" rx="1.3" stroke="currentColor" stroke-width="1.6"/>
         <rect x="8.6" y="4" width="4" height="8" rx="1.3" stroke="currentColor" stroke-width="1.6"/>
         <rect x="14.2" y="4" width="2.8" height="5" rx="1.2" stroke="currentColor" stroke-width="1.6"/>
-      </svg><span>트리아지</span>
+      </svg><span>Triage</span>
     </button>
     <button class="tab" data-view="rovo" role="tab" aria-selected="false" type="button">
       <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
@@ -703,64 +703,64 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
 
 <main>
   <!-- ============================ GRAPH ============================ -->
-  <section class="view active" data-view="graph" aria-label="팀워크 컨텍스트 그래프">
+  <section class="view active" data-view="graph" aria-label="Teamwork context graph">
     <div class="view-head">
       <div>
         <div class="eyebrow">Teamwork Context Graph</div>
-        <h1>결제·세션 릴리스의 맥락 한 장</h1>
-        <p>Jira 이슈 · GitHub PR · Confluence ADR · 담당자를 하나의 그래프로 연결했습니다.</p>
+        <h1>One map for the payments and session release</h1>
+        <p>Jira issues, GitHub PRs, Confluence ADRs, and the people behind them, linked in a single graph.</p>
       </div>
       <div class="head-stats">
-        <span class="stat">노드 <b>11</b></span>
-        <span class="stat">연결 <b>16</b></span>
-        <span class="stat">MCP 도구 <b>8</b></span>
+        <span class="stat">Nodes <b>11</b></span>
+        <span class="stat">Links <b>16</b></span>
+        <span class="stat">MCP tools <b>8</b></span>
       </div>
     </div>
 
     <div class="graph-layout">
-      <section class="card graph-card" aria-label="그래프 캔버스">
+      <section class="card graph-card" aria-label="Graph canvas">
         <div class="graph-toolbar">
-          <div class="legend" id="legend" role="group" aria-label="노드 유형 필터">
-            <button class="lg" data-t="issue" aria-pressed="false" type="button"><i class="d-issue"></i>이슈</button>
+          <div class="legend" id="legend" role="group" aria-label="Filter by node type">
+            <button class="lg" data-t="issue" aria-pressed="false" type="button"><i class="d-issue"></i>Issues</button>
             <button class="lg" data-t="pr" aria-pressed="false" type="button"><i class="d-pr"></i>PR</button>
             <button class="lg" data-t="doc" aria-pressed="false" type="button"><i class="d-doc"></i>ADR</button>
-            <button class="lg" data-t="person" aria-pressed="false" type="button"><i class="d-person"></i>담당자</button>
-            <button class="lg" data-t="release" aria-pressed="false" type="button"><i class="d-release"></i>릴리스</button>
+            <button class="lg" data-t="person" aria-pressed="false" type="button"><i class="d-person"></i>Owners</button>
+            <button class="lg" data-t="release" aria-pressed="false" type="button"><i class="d-release"></i>Release</button>
           </div>
           <div class="zoomers">
-            <button class="zbtn" id="zOut" type="button" aria-label="축소">−</button>
-            <button class="zbtn" id="zIn" type="button" aria-label="확대">+</button>
-            <button class="zbtn" id="zReset" type="button" aria-label="원래 크기">⤢</button>
+            <button class="zbtn" id="zOut" type="button" aria-label="Zoom out">−</button>
+            <button class="zbtn" id="zIn" type="button" aria-label="Zoom in">+</button>
+            <button class="zbtn" id="zReset" type="button" aria-label="Reset zoom">⤢</button>
           </div>
         </div>
         <div class="graph-wrap" id="graphWrap">
-          <svg id="graph" role="img" aria-label="팀워크 컨텍스트 그래프"></svg>
+          <svg id="graph" role="img" aria-label="Teamwork context graph"></svg>
         </div>
         <div class="graph-foot">
-          <span id="graphCaption">노드를 탭하면 연결된 영향 범위를 보여줍니다.</span>
-          <button class="linkbtn" id="clearSel" type="button" hidden>선택 해제</button>
+          <span id="graphCaption">Tap a node to see what it touches.</span>
+          <button class="linkbtn" id="clearSel" type="button" hidden>Clear selection</button>
         </div>
       </section>
 
-      <aside class="card detail" id="detail" aria-label="노드 상세">
-        <button class="sheet-btn" id="sheetClose" type="button" aria-label="상세 닫기">✕</button>
+      <aside class="card detail" id="detail" aria-label="Node details">
+        <button class="sheet-btn" id="sheetClose" type="button" aria-label="Close details">✕</button>
         <div class="detail-body" id="detailBody"></div>
       </aside>
     </div>
-    <p class="footnote">데모 데이터는 Codegeist 2026 출품 기획을 재구성한 시뮬레이션이며, 실제 Jira · Confluence · GitHub에 연결되지 않습니다.</p>
+    <p class="footnote">Demo data is a simulation built from our Codegeist 2026 submission plan. Nothing here is connected to a real Jira, Confluence, or GitHub instance.</p>
   </section>
 
   <!-- ============================ BOARD ============================ -->
-  <section class="view" data-view="board" aria-label="스마트 트리아지 보드">
+  <section class="view" data-view="board" aria-label="Smart triage board">
     <div class="view-head">
       <div>
         <div class="eyebrow">Smart Triage &amp; Release Risk</div>
-        <h1>배포를 막는 것을 먼저 계산합니다</h1>
-        <p>위험도 · 의존 블로커 · 완화안을 한 카드에서 처리하고, 게이트가 실시간으로 바뀝니다.</p>
+        <h1>Calculate what blocks the release first</h1>
+        <p>Risk, blocking dependencies, and a fix on one card — the gate recalculates as you go.</p>
       </div>
       <div class="head-stats">
-        <span class="stat">티켓 <b>4</b></span>
-        <span class="stat">릴리스 <b>2026.12</b></span>
+        <span class="stat">Tickets <b>4</b></span>
+        <span class="stat">Release <b>2026.12</b></span>
       </div>
     </div>
 
@@ -769,69 +769,69 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
         <div class="eyebrow" style="color:var(--ink-3)">REL-2026.12 · 2026-12-04 22:00 KST</div>
         <div class="gate-line">
           <span class="gate-dot" id="gateDot"></span>
-          <strong id="gateStatus">배포 차단</strong>
-          <span class="gate-sub" id="gateSub">열린 블로커 6건 · 위험 60 이상 2건</span>
+          <strong id="gateStatus">Release blocked</strong>
+          <span class="gate-sub" id="gateSub">6 open blockers · 2 tickets at risk 60+</span>
         </div>
         <div class="riskbar" id="gateBarWrap"><i id="gateBar" style="width:78%"></i></div>
       </div>
       <div class="metrics">
-        <div class="metric"><span class="mv" id="mRisk">78</span><span class="ml">종합 위험도</span></div>
-        <div class="metric"><span class="mv" id="mBlockers">6</span><span class="ml">열린 블로커</span></div>
-        <div class="metric"><span class="mv" id="mMitig">0/4</span><span class="ml">완화 적용</span></div>
+        <div class="metric"><span class="mv" id="mRisk">78</span><span class="ml">Overall risk</span></div>
+        <div class="metric"><span class="mv" id="mBlockers">6</span><span class="ml">Open blockers</span></div>
+        <div class="metric"><span class="mv" id="mMitig">0/4</span><span class="ml">Mitigations applied</span></div>
       </div>
     </section>
 
     <div class="board-grid" id="boardGrid"></div>
-    <p class="footnote">버튼은 모두 로컬 시뮬레이션입니다. Rovo 분석은 그래프 이웃과 PR diff를 조회하는 흐름을 재현합니다.</p>
+    <p class="footnote">Every button here runs a local simulation. Rovo analysis replays the flow of reading graph neighbors and a PR diff.</p>
   </section>
 
   <!-- ============================ ROVO ============================ -->
-  <section class="view" data-view="rovo" aria-label="Rovo 에이전트">
+  <section class="view" data-view="rovo" aria-label="Rovo agent">
     <div class="view-head">
       <div>
         <div class="eyebrow">Rovo Agent · Atlassian MCP</div>
-        <h1>도구 호출을 눈으로 따라가는 에이전트</h1>
-        <p>프리셋을 누르거나 직접 질문하세요. MCP 호출 · payload · 지연이 그대로 보입니다.</p>
+        <h1>An agent whose tool calls you can watch</h1>
+        <p>Tap a preset or ask your own question. Every MCP call, payload, and latency stays on screen.</p>
       </div>
       <div class="head-stats">
-        <span class="stat">읽기 도구 <b>6</b></span>
-        <span class="stat">쓰기 도구 <b>2</b> · 승인</span>
+        <span class="stat">Read tools <b>6</b></span>
+        <span class="stat">Write tools <b>2</b> · approval</span>
       </div>
     </div>
 
     <div class="rovo-layout">
-      <section class="card chat" aria-label="Rovo 채팅">
+      <section class="card chat" aria-label="Rovo chat">
         <div class="chat-top">
           <span class="rovodot"></span>
           <span class="who">Rovo Agent</span>
           <span class="tag">Atlassian MCP</span>
           <span class="spacer"></span>
-          <span class="live"><i></i>연결됨</span>
+          <span class="live"><i></i>Connected</span>
         </div>
         <div class="chat-log" id="chatLog" role="log" aria-live="polite">
           <div class="msg agent">
             <div class="avatar a" aria-hidden="true">R</div>
             <div class="bubble">
-              <div class="agent-head">Rovo Agent <span style="font-weight:600;text-transform:none;letter-spacing:0">· 결제 팀 컨텍스트</span></div>
-              <p>결제·세션 팀의 Context Graph에 연결되어 있습니다. 아래에서 바로 실행하거나, 궁금한 것을 입력하세요.</p>
+              <div class="agent-head">Rovo Agent <span style="font-weight:600;text-transform:none;letter-spacing:0">· Payments team context</span></div>
+              <p>Connected to the Context Graph for the payments and session teams. Run a preset below, or just type a question.</p>
               <div class="quick">
-                <button class="ask-chip" data-sc="rca" type="button">장애 근본 원인 분석해줘</button>
-                <button class="ask-chip" data-sc="release" type="button">배포 가능 여부 판단해줘</button>
-                <button class="ask-chip" data-sc="retro" type="button">Confluence 회고 초안 써줘</button>
+                <button class="ask-chip" data-sc="rca" type="button">Analyze incident root cause</button>
+                <button class="ask-chip" data-sc="release" type="button">Check release readiness</button>
+                <button class="ask-chip" data-sc="retro" type="button">Draft Confluence postmortem</button>
               </div>
-              <div class="hintline">읽기 도구 6개는 즉시 실행 · 쓰기 도구는 사람 승인 후 실행</div>
+              <div class="hintline">6 read tools run instantly · write tools wait for human approval</div>
             </div>
           </div>
         </div>
         <div class="chips" id="chips">
-          <button class="ask-chip" data-sc="rca" type="button">장애 근본 원인 분석</button>
-          <button class="ask-chip" data-sc="release" type="button">배포 가능 여부</button>
-          <button class="ask-chip" data-sc="retro" type="button">회고 초안</button>
-          <button class="ask-chip" data-sc="impact" type="button">영향 범위 확인</button>
+          <button class="ask-chip" data-sc="rca" type="button">Root cause analysis</button>
+          <button class="ask-chip" data-sc="release" type="button">Release readiness</button>
+          <button class="ask-chip" data-sc="retro" type="button">Postmortem draft</button>
+          <button class="ask-chip" data-sc="impact" type="button">Impact radius</button>
         </div>
         <div class="composer">
-          <input id="askInput" type="text" placeholder="예: PROJ-108이 배포에 미치는 영향은?" autocomplete="off" aria-label="Rovo에게 질문">
-          <button class="send" id="sendBtn" type="button" aria-label="보내기">
+          <input id="askInput" type="text" placeholder="e.g. How does PROJ-108 affect the release?" autocomplete="off" aria-label="Ask Rovo">
+          <button class="send" id="sendBtn" type="button" aria-label="Send">
             <svg width="17" height="17" viewBox="0 0 20 20" fill="none" aria-hidden="true">
               <path d="M3.4 10h12.2M10.6 5l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
             </svg>
@@ -839,22 +839,22 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
         </div>
       </section>
 
-      <aside class="card trace" aria-label="MCP 호출 추적">
+      <aside class="card trace" aria-label="MCP call trace">
         <div class="trace-top">
           <span class="tdot" style="animation:none;background:var(--brand)"></span>
-          <b>MCP 호출 추적</b>
-          <span class="tmeta" id="traceMeta">대기 중</span>
+          <b>MCP call trace</b>
+          <span class="tmeta" id="traceMeta">Idle</span>
         </div>
         <div class="trace-list" id="traceList">
-          <div class="tr-empty" id="traceEmpty">아직 실행된 도구가 없습니다.<br>프리셋을 누르면 <code style="font-size:10px">twg.*</code> · <code style="font-size:10px">jira.*</code> · <code style="font-size:10px">confluence.*</code> · <code style="font-size:10px">github.*</code> 호출이 여기에 쌓입니다.</div>
+          <div class="tr-empty" id="traceEmpty">No tools have run yet.<br>Tap a preset and the <code style="font-size:10px">twg.*</code> · <code style="font-size:10px">jira.*</code> · <code style="font-size:10px">confluence.*</code> · <code style="font-size:10px">github.*</code> calls stack up here.</div>
         </div>
         <div class="mcp-foot">
-          서버 4개 · <code>jira</code> <code>confluence</code> <code>github</code> <code>twg</code><br>
-          쓰기 도구 2개는 승인 게이트를 거칩니다.
+          4 servers · <code>jira</code> <code>confluence</code> <code>github</code> <code>twg</code><br>
+          Both write tools go through an approval gate.
         </div>
       </aside>
     </div>
-    <p class="footnote">모든 응답과 도구 결과는 로컬에서 생성된 시뮬레이션입니다. 실제 Atlassian 계정 · 저장소에는 아무것도 기록되지 않습니다.</p>
+    <p class="footnote">Every answer and tool result is generated locally. Nothing is written to a real Atlassian account or repository.</p>
   </section>
 </main>
 
@@ -893,9 +893,9 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
 
   /* ---------------- theme ---------------- */
   var THEMES = [
-    { key:'auto',  label:'자동', icon:'◐' },
-    { key:'light', label:'밝게', icon:'☀' },
-    { key:'dark',  label:'어둡게', icon:'☾' }
+    { key:'auto',  label:'Auto',  icon:'◐' },
+    { key:'light', label:'Light', icon:'☀' },
+    { key:'dark',  label:'Dark',  icon:'☾' }
   ];
   var themeIndex = 0;
   function applyTheme(){
@@ -907,7 +907,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
   $('#themeBtn').addEventListener('click', function(){
     themeIndex = (themeIndex + 1) % THEMES.length;
     applyTheme();
-    toast('테마: ' + THEMES[themeIndex].label + (THEMES[themeIndex].key === 'auto' ? ' (기기 설정 따름)' : ''));
+    toast('Theme: ' + THEMES[themeIndex].label + (THEMES[themeIndex].key === 'auto' ? ' (follows device setting)' : ''));
   });
   applyTheme();
 
@@ -938,87 +938,87 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
      GRAPH DATA
      ============================================================ */
   var TYPES = {
-    issue:  { label:'Jira 이슈',    glow:'#0c66e4' },
+    issue:  { label:'Jira issue',    glow:'#0c66e4' },
     pr:     { label:'GitHub PR',    glow:'#22a06b' },
     doc:    { label:'Confluence ADR', glow:'#8270db' },
-    person: { label:'담당자',        glow:'#44546f' },
-    release:{ label:'릴리스',        glow:'#e56910' }
+    person: { label:'Owner',         glow:'#44546f' },
+    release:{ label:'Release',       glow:'#e56910' }
   };
 
   var NODES = [
     { id:'REL', key:'REL-2026.12', label:'REL 2026.12', type:'release', glyph:'R', r:26,
-      title:'12월 정기 배포', status:'게이트 차단', tone:'danger',
-      desc:'결제·세션·정산 7개 서비스를 포함한 정기 배포입니다. P0 이슈 1건과 6개의 열린 블로커 때문에 게이트가 차단되어 있습니다.',
-      meta:[['버전','2026.12'],['배포 시각','12-04 22:00 KST'],['포함 서비스','7개'],['게이트','차단']] },
+      title:'December regular release', status:'Gate blocked', tone:'danger',
+      desc:'The regular release covering seven payments, session, and settlement services. One P0 issue and six open blockers are holding the gate shut.',
+      meta:[['Version','2026.12'],['Deploy window','12-04 22:00 KST'],['Services','7'],['Gate','Blocked']] },
 
     { id:'PROJ-112', key:'PROJ-112', label:'PROJ-112', type:'issue', glyph:'J', r:27,
-      title:'재시도 정책 표준화', status:'검토 중', tone:'brand',
-      desc:'게이트웨이·주문·정산이 각자 다른 재시도 상한(3/5/무제한)을 씁니다. ADR-019 승인 후 공통 라이브러리로 합칠 예정이지만, 이번 배포에는 넣지 않는 쪽으로 검토 중입니다.',
-      meta:[['상태','검토 중'],['담당','박도윤'],['우선순위','P2'],['위험도','41'],['팀','플랫폼'],['갱신','3시간 전']] },
+      title:'Standardize retry policy', status:'In review', tone:'brand',
+      desc:'The gateway, orders, and settlement each cap retries differently (3 / 5 / unlimited). Once ADR-019 is approved we will fold them into one shared library, but the current plan is to keep it out of this release.',
+      meta:[['Status','In review'],['Owner','Doyun Park'],['Priority','P2'],['Risk','41'],['Team','Platform'],['Updated','3h ago']] },
 
     { id:'PROJ-104', key:'PROJ-104', label:'PROJ-104', type:'issue', glyph:'J', r:27,
-      title:'결제 타임아웃 장애', status:'진행 중', tone:'danger',
-      desc:'12월 1일 21:40부터 카드 승인 응답의 5.2%가 8초 타임아웃입니다. 재시도 3회 고정이 겹치며 커넥션 풀이 92%까지 고갈됐고, 현재 카나리 10%만 우회 배포된 상태입니다.',
-      meta:[['상태','진행 중'],['담당','김하늘'],['우선순위','P0 · Blocker'],['위험도','87'],['팀','결제 플랫폼'],['SLA','03:41 남음']] },
+      title:'Payment timeout incident', status:'In progress', tone:'danger',
+      desc:'Since 21:40 on Dec 1, 5.2% of card authorization calls have been timing out at 8 seconds. Retries pinned at 3 are compounding it, the connection pool is at 92% exhaustion, and only a 10% canary bypass has shipped.',
+      meta:[['Status','In progress'],['Owner','Sky Kim'],['Priority','P0 · Blocker'],['Risk','87'],['Team','Payments Platform'],['SLA','03:41 left']] },
 
     { id:'ADR-019', key:'ADR-019', label:'ADR-019', type:'doc', glyph:'A', r:25,
-      title:'결제 게이트웨이 재시도·타임아웃 정책', status:'승인됨', tone:'ok',
-      desc:'타임아웃 30초→8초, 재시도 2회, 서킷 브레이커 5초. 애플페이 경로만 12초 예외입니다. 결정 근거 3건과 되돌림 조건, 영향받는 서비스 목록이 함께 정리돼 있습니다.',
-      meta:[['스페이스','ENG'],['버전','v3 · 승인'],['소유자','박도윤'],['승인일','2026-11-30'],['참조','9개']] },
+      title:'Payment gateway retry and timeout policy', status:'Approved', tone:'ok',
+      desc:'Timeout 30s to 8s, two retries, a 5-second circuit breaker. The Apple Pay path keeps a 12-second exception. Three decision records, rollback conditions, and the list of affected services sit on the same page.',
+      meta:[['Space','ENG'],['Version','v3 · approved'],['Owner','Doyun Park'],['Approved','2026-11-30'],['References','9']] },
 
     { id:'PR-412', key:'PR #412', label:'PR #412', type:'pr', glyph:'#', r:23,
-      title:'fix: retry 상한 2회 + 지수 백오프', status:'리뷰 2/3', tone:'warn',
-      desc:'payments/gateway에 타임아웃 8초, 재시도 상한 2회, 멱등키 전파를 함께 넣는 수정입니다. 리뷰어 1명이 비어 있어 머지가 막혀 있습니다. CI는 통과했습니다.',
-      meta:[['저장소','payments/gateway'],['상태','리뷰 2/3'],['작성자','김하늘'],['변경','+124 / −38 · 파일 5'],['CI','통과']] },
+      title:'fix: cap retries at 2, add exponential backoff', status:'2/3 reviews', tone:'warn',
+      desc:'Adds an 8-second timeout, a two-retry cap, and idempotency-key propagation to payments/gateway. One reviewer slot is still empty, which blocks the merge. CI is green.',
+      meta:[['Repo','payments/gateway'],['Status','2/3 reviews'],['Author','Sky Kim'],['Diff','+124 / −38 · 5 files'],['CI','Passing']] },
 
     { id:'PROJ-108', key:'PROJ-108', label:'PROJ-108', type:'issue', glyph:'J', r:27,
-      title:'Redis 캐시 누수', status:'진행 중', tone:'danger',
-      desc:'세션 모듈 4.2.0 배포(11/29) 이후 session:* 키의 TTL 누락이 34%로 늘었습니다. 6시간마다 1.8GB씩 증가하며, eviction이 시작되면 인증 지연이 결제 타임아웃과 겹칩니다.',
-      meta:[['상태','진행 중'],['담당','이서준'],['우선순위','P1 · High'],['위험도','72'],['팀','결제 플랫폼'],['증가율','1.8GB / 6h']] },
+      title:'Redis cache leak', status:'In progress', tone:'danger',
+      desc:'Since session module 4.2.0 shipped on 11/29, 34% of session:* keys are missing a TTL. Memory grows by 1.8 GB every 6 hours, and once eviction starts, auth latency will collide with the payment timeouts.',
+      meta:[['Status','In progress'],['Owner','Seojun Lee'],['Priority','P1 · High'],['Risk','72'],['Team','Payments Platform'],['Growth','1.8GB / 6h']] },
 
     { id:'PR-418', key:'PR #418', label:'PR #418', type:'pr', glyph:'#', r:23,
-      title:'fix: session 키 TTL 30m 강제', status:'CI 실행 중', tone:'brand',
-      desc:'payments/session에서 TTL 백필 스크립트와 30분 TTL 강제를 추가합니다. 스테이징 부하 테스트 결과가 아직 없어 성능 검증이 블로커로 남아 있습니다.',
-      meta:[['저장소','payments/session'],['상태','CI 실행 중'],['작성자','이서준'],['변경','+61 / −12 · 파일 3'],['검증','스테이징 대기']] },
+      title:'fix: enforce a 30m TTL on session keys', status:'CI running', tone:'brand',
+      desc:'Adds a TTL backfill script and a forced 30-minute TTL in payments/session. Staging load-test results are not in yet, so the performance sign-off is still a blocker.',
+      meta:[['Repo','payments/session'],['Status','CI running'],['Author','Seojun Lee'],['Diff','+61 / −12 · 3 files'],['Validation','Awaiting staging']] },
 
-    { id:'P-haneul', key:'@haneul', label:'김하늘', type:'person', glyph:'김', r:22,
-      title:'김하늘 · 결제 플랫폼 리드', status:'', tone:'',
-      desc:'게이트웨이 코드 오너이자 PROJ-104 인시던트 커맨더입니다. 최근 90일 게이트웨이 커밋의 41%를 담당했습니다.',
-      meta:[['직무','결제 플랫폼 리드'],['팀','Payments'],['열린 이슈','6'],['리뷰 대기','2'],['커밋 비중','41%']] },
+    { id:'P-haneul', key:'@sky.kim', label:'Sky Kim', type:'person', glyph:'SK', r:22,
+      title:'Sky Kim · Payments platform lead', status:'', tone:'',
+      desc:'Gateway code owner and incident commander on PROJ-104. Authored 41% of the gateway commits in the last 90 days.',
+      meta:[['Role','Payments platform lead'],['Team','Payments'],['Open issues','6'],['Reviews waiting','2'],['Commit share','41%']] },
 
-    { id:'P-seojun', key:'@seojun', label:'이서준', type:'person', glyph:'이', r:22,
-      title:'이서준 · 백엔드 엔지니어', status:'', tone:'',
-      desc:'세션·인증 모듈 코드 오너입니다. Redis TTL 관련 커밋 12건을 최근 2주에 올렸고, PR #418을 작성했습니다.',
-      meta:[['직무','백엔드 엔지니어'],['팀','Session'],['열린 이슈','4'],['리뷰 대기','1'],['TTL 커밋','12건']] },
+    { id:'P-seojun', key:'@seojun.lee', label:'Seojun Lee', type:'person', glyph:'SL', r:22,
+      title:'Seojun Lee · Backend engineer', status:'', tone:'',
+      desc:'Code owner for the session and auth modules. Landed 12 TTL-related commits in the past two weeks and wrote PR #418.',
+      meta:[['Role','Backend engineer'],['Team','Session'],['Open issues','4'],['Reviews waiting','1'],['TTL commits','12']] },
 
-    { id:'P-doyun', key:'@doyun', label:'박도윤', type:'person', glyph:'박', r:22,
-      title:'박도윤 · SRE / 인시던트 커맨더', status:'', tone:'',
-      desc:'ADR-019 문서 소유자이자 PROJ-112 담당입니다. 게이트웨이·주문·정산의 재시도 정책을 공통 라이브러리로 합치는 작업을 이끌고 있습니다.',
-      meta:[['직무','SRE'],['팀','Platform'],['열린 이슈','9'],['리뷰 대기','3'],['ADR','4건']] },
+    { id:'P-doyun', key:'@doyun.park', label:'Doyun Park', type:'person', glyph:'DP', r:22,
+      title:'Doyun Park · SRE / Incident commander', status:'', tone:'',
+      desc:'Owns ADR-019 and PROJ-112. Leads the push to fold the gateway, orders, and settlement retry policies into one shared library.',
+      meta:[['Role','SRE'],['Team','Platform'],['Open issues','9'],['Reviews waiting','3'],['ADRs','4']] },
 
-    { id:'P-jiwon', key:'@jiwon', label:'최지원', type:'person', glyph:'최', r:22,
-      title:'최지원 · QA 리드', status:'', tone:'',
-      desc:'릴리스 QA 사인오프 담당입니다. PR #412 리뷰와 애플페이 회귀 세트를 함께 맡고 있습니다.',
-      meta:[['직무','QA 리드'],['팀','Quality'],['열린 이슈','5'],['리뷰 대기','2'],['회귀 세트','12건']] }
+    { id:'P-jiwon', key:'@jiwon.choi', label:'Jiwon Choi', type:'person', glyph:'JC', r:22,
+      title:'Jiwon Choi · QA lead', status:'', tone:'',
+      desc:'Owns release QA sign-off and is covering the PR #412 review alongside the Apple Pay regression set.',
+      meta:[['Role','QA lead'],['Team','Quality'],['Open issues','5'],['Reviews waiting','2'],['Regression set','12']] }
   ];
 
   var EDGES = [
-    { a:'PROJ-104', b:'PR-412',    kind:'fix',    label:'수정 PR' },
-    { a:'PROJ-108', b:'PR-418',    kind:'fix',    label:'수정 PR' },
-    { a:'PROJ-104', b:'ADR-019',   kind:'decide', label:'정책 근거' },
-    { a:'PROJ-112', b:'ADR-019',   kind:'decide', label:'승인 의존' },
-    { a:'PROJ-112', b:'PROJ-104',  kind:'prereq', label:'정책 선행' },
-    { a:'PROJ-108', b:'PROJ-104',  kind:'relate', label:'동일 근본 원인' },
-    { a:'PROJ-104', b:'REL',       kind:'block',  label:'릴리스 블로커' },
-    { a:'PROJ-108', b:'REL',       kind:'block',  label:'릴리스 블로커' },
-    { a:'PR-412',   b:'P-haneul',  kind:'own',    label:'작성자' },
-    { a:'PR-418',   b:'P-seojun',  kind:'own',    label:'작성자' },
-    { a:'PR-412',   b:'P-jiwon',   kind:'review', label:'리뷰 요청' },
-    { a:'ADR-019',  b:'P-doyun',   kind:'own',    label:'문서 소유자' },
-    { a:'PROJ-104', b:'P-doyun',   kind:'own',    label:'인시던트 커맨더' },
-    { a:'PROJ-108', b:'P-seojun',  kind:'own',    label:'담당자' },
-    { a:'PROJ-112', b:'P-doyun',   kind:'own',    label:'담당자' },
-    { a:'REL',      b:'P-jiwon',   kind:'review', label:'QA 사인오프' }
+    { a:'PROJ-104', b:'PR-412',    kind:'fix',    label:'Fix PR' },
+    { a:'PROJ-108', b:'PR-418',    kind:'fix',    label:'Fix PR' },
+    { a:'PROJ-104', b:'ADR-019',   kind:'decide', label:'Policy basis' },
+    { a:'PROJ-112', b:'ADR-019',   kind:'decide', label:'Needs approval' },
+    { a:'PROJ-112', b:'PROJ-104',  kind:'prereq', label:'Policy first' },
+    { a:'PROJ-108', b:'PROJ-104',  kind:'relate', label:'Same root cause' },
+    { a:'PROJ-104', b:'REL',       kind:'block',  label:'Release blocker' },
+    { a:'PROJ-108', b:'REL',       kind:'block',  label:'Release blocker' },
+    { a:'PR-412',   b:'P-haneul',  kind:'own',    label:'Author' },
+    { a:'PR-418',   b:'P-seojun',  kind:'own',    label:'Author' },
+    { a:'PR-412',   b:'P-jiwon',   kind:'review', label:'Review requested' },
+    { a:'ADR-019',  b:'P-doyun',   kind:'own',    label:'Doc owner' },
+    { a:'PROJ-104', b:'P-doyun',   kind:'own',    label:'Incident commander' },
+    { a:'PROJ-108', b:'P-seojun',  kind:'own',    label:'Assignee' },
+    { a:'PROJ-112', b:'P-doyun',   kind:'own',    label:'Assignee' },
+    { a:'REL',      b:'P-jiwon',   kind:'review', label:'QA sign-off' }
   ];
 
   var POS_WIDE = {
@@ -1155,7 +1155,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
   function updateCaption(sets){
     var cap = $('#graphCaption');
     if (!state.selected){
-      cap.textContent = '노드를 탭하면 연결된 영향 범위를 보여줍니다.';
+      cap.textContent = 'Tap a node to see what it touches.';
       return;
     }
     var n = NODE_MAP[state.selected];
@@ -1163,8 +1163,8 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     var blockers = EDGES.filter(function(e){
       return e.kind === 'block' && (e.a === state.selected || e.b === state.selected);
     }).length;
-    cap.innerHTML = '<b style="color:var(--ink)">' + esc(n.label) + '</b> 기준 2-hop 이웃 ' +
-      (sets.n1 + sets.n2) + '개 · 직접 연결 ' + edgeCount + '개' + (blockers ? ' · 릴리스 블로커 ' + blockers + '건' : '');
+    cap.innerHTML = '<b style="color:var(--ink)">' + esc(n.label) + '</b> · 2-hop neighbors ' +
+      (sets.n1 + sets.n2) + ' · direct links ' + edgeCount + (blockers ? ' · release blockers ' + blockers : '');
   }
 
   /* ---------------- detail ---------------- */
@@ -1183,11 +1183,10 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     var out = { status:n.status, tone:n.tone, desc:n.desc, meta:n.meta.slice() };
     if (n.id === 'REL'){
       var g = gateStats();
-      out.status = g.open === 0 ? '게이트 승인' : (g.open < 3 ? '게이트 조건부' : '게이트 차단');
+      out.status = g.open === 0 ? 'Gate approved' : (g.open < 3 ? 'Gate conditional' : 'Gate blocked');
       out.tone = g.open === 0 ? 'ok' : (g.open < 3 ? 'warn' : 'danger');
-      out.desc = '결제·세션·정산 7개 서비스를 포함한 정기 배포입니다. 현재 게이트는 ' + g.status +
-        '이고 열린 블로커는 ' + g.open + '건입니다. 보드에서 완화안을 적용하면 이 상태도 바뀝니다.';
-      out.meta = [['버전','2026.12'],['배포 시각','12-04 22:00 KST'],['포함 서비스','7개'],['게이트', g.status]];
+      out.desc = 'The regular release covering seven payments, session, and settlement services. Current gate status: ' + g.status + ', ' + g.open + ' open blockers. Applying mitigations on the board updates this view too.';
+      out.meta = [['Version','2026.12'],['Deploy window','12-04 22:00 KST'],['Services','7'],['Gate', g.status]];
       return out;
     }
     var tk = null;
@@ -1196,9 +1195,9 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
       out.status = tk.status;
       out.tone = tk.mitigated ? 'ok' : (tk.analyzed ? 'warn' : 'danger');
       out.meta = out.meta.map(function(m){
-        if (m[0] === '위험도') return ['위험도', String(tk.risk)];
-        if (m[0] === '담당') return ['담당', tk.owner];
-        if (m[0] === '상태') return ['상태', tk.status];
+        if (m[0] === 'Risk') return ['Risk', String(tk.risk)];
+        if (m[0] === 'Owner') return ['Owner', tk.owner];
+        if (m[0] === 'Status') return ['Status', tk.status];
         return m;
       });
     }
@@ -1228,7 +1227,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     });
     html += '</dl>';
 
-    html += '<div class="dt-sec"><h3>연결 <span>' + rels.length + '</span></h3><div class="rel-list">';
+    html += '<div class="dt-sec"><h3>Connections <span>' + rels.length + '</span></h3><div class="rel-list">';
     rels.forEach(function(r){
       var o = NODE_MAP[r.other];
       html += '<button class="rel-item" type="button" data-goto="' + r.other + '">' +
@@ -1239,8 +1238,8 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     html += '</div></div>';
 
     html += '<div class="dt-actions">' +
-      '<button class="btn primary sm" type="button" data-ask="' + id + '">Rovo에게 물어보기</button>' +
-      '<button class="btn ghost sm" type="button" data-focus="' + id + '">영향 범위 보기</button>' +
+      '<button class="btn primary sm" type="button" data-ask="' + id + '">Ask Rovo</button>' +
+      '<button class="btn ghost sm" type="button" data-focus="' + id + '">Show impact</button>' +
       '</div>';
 
     detailBody.innerHTML = html;
@@ -1254,16 +1253,16 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     var askBtn = $('#detailBody [data-ask]');
     if (askBtn){
       askBtn.addEventListener('click', function(){
-        var q = n.type === 'issue' ? n.key + ' 근본 원인 분석해줘' :
-                n.type === 'pr' ? n.key + ' 변경이 배포 위험에 미치는 영향은?' :
-                n.type === 'doc' ? n.key + ' 정책이 이번 릴리스에 적용됐는지 확인해줘' :
-                n.type === 'person' ? n.label + ' 담당 이슈 중 배포를 막는 것은?' :
-                'REL-2026.12 배포 가능 여부 판단해줘';
+        var q = n.type === 'issue' ? 'Analyze the root cause of ' + n.key :
+                n.type === 'pr' ? 'How does ' + n.key + ' change release risk?' :
+                n.type === 'doc' ? 'Is the ' + n.key + ' policy applied in this release?' :
+                n.type === 'person' ? 'Which of ' + n.label + "'s issues are blocking the release?" :
+                'Is REL-2026.12 ready to ship?';
         go('rovo');
         var input = $('#askInput');
         input.value = q;
         input.focus();
-        toast('질문을 입력했습니다. 보내기를 눌러 실행하세요.');
+        toast('Question added to the composer. Press send to run it.');
       });
     }
     var focusBtn = $('#detailBody [data-focus]');
@@ -1271,7 +1270,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
       focusBtn.addEventListener('click', function(){
         selectNode(id);
         if (detail.classList.contains('open')) closeSheet();
-        toast(n.label + '의 2-hop 영향 범위를 표시했습니다');
+        toast('Showing the 2-hop impact radius around ' + n.label);
       });
     }
   }
@@ -1291,7 +1290,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
   $('#clearSel').addEventListener('click', function(){
     state.selected = null;
     applyGraph();
-    detailBody.innerHTML = '<div class="empty"><span class="big">◎</span>노드를 탭하면<br>연결 · 담당 · 위험도가 표시됩니다.</div>';
+    detailBody.innerHTML = '<div class="empty"><span class="big">◎</span>Tap a node to see<br>links, owners, and risk.</div>';
     closeSheet();
   });
 
@@ -1345,76 +1344,76 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
      ============================================================ */
   var TICKETS = [
     {
-      key:'PROJ-104', title:'결제 타임아웃 장애 (카드 승인 5.2%)',
-      team:'결제 플랫폼', owner:'김하늘', pri:'P0', status:'진행 중',
+      key:'PROJ-104', title:'Payment timeout incident (5.2% of card authorizations)',
+      team:'Payments Platform', owner:'Sky Kim', pri:'P0', status:'In progress',
       risk:87, base:87,
       blockers:[
-        { text:'PR #412 리뷰어 1명 미지정', open:true },
-        { text:'재시도 상한 3회 → 카나리 10%만 우회', open:true }
+        { text:'PR #412 is missing one reviewer', open:true },
+        { text:'Retries still capped at 3 · only a 10% canary bypassed', open:true }
       ],
-      sug:'김하늘', why:'최근 90일 게이트웨이 커밋 41% · 인시던트 커맨더',
+      sug:'Sky Kim', why:'41% of gateway commits in 90 days · incident commander',
       analysis:[
-        '2-hop 이웃 10개를 조회했습니다. 유사 인시던트 PROJ-061 · 077 · 093 모두 재시도 폭주가 선행했습니다.',
-        'PR #412 diff에서 재시도 상한이 아직 3회이고, 재시도 시 멱등키가 재사용되지 않는 것을 확인했습니다.',
-        'ADR-019 정책(8초 · 2회 · 서킷 5초)을 적용하면 p95가 4.1s → 1.8s로 줄어들 것으로 추정됩니다.'
+        'Queried 10 2-hop neighbors. Similar incidents PROJ-061, 077, and 093 were all preceded by a retry storm.',
+        'The PR #412 diff still caps retries at 3, and it does not reuse an idempotency key on retry.',
+        'Applying the ADR-019 policy (8s · 2 retries · 5s circuit) should take p95 from 4.1s to about 1.8s.'
       ],
-      mitigation:'PR #412를 카나리 100%로 확대하고 재시도 상한을 2회로 낮춥니다. 서킷 브레이커 5초를 함께 켭니다.',
-      effect:'실패율 5.2% → 0.4% · p95 4.1s → 1.8s'
+      mitigation:'Roll PR #412 out to 100% of the canary and lower the retry cap to 2, with the 5-second circuit breaker enabled.',
+      effect:'Failure rate 5.2% → 0.4% · p95 4.1s → 1.8s'
     },
     {
-      key:'PROJ-108', title:'Redis 캐시 누수 (session TTL 누락)',
-      team:'결제 플랫폼', owner:'이서준', pri:'P1', status:'진행 중',
+      key:'PROJ-108', title:'Redis cache leak (missing session TTL)',
+      team:'Payments Platform', owner:'Seojun Lee', pri:'P1', status:'In progress',
       risk:72, base:72,
       blockers:[
-        { text:'PR #418 스테이징 성능 검증 대기', open:true }
+        { text:'Waiting on staging performance results for PR #418', open:true }
       ],
-      sug:'이서준', why:'session 모듈 코드 오너 · TTL 관련 커밋 12건',
+      sug:'Seojun Lee', why:'Owns the session module · 12 TTL commits',
       analysis:[
-        '4.2.0 배포(11/29) 이후 session:* 키의 TTL 누락이 34%로 늘었습니다.',
-        'PR #418에 백필 스크립트는 있지만 스테이징 부하 테스트 결과가 첨부되지 않았습니다.',
-        '메모리 증가율 1.8GB/6h → eviction 시 인증 지연이 결제 타임아웃과 겹칩니다.'
+        'Since 4.2.0 shipped on 11/29, missing TTLs on session:* keys rose to 34%.',
+        'PR #418 has the backfill script, but no staging load-test results are attached.',
+        'Memory grows 1.8GB every 6h; once eviction kicks in, auth latency collides with the payment timeouts.'
       ],
-      mitigation:'PR #418을 머지하고 TTL 백필을 야간 배치로 1회 실행합니다. maxmemory-policy를 volatile-lru로 고정합니다.',
-      effect:'메모리 증가율 0 · 인증 p99 210ms → 120ms'
+      mitigation:'Merge PR #418 and run the TTL backfill once as an overnight job. Pin maxmemory-policy to volatile-lru.',
+      effect:'Memory growth flat · auth p99 210ms → 120ms'
     },
     {
-      key:'PROJ-112', title:'재시도 정책 표준화 (공통 라이브러리)',
-      team:'플랫폼', owner:'박도윤', pri:'P2', status:'검토 중',
+      key:'PROJ-112', title:'Standardize retry policy (shared library)',
+      team:'Platform', owner:'Doyun Park', pri:'P2', status:'In review',
       risk:41, base:41,
       blockers:[
-        { text:'공통 재시도 라이브러리 벤치마크 미완', open:true },
-        { text:'애플페이 12초 예외 케이스 테스트 없음', open:true }
+        { text:'Shared retry library benchmarks are incomplete', open:true },
+        { text:'No test for the Apple Pay 12-second exception', open:true }
       ],
-      sug:'박도윤', why:'ADR-019 소유자 · 재시도 정책 작업 리드',
+      sug:'Doyun Park', why:'Owns ADR-019 · leads the retry policy work',
       analysis:[
-        '세 서비스의 재시도 상한이 3 / 5 / 무제한으로 갈라져 있습니다.',
-        'ADR-019 예외(애플페이 12초)에 대한 테스트가 아직 없습니다.',
-        '표준화 시 변경 범위는 3개 서비스 · 9개 호출 지점입니다.'
+        'The three services cap retries at 3, 5, and unlimited respectively.',
+        'There is still no test for the ADR-019 exception (Apple Pay at 12 seconds).',
+        'Standardizing touches 3 services and 9 call sites.'
       ],
-      mitigation:'공통 라이브러리 v0.9를 이번 배포에서 제외하고 1월 배포로 미룹니다. 릴리스 범위에서 빼 블로커를 해제합니다.',
-      effect:'릴리스 범위 축소 · 변경 위험 41 → 18'
+      mitigation:'Keep shared library v0.9 out of this release and move it to January, which clears the blocker by shrinking the release scope.',
+      effect:'Smaller release scope · change risk 41 → 18'
     },
     {
-      key:'PAY-2211', title:'애플페이 환불 멱등성 누락',
-      team:'결제 플랫폼', owner:'최지원', pri:'P1', status:'QA 대기',
+      key:'PAY-2211', title:'Missing idempotency on Apple Pay refunds',
+      team:'Payments Platform', owner:'Jiwon Choi', pri:'P1', status:'Awaiting QA',
       risk:58, base:58,
       blockers:[
-        { text:'QA 회귀 세트 12건 미실행', open:true }
+        { text:'12 QA regression cases not run', open:true }
       ],
-      sug:'최지원', why:'QA 리드 · 애플페이 회귀 세트 오너',
+      sug:'Jiwon Choi', why:'QA lead · owns the Apple Pay regression set',
       analysis:[
-        '환불 요청 재전송 시 중복 환불이 발생하는 경로 2건을 확인했습니다.',
-        'PR #409에 멱등키 저장 로직은 있으나 QA 회귀 12건이 실행되지 않았습니다.',
-        '영향 범위는 애플페이 환불에 한정되고 카드 환불 경로는 영향이 없습니다.'
+        'Found two paths where re-sending a refund request produces a duplicate refund.',
+        'PR #409 has the idempotency-key storage, but none of the 12 QA regression cases have run.',
+        'Impact is limited to Apple Pay refunds; the card refund path is unaffected.'
       ],
-      mitigation:'회귀 12건을 오늘 18:00까지 실행하고, 실패 시 애플페이 환불만 피처 플래그로 끕니다.',
-      effect:'중복 환불 위험 제거 · 위험 58 → 26'
+      mitigation:'Run the 12 regression cases by 18:00 today, and turn Apple Pay refunds off behind a feature flag if any fail.',
+      effect:'Duplicate-refund risk removed · risk 58 → 26'
     }
   ];
 
   TICKETS.forEach(function(t){
     t.analyzed = false; t.mitigated = false; t.assigned = false;
-    t.busy = null; t.log = []; t.status = t.status || '진행 중';
+    t.busy = null; t.log = []; t.status = t.status || 'In progress';
   });
 
   var boardGrid = $('#boardGrid');
@@ -1434,10 +1433,10 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     html += '<div class="t-title">' + esc(t.title) + '</div>';
 
     html += '<div class="t-meta">' +
-      '<span class="chipmini owner">담당 ' + esc(t.owner) + '</span>' +
+      '<span class="chipmini owner">Owner ' + esc(t.owner) + '</span>' +
       '<span class="chipmini">' + esc(t.team) + '</span>' +
       '<span class="chipmini">' + esc(t.status) + '</span>' +
-      '<span class="chipmini">블로커 ' + openB + '</span></div>';
+      '<span class="chipmini">Blockers ' + openB + '</span></div>';
 
     if (t.blockers.length){
       html += '<ul class="blockers">';
@@ -1448,7 +1447,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     }
 
     if (t.analyzed){
-      html += '<div class="analysis"><div class="analysis-h">Rovo 분석</div>';
+      html += '<div class="analysis"><div class="analysis-h">Rovo analysis</div>';
       t.analysis.forEach(function(a){ html += '<p>' + esc(a) + '</p>'; });
       html += '</div>';
     }
@@ -1463,11 +1462,11 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
 
     html += '<div class="actions">';
     html += '<button class="btn primary sm" type="button" data-act="analyze" data-key="' + t.key + '"' +
-      (busy ? ' disabled' : '') + '>' + (busy === 'analyze' ? '<span class="spin"></span>분석 중' : (t.analyzed ? '다시 분석' : 'Rovo 자동 분석')) + '</button>';
+      (busy ? ' disabled' : '') + '>' + (busy === 'analyze' ? '<span class="spin"></span>Analyzing' : (t.analyzed ? 'Re-analyze' : 'Auto-analyze')) + '</button>';
     html += '<button class="btn ghost sm" type="button" data-act="assign" data-key="' + t.key + '"' +
-      (busy || t.assigned ? ' disabled' : '') + '>' + (busy === 'assign' ? '<span class="spin"></span>배정 중' : (t.assigned ? '배정 완료' : '담당자 배정')) + '</button>';
+      (busy || t.assigned ? ' disabled' : '') + '>' + (busy === 'assign' ? '<span class="spin"></span>Assigning' : (t.assigned ? 'Assigned' : 'Suggest owner')) + '</button>';
     html += '<button class="btn ghost sm" type="button" data-act="mitigate" data-key="' + t.key + '"' +
-      (busy || t.mitigated ? ' disabled' : '') + '>' + (busy === 'mitigate' ? '<span class="spin"></span>적용 중' : (t.mitigated ? '완화 적용됨' : '리스크 완화안 적용')) + '</button>';
+      (busy || t.mitigated ? ' disabled' : '') + '>' + (busy === 'mitigate' ? '<span class="spin"></span>Applying' : (t.mitigated ? 'Mitigated' : 'Apply mitigation')) + '</button>';
     html += '</div>';
 
     html += '</article>';
@@ -1486,7 +1485,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     });
     var avg = sum / TICKETS.length;
     var overall = Math.round(max * 0.6 + avg * 0.4);
-    var status = open === 0 ? '승인 가능' : (open >= 3 ? '배포 차단' : '조건부 승인');
+    var status = open === 0 ? 'Clear to ship' : (open >= 3 ? 'Release blocked' : 'Conditional approval');
     return { open:open, high:high, mit:mit, max:max, avg:avg, overall:overall, status:status };
   }
 
@@ -1507,11 +1506,11 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     dot.className = 'gate-dot' + (g.open === 0 ? ' t-ok' : (g.open < 3 ? ' t-warn' : ''));
 
     $('#gateStatus').textContent = g.status;
-    $('#gateSub').textContent = '열린 블로커 ' + g.open + '건 · 위험 60 이상 ' + g.high + '건';
+    $('#gateSub').textContent = g.open + ' open blocker' + (g.open === 1 ? '' : 's') + ' · ' + g.high + ' ticket' + (g.high === 1 ? '' : 's') + ' at risk 60+';
     $('#gateStatus').style.color = g.open === 0 ? 'var(--ok)' : (g.open < 3 ? 'var(--warn)' : 'var(--danger)');
 
     var hdr = $('#hdrGate');
-    $('#hdrGateText').textContent = '게이트 ' + (g.open === 0 ? '승인 가능' : (g.open < 3 ? '조건부' : '차단'));
+    $('#hdrGateText').textContent = 'Gate ' + (g.open === 0 ? 'clear' : (g.open < 3 ? 'conditional' : 'blocked'));
     hdr.className = 'pill ' + (g.open === 0 ? 't-ok' : (g.open < 3 ? 't-warn' : 't-danger'));
   }
 
@@ -1531,16 +1530,16 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
 
     if (act === 'analyze'){
       t.busy = 'analyze';
-      t.log.push({ text:'twg.get_neighbors · jira.get_issue_context · github.get_pr_diff 호출' });
+      t.log.push({ text:'Called twg.get_neighbors · jira.get_issue_context · github.get_pr_diff' });
       renderBoard();
       setTimeout(function(){
         var before = t.risk;
         t.busy = null;
         t.analyzed = true;
         t.risk = Math.max(14, t.risk - 4);
-        t.log.push({ text:'유사 인시던트 ' + (2 + (t.base % 3)) + '건 매칭 · 리스크 재계산 ' + before + ' → ' + t.risk, ok:true });
+        t.log.push({ text:'Matched ' + (2 + (t.base % 3)) + ' similar incidents · risk recalculated ' + before + ' → ' + t.risk, ok:true });
         renderBoard();
-        toast(key + ' 분석 완료 · 리스크 ' + before + ' → ' + t.risk, 'ok');
+        toast(key + ' analysis complete · risk ' + before + ' → ' + t.risk, 'ok');
       }, 1500);
       return;
     }
@@ -1553,18 +1552,18 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
         t.assigned = true;
         t.owner = t.sug;
         t.risk = Math.max(14, t.risk - 3);
-        t.log.push({ text:'담당자 배정: ' + t.sug + ' — ' + t.why, ok:true });
+        t.log.push({ text:'Assigned to ' + t.sug + ' — ' + t.why, ok:true });
         renderBoard();
-        toast(t.sug + ' 님을 담당자로 배정했습니다 (시뮬레이션)', 'ok');
+        toast('Assigned ' + t.sug + ' (simulated)', 'ok');
       }, 900);
       return;
     }
 
     if (act === 'mitigate'){
       if (!t.analyzed){
-        t.log.push({ text:'완화안은 Rovo 분석 이후에 적용할 수 있습니다.' });
+        t.log.push({ text:'Run the Rovo analysis before applying a mitigation.' });
         renderBoard();
-        toast('먼저 Rovo 자동 분석을 실행하세요', 'warn');
+        toast('Run the Rovo analysis first', 'warn');
         return;
       }
       if (t.mitigated) return;
@@ -1576,11 +1575,11 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
         t.mitigated = true;
         t.blockers.forEach(function(b){ b.open = false; });
         t.risk = Math.round(t.risk * 0.55);
-        t.status = '완화 적용';
+        t.status = 'Mitigated';
         t.log.push({ text:t.mitigation });
-        t.log.push({ text:'예상 효과: ' + t.effect + ' · 위험 ' + before + ' → ' + t.risk, ok:true });
+        t.log.push({ text:'Projected effect: ' + t.effect + ' · risk ' + before + ' → ' + t.risk, ok:true });
         renderBoard();
-        toast(key + ' 완화안 적용 · 위험 ' + before + ' → ' + t.risk, 'ok');
+        toast(key + ' mitigation applied · risk ' + before + ' → ' + t.risk, 'ok');
       }, 1300);
       return;
     }
@@ -1617,7 +1616,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     var wrap = document.createElement('div');
     wrap.className = 'msg ' + role;
     wrap.innerHTML = '<div class="avatar ' + (role === 'user' ? 'u' : 'a') + '" aria-hidden="true">' +
-      (role === 'user' ? '나' : 'R') + '</div><div class="bubble">' + inner + '</div>';
+      (role === 'user' ? 'You' : 'R') + '</div><div class="bubble">' + inner + '</div>';
     chatLog.appendChild(wrap);
     scrollChat();
     return wrap;
@@ -1625,7 +1624,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
 
   function traceReset(){
     traceList.innerHTML = '';
-    $('#traceMeta').textContent = '실행 준비';
+    $('#traceMeta').textContent = 'Ready to run';
   }
 
   function traceAdd(tool){
@@ -1635,7 +1634,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     el.innerHTML = '<div class="tr-head"><span class="tdot"></span><code>' + esc(tool.name) + '</code>' +
       '<span class="tr-ms">…</span></div>' +
       '<div class="tr-args">' + esc(tool.args) + '</div>' +
-      '<details class="tr-payload"><summary>요청 / 응답</summary>' +
+      '<details class="tr-payload"><summary>Request / response</summary>' +
       '<pre>' + esc(tool.payload) + '</pre><pre class="resp">' + esc(tool.resp) + '</pre></details>';
     traceList.appendChild(el);
     traceList.scrollTop = traceList.scrollHeight;
@@ -1663,11 +1662,11 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
   function addApproval(container, action){
     var el = document.createElement('div');
     el.className = 'approval';
-    el.innerHTML = '<div class="ap-h"><span class="ap-badge">승인 필요</span><code>' + esc(action.tool) + '</code></div>' +
+    el.innerHTML = '<div class="ap-h"><span class="ap-badge">Approval needed</span><code>' + esc(action.tool) + '</code></div>' +
       '<div class="ap-body">' + esc(action.detail) + '</div>' +
       (action.payload ? '<pre class="ap-payload">' + esc(action.payload) + '</pre>' : '') +
-      '<div class="ap-actions"><button class="btn primary sm" type="button" data-ap="ok">승인하고 실행</button>' +
-      '<button class="btn ghost sm" type="button" data-ap="no">취소</button></div>';
+      '<div class="ap-actions"><button class="btn primary sm" type="button" data-ap="ok">Approve &amp; run</button>' +
+      '<button class="btn ghost sm" type="button" data-ap="no">Cancel</button></div>';
 
     el.addEventListener('click', function(ev){
       var b = ev.target.closest ? ev.target.closest('button[data-ap]') : null;
@@ -1676,11 +1675,11 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
       var acts = el.querySelector('.ap-actions');
       if (ok){
         el.classList.add('approved');
-        el.querySelector('.ap-badge').textContent = '승인됨';
-        acts.innerHTML = '<span class="ap-done">✔ 실행 완료 · ' + esc(action.done || '변경 사항이 반영되었습니다') + '</span>';
-        toast(action.tool + ' 실행 완료 (시뮬레이션)', 'ok');
+        el.querySelector('.ap-badge').textContent = 'Approved';
+        acts.innerHTML = '<span class="ap-done">✔ Done · ' + esc(action.done || 'the change was applied') + '</span>';
+        toast(action.tool + ' completed (simulated)', 'ok');
       } else {
-        acts.innerHTML = '<span class="ap-done" style="color:var(--ink-3)">취소됨 · 아무것도 기록되지 않았습니다</span>';
+        acts.innerHTML = '<span class="ap-done" style="color:var(--ink-3)">Cancelled · nothing was written</span>';
       }
     });
     container.appendChild(el);
@@ -1697,12 +1696,12 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
       b.addEventListener('click', function(){
         if (a.type === 'nav'){
           go(a.view);
-          toast(a.toast || '이동했습니다');
+          toast(a.toast || 'Moved to that view');
           return;
         }
         if (b.disabled) return;
         b.disabled = true;
-        b.textContent = a.label + ' · 승인 대기';
+        b.textContent = a.label + ' · awaiting approval';
         addApproval(answerBlocks, a);
         scrollChat();
       });
@@ -1717,108 +1716,108 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     { name:'twg.get_neighbors', args:'node=PROJ-104 · depth=2',
       payload:'{ "node": "PROJ-104", "depth": 2,\n  "include": ["issue","pull_request","adr","person"] }',
       resp:'{ "nodes": 10, "edges": 9, "roots": ["PROJ-104"], "truncated": false }',
-      result:'노드 10 · 연결 9', ms:412 },
+      result:'10 nodes · 9 links', ms:412 },
     { name:'jira.get_issue_context', args:'key=PROJ-104',
       payload:'{ "key": "PROJ-104", "expand": ["comments","changelog"] }',
       resp:'{ "key": "PROJ-104", "status": "In Progress", "priority": "P0",\n  "comments": 12, "attachments": 3, "sla_left": "03:41" }',
-      result:'코멘트 12 · 첨부 3 · SLA 03:41', ms:356 },
+      result:'12 comments · 3 attachments · SLA 03:41', ms:356 },
     { name:'github.get_pr_diff', args:'repo=payments/gateway · pr=412',
       payload:'{ "repo": "payments/gateway", "pull_number": 412,\n  "include": ["files","check_runs"] }',
       resp:'{ "files": 5, "additions": 124, "deletions": 38,\n  "check_runs": "success", "retry_max": 3, "idempotency": "not_reused" }',
-      result:'파일 5 · +124 / −38 · CI 통과', ms:688 },
-    { name:'confluence.search_adr', args:'query="결제 타임아웃 재시도" · space=ENG',
-      payload:'{ "query": "결제 타임아웃 재시도", "space": "ENG",\n  "limit": 3, "type": "adr" }',
-      resp:'{ "results": [ { "id": "ADR-019", "score": 0.93,\n  "title": "결제 게이트웨이 재시도·타임아웃 정책", "status": "Approved" } ] }',
-      result:'일치 1건 · ADR-019 (0.93)', ms:298 }
+      result:'5 files · +124 / −38 · CI green', ms:688 },
+    { name:'confluence.search_adr', args:'query="payment timeout retry" · space=ENG',
+      payload:'{ "query": "payment timeout retry", "space": "ENG",\n  "limit": 3, "type": "adr" }',
+      resp:'{ "results": [ { "id": "ADR-019", "score": 0.93,\n  "title": "Payment gateway retry and timeout policy", "status": "Approved" } ] }',
+      result:'1 match · ADR-019 (0.93)', ms:298 }
   ];
 
   var TOOLS_RELEASE = [
     { name:'twg.get_release_blockers', args:'version=2026.12',
       payload:'{ "version": "2026.12", "include": ["jira","pull_request","adr"] }',
       resp:'{ "blockers": 6, "by_type": { "pull_request": 3, "issue": 2, "qa": 1 },\n  "risk_tickets": 3 }',
-      result:'블로커 6 · 위험 티켓 3', ms:388 },
+      result:'6 blockers · 3 at-risk tickets', ms:388 },
     { name:'jira.search_issues', args:'fixVersion="2026.12" AND status != Done',
       payload:'{ "jql": "project = PROJ AND fixVersion = \\"2026.12\\" AND status != Done",\n  "fields": ["key","priority","status"] }',
       resp:'{ "total": 14, "p0": 1, "p1": 2, "unassigned": 1 }',
-      result:'이슈 14 · P0 1 · P1 2', ms:512 },
+      result:'14 issues · P0 1 · P1 2', ms:512 },
     { name:'github.get_pr_status', args:'prs=[412, 418]',
       payload:'{ "repo": "payments/gateway", "pull_numbers": [412, 418] }',
       resp:'{ "412": { "review": "2/3", "checks": "success" },\n  "418": { "review": "1/2", "checks": "running" } }',
-      result:'리뷰 대기 1 · CI 실행 1', ms:606 },
+      result:'1 review pending · 1 CI running', ms:606 },
     { name:'twg.compute_blast_radius', args:'node=REL-2026.12',
       payload:'{ "node": "REL-2026.12", "include": ["services","teams","customers"] }',
       resp:'{ "services": 7, "teams": 4, "customer_channels": 3,\n  "blocked_services": ["gateway","session"] }',
-      result:'서비스 7 · 팀 4 · 채널 3', ms:344 }
+      result:'7 services · 4 teams · 3 channels', ms:344 }
   ];
 
   var TOOLS_RETRO = [
     { name:'jira.get_issue_context', args:'key=PROJ-104',
       payload:'{ "key": "PROJ-104", "expand": ["comments","changelog"] }',
       resp:'{ "comments": 12, "changelog": 21, "resolution": null }',
-      result:'코멘트 12 · 변경 21', ms:334 },
+      result:'12 comments · 21 changes', ms:334 },
     { name:'twg.get_timeline', args:'node=PROJ-104 · 21:00–23:30',
       payload:'{ "node": "PROJ-104",\n  "from": "2026-12-01T21:00:00+09:00", "to": "2026-12-01T23:30:00+09:00" }',
       resp:'{ "events": 23, "deploys": 2, "alerts": 4, "first_alert": "21:41" }',
-      result:'이벤트 23 · 알림 4 · 첫 알림 21:41', ms:452 },
-    { name:'confluence.search_adr', args:'query="재시도 상한 서킷 브레이커"',
-      payload:'{ "query": "재시도 상한 서킷 브레이커", "space": "ENG" }',
+      result:'23 events · 4 alerts · first alert 21:41', ms:452 },
+    { name:'confluence.search_adr', args:'query="retry cap circuit breaker"',
+      payload:'{ "query": "retry cap circuit breaker", "space": "ENG" }',
       resp:'{ "results": [ { "id": "ADR-019", "score": 0.91 } ] }',
-      result:'ADR-019 참조', ms:276 },
+      result:'ADR-019 referenced', ms:276 },
     { name:'confluence.get_page_template', args:'space=ENG · template=incident-retro',
       payload:'{ "space": "ENG", "template": "incident-retro", "version": 4 }',
-      resp:'{ "sections": ["요약","타임라인","근본 원인","잘한 점","액션 아이템"] }',
-      result:'템플릿 v4 · 섹션 5', ms:312 }
+      resp:'{ "sections": ["Summary","Timeline","Root cause","What went well","Action items"] }',
+      result:'Template v4 · 5 sections', ms:312 }
   ];
 
   /* ---------- answers ---------- */
   function ansRca(){
     return [
-      { t:'h', x:'결론: 타임아웃이 아니라 **재시도 폭주**입니다' },
-      { t:'p', x:'PROJ-104의 8초 타임아웃은 증상이고, 실제 원인은 재시도 3회 고정과 커넥션 풀 92% 고갈입니다. 그래프에서 연결된 PR #412와 ADR-019가 같은 지점을 가리킵니다.' },
-      { t:'li', x:'코멘트 12건 중 9건이 21:40~22:10에 몰려 있습니다. 배포 직후가 아니라 트래픽 피크에서 시작됐습니다.' },
-      { t:'li', x:'PR #412 diff에서 재시도 상한이 아직 3회로 남아 있고, 재시도 시 멱등키가 재사용되지 않습니다.' },
-      { t:'li', x:'ADR-019는 이미 8초 · 2회 · 서킷 5초를 승인했습니다. 코드만 정책을 따라가지 못한 상태입니다.' },
-      { t:'li', x:'PROJ-108(Redis TTL 누수)은 별개 원인이지만 같은 커넥션 풀을 공유해 영향 범위를 넓힙니다.' },
-      { t:'p', x:'**권고**: ① PR #412를 카나리 100%로 확대 ② 재시도 상한 2회 적용 ③ 이번 배포에서 PROJ-108 제외.' },
-      { t:'note', x:'근거: 그래프 2-hop 이웃 10개 · Jira 코멘트 12건 · PR 파일 5개 · ADR-019 v3' }
+      { t:'h', x:'Verdict: this is a **retry storm**, not a timeout' },
+      { t:'p', x:'The 8-second timeout in PROJ-104 is a symptom. The cause is retries pinned at 3 with the connection pool 92% exhausted. PR #412 and ADR-019 both point at the same spot in the graph.' },
+      { t:'li', x:'9 of the 12 comments land between 21:40 and 22:10 — this started at the traffic peak, not right after a deploy.' },
+      { t:'li', x:'The PR #412 diff still caps retries at 3, and it does not carry the idempotency key across retries.' },
+      { t:'li', x:'ADR-019 already approved 8s · 2 retries · a 5s circuit. Only the code has not caught up to the policy.' },
+      { t:'li', x:'PROJ-108 (the Redis TTL leak) has a different cause, but it shares the same connection pool and widens the blast radius.' },
+      { t:'p', x:'**Recommendation**: 1) take PR #412 to 100% of the canary, 2) apply the two-retry cap, 3) keep PROJ-108 out of this release.' },
+      { t:'note', x:'Sources: 10 2-hop neighbors · 12 Jira comments · 5 PR files · ADR-019 v3' }
     ];
   }
 
   function ansRelease(){
     var g = gateStats();
     var out = [];
-    var verdict = g.open === 0 ? '승인 가능' : (g.open >= 3 ? '차단' : '조건부 승인');
-    out.push({ t:'h', x:'배포 게이트 판정: **' + verdict + '**' });
-    out.push({ t:'p', x:'REL-2026.12(12-04 22:00 KST) 기준으로 Jira · GitHub · 그래프를 교차 확인했습니다. 열린 블로커 ' + g.open + '건, 위험 60 이상 티켓 ' + g.high + '건입니다.' });
+    var verdict = g.open === 0 ? 'Clear to ship' : (g.open >= 3 ? 'Blocked' : 'Conditional approval');
+    out.push({ t:'h', x:'Release gate: **' + verdict + '**' });
+    out.push({ t:'p', x:'Cross-checked Jira, GitHub, and the graph for REL-2026.12 (12-04 22:00 KST). ' + g.open + ' open blockers and ' + g.high + ' tickets at risk 60 or above.' });
     TICKETS.forEach(function(t){
       var openB = t.blockers.filter(function(b){ return b.open; });
       if (openB.length){
-        out.push({ t:'li', x:t.key + ' · 위험 ' + t.risk + ' · **차단**: ' + openB.map(function(b){ return b.text; }).join(', ') });
+        out.push({ t:'li', x:t.key + ' · risk ' + t.risk + ' · **blocked**: ' + openB.map(function(b){ return b.text; }).join(', ') });
       } else {
-        out.push({ t:'li', x:t.key + ' · 위험 ' + t.risk + ' · **통과**' });
+        out.push({ t:'li', x:t.key + ' · risk ' + t.risk + ' · **clear**' });
       }
     });
     if (g.open === 0){
-      out.push({ t:'p', x:'모든 블로커가 해제되어 배포를 진행할 수 있습니다. 배포 후 30분간 카나리 지표(실패율 · p95)를 감시하세요.' });
+      out.push({ t:'p', x:'Every blocker is cleared, so this can ship. Watch the canary metrics (failure rate and p95) for 30 minutes after the deploy.' });
     } else if (g.open < 3){
-      out.push({ t:'p', x:'조건부 승인입니다. 남은 블로커를 해제하면 그대로 배포 가능하고, 해제되지 않으면 해당 서비스만 제외하고 배포하세요.' });
+      out.push({ t:'p', x:'Conditional approval. Clear the remaining blockers and it ships as is; if they stay open, ship with those services excluded.' });
     } else {
-      out.push({ t:'p', x:'현재 상태로는 배포를 권하지 않습니다. 가장 큰 두 축은 PR #412 리뷰와 PR #418 스테이징 검증입니다.' });
+      out.push({ t:'p', x:'I would not ship in this state. The two biggest levers are the PR #412 review and the PR #418 staging validation.' });
     }
-    out.push({ t:'note', x:'재판정: 보드에서 완화안을 적용하면 이 답변도 바뀝니다.' });
+    out.push({ t:'note', x:'Re-check: applying mitigations on the board changes this answer.' });
     return out;
   }
 
   function ansRetro(){
     return [
-      { t:'h', x:'Confluence 회고 초안' },
-      { t:'p', x:'ENG 스페이스의 `Incident Retro` 템플릿 v4에 맞춰 작성했습니다. 페이지 생성은 승인 후에 실행됩니다.' },
-      { t:'li', x:'**요약** — 12/01 21:40~23:05 카드 승인 p95 12.4s, 실패율 5.2%. 카나리 우회 후 22:40에 안정화.' },
-      { t:'li', x:'**타임라인** — 21:41 첫 알림 → 21:52 인시던트 선언 → 22:12 PR #412 카나리 → 22:40 실패율 0.6%.' },
-      { t:'li', x:'**근본 원인** — 재시도 3회 고정 + 멱등키 미전파로 커넥션 풀 고갈. ADR-019 정책 미적용.' },
-      { t:'li', x:'**잘한 점** — 그래프로 PROJ-108을 같은 풀 공유 대상으로 15분 만에 식별.' },
-      { t:'li', x:'**액션 3건** — ① 재시도 라이브러리 v0.9 1월 배포 ② 멱등키 재사용 테스트 추가 ③ Redis TTL 알림 대시보드.' },
-      { t:'note', x:'근거: 이벤트 23건 · 코멘트 12건 · ADR-019 · 템플릿 v4' }
+      { t:'h', x:'Confluence postmortem draft' },
+      { t:'p', x:'Written against the `Incident Retro` template v4 in the ENG space. The page is created only after you approve.' },
+      { t:'li', x:'**Summary** — Dec 1, 21:40–23:05: card authorization p95 at 12.4s, failure rate 5.2%. Stabilized at 22:40 after the canary bypass.' },
+      { t:'li', x:'**Timeline** — 21:41 first alert → 21:52 incident declared → 22:12 PR #412 canary → 22:40 failure rate 0.6%.' },
+      { t:'li', x:'**Root cause** — retries pinned at 3 and no idempotency-key propagation, which drained the connection pool. ADR-019 was never applied.' },
+      { t:'li', x:'**What went well** — the graph flagged PROJ-108 as sharing the same pool within 15 minutes.' },
+      { t:'li', x:'**Three actions** — 1) ship the retry library v0.9 in January, 2) add idempotency-key reuse tests, 3) build a Redis TTL alert dashboard.' },
+      { t:'note', x:'Sources: 23 events · 12 comments · ADR-019 · template v4' }
     ];
   }
 
@@ -1827,13 +1826,13 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     var label = n ? n.label : nodeKey;
     var sets = bfs(state.selected || nodeKey, 2);
     return [
-      { t:'h', x:label + ' 영향 범위' },
-      { t:'p', x:'그래프에서 직접 연결과 2-hop 이웃을 계산했습니다. ' + (n ? n.title : '') },
-      { t:'li', x:'2-hop 이웃 ' + (sets.n1 + sets.n2) + '개 · 직접 연결 ' + (ADJ[nodeKey] ? ADJ[nodeKey].length : 0) + '개' },
-      { t:'li', x:'릴리스REL-2026.12까지 도달하는 경로가 ' + (nodeKey === 'REL' ? '자기 자신' : '1~2단계') + ' 안에 있습니다.' },
-      { t:'li', x:'담당자 · PR · ADR을 함께 보면 이번 배포에서 제외할지 바로 판단할 수 있습니다.' },
-      { t:'p', x:'특정 서비스 영향까지 보려면 “' + label + '가 배포에 미치는 영향”처럼 물어보세요.' },
-      { t:'note', x:'twg.get_neighbors · twg.compute_blast_radius 결과 기반' }
+      { t:'h', x:label + ' impact radius' },
+      { t:'p', x:'Computed the direct links and 2-hop neighbors in the graph. ' + (n ? n.title : '') },
+      { t:'li', x:(sets.n1 + sets.n2) + ' 2-hop neighbors · ' + (ADJ[nodeKey] ? ADJ[nodeKey].length : 0) + ' direct links' },
+      { t:'li', x:'A path to REL-2026.12 sits ' + (nodeKey === 'REL' ? 'on this node itself' : 'one or two hops away') + '.' },
+      { t:'li', x:'With owners, PRs, and ADRs side by side, you can decide right away whether to pull it from this release.' },
+      { t:'p', x:'To go further into a specific service, ask something like “How does ' + label + ' affect the release?”' },
+      { t:'note', x:'Based on twg.get_neighbors and twg.compute_blast_radius results' }
     ];
   }
 
@@ -1841,12 +1840,12 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     var sel = state.selected || 'PROJ-104';
     var n = NODE_MAP[sel];
     return [
-      { t:'h', x:'질문을 그래프 컨텍스트로 해석했습니다' },
-      { t:'p', x:'“' + q + '” — 선택된 노드 `' + (n ? n.label : sel) + '`의 2-hop 이웃과 관련 이슈를 조회했습니다.' },
-      { t:'li', x:'이웃 노드 ' + (ADJ[sel] ? ADJ[sel].length : 0) + '개, Jira 검색 결과 3건, 관련 ADR 1건을 확인했습니다.' },
-      { t:'li', x:'가장 가까운 릴리스 블로커는 `' + (EDGES.filter(function(e){ return e.kind === 'block' && (e.a === sel || e.b === sel); }).length ? 'REL-2026.12' : '없음') + '` 쪽에 있습니다.' },
-      { t:'p', x:'프리셋 칩의 “장애 근본 원인 분석”이나 “배포 가능 여부”를 누르면 도구 호출과 함께 더 구체적인 답을 줍니다.' },
-      { t:'note', x:'자유 질문은 그래프 · 이슈 검색 · ADR 검색 3개 도구로 라우팅됩니다.' }
+      { t:'h', x:'Read your question against the graph' },
+      { t:'p', x:'“' + q + '” — looked up the 2-hop neighbors of the selected node `' + (n ? n.label : sel) + '` and the issues around it.' },
+      { t:'li', x:'Found ' + (ADJ[sel] ? ADJ[sel].length : 0) + ' neighboring nodes, 3 Jira search hits, and 1 related ADR.' },
+      { t:'li', x:'Release blocker reach: ' + (EDGES.filter(function(e){ return e.kind === 'block' && (e.a === sel || e.b === sel); }).length ? '`REL-2026.12` is within two hops' : 'none within two hops') + '.' },
+      { t:'p', x:'Tap the “Analyze incident root cause” or “Check release readiness” preset for a more specific answer, tool calls included.' },
+      { t:'note', x:'Free-form questions route through three tools: graph, issue search, and ADR search.' }
     ];
   }
 
@@ -1856,15 +1855,15 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
       { name:'twg.get_neighbors', args:'node=' + sel + ' · depth=2',
         payload:'{ "node": "' + sel + '", "depth": 2 }',
         resp:'{ "nodes": 7, "edges": 6, "truncated": false }',
-        result:'노드 7 · 연결 6', ms:368 },
+        result:'7 nodes · 6 links', ms:368 },
       { name:'jira.search_issues', args:'text ~ "' + q.slice(0, 40) + '"',
         payload:'{ "jql": "text ~ \'' + q.replace(/"/g, '') + '\' ORDER BY updated DESC", "limit": 5 }',
         resp:'{ "total": 3, "keys": ["PROJ-104","PROJ-108","PROJ-112"] }',
-        result:'이슈 3건', ms:524 },
+        result:'3 issues', ms:524 },
       { name:'confluence.search_adr', args:'query="' + q.slice(0, 30) + '"',
         payload:'{ "query": "' + q.replace(/"/g, '') + '", "space": "ENG", "limit": 3 }',
         resp:'{ "results": [ { "id": "ADR-019", "score": 0.81 } ] }',
-        result:'문서 1건 · ADR-019', ms:286 }
+        result:'1 document · ADR-019', ms:286 }
     ];
   }
 
@@ -1874,11 +1873,11 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
         tools: TOOLS_RELEASE,
         answer: ansRelease,
         actions: [
-          { label:'보드에서 완화 적용', type:'nav', view:'board', toast:'트리아지 보드로 이동했습니다' },
-          { label:'PROJ-104 코멘트 초안', type:'write', tool:'jira.add_comment',
-            detail:'PROJ-104에 배포 판정 요약 코멘트를 추가합니다.',
-            payload:'{ "key": "PROJ-104",\n  "body": "배포 게이트: 조건부 승인. PR #412 리뷰 1명 및 PROJ-108 스테이징 검증 후 재판정." }',
-            done:'코멘트 1건이 추가되었습니다' }
+          { label:'Apply mitigation on the board', type:'nav', view:'board', toast:'Moved to the triage board' },
+          { label:'Draft PROJ-104 comment', type:'write', tool:'jira.add_comment',
+            detail:'Adds a comment to PROJ-104 summarizing the release verdict.',
+            payload:'{ "key": "PROJ-104",\n  "body": "Release gate: conditional approval. Re-assess after PR #412 gets its second review and PROJ-108 clears staging." }',
+            done:'Added 1 comment' }
         ]
       };
     }
@@ -1887,41 +1886,41 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
         tools: TOOLS_RETRO,
         answer: ansRetro,
         actions: [
-          { label:'Confluence 페이지 생성', type:'write', tool:'confluence.create_page',
-            detail:'ENG 스페이스에 “2026-12 결제 타임아웃 회고” 페이지를 만듭니다.',
-            payload:'{ "space": "ENG", "title": "2026-12 결제 타임아웃 회고",\n  "template": "incident-retro", "parent": "INC-RETRO" }',
-            done:'페이지 1건이 생성되었습니다' }
+          { label:'Create Confluence page', type:'write', tool:'confluence.create_page',
+            detail:'Creates “2026-12 Payment Timeout Postmortem” in the ENG space.',
+            payload:'{ "space": "ENG", "title": "2026-12 Payment Timeout Postmortem",\n  "template": "incident-retro", "parent": "INC-RETRO" }',
+            done:'Created 1 page' }
         ]
       };
     }
     if (id === 'impact'){
-      return { tools: genericTools('PROJ-108 배포 영향'), answer: function(){ return ansImpact(state.selected || 'PROJ-108'); } };
+      return { tools: genericTools('PROJ-108 release impact'), answer: function(){ return ansImpact(state.selected || 'PROJ-108'); } };
     }
     if (id === 'rca'){
       return {
         tools: TOOLS_RCA,
         answer: ansRca,
         actions: [
-          { label:'Jira 코멘트 초안', type:'write', tool:'jira.add_comment',
-            detail:'PROJ-104에 근본 원인 분석 요약을 코멘트로 추가합니다.',
-            payload:'{ "key": "PROJ-104",\n  "body": "근본 원인: 재시도 3회 고정 + 멱등키 미전파.\\n조치: PR #412 카나리 100%, 재시도 상한 2회." }',
-            done:'코멘트 1건이 추가되었습니다' },
-          { label:'PR #412 리뷰어 지정', type:'write', tool:'github.request_reviewers',
-            detail:'PR #412에 최지원(QA)을 리뷰어로 지정합니다.',
-            payload:'{ "repo": "payments/gateway", "pull_number": 412,\n  "reviewers": ["jiwon"] }',
-            done:'리뷰어 1명이 지정되었습니다' }
+          { label:'Draft Jira comment', type:'write', tool:'jira.add_comment',
+            detail:'Posts a summary of the root-cause analysis on PROJ-104.',
+            payload:'{ "key": "PROJ-104",\n  "body": "Root cause: retries pinned at 3 with no idempotency-key propagation.\\nFix: PR #412 at 100% canary, retry cap of 2." }',
+            done:'Added 1 comment' },
+          { label:'Request a PR #412 reviewer', type:'write', tool:'github.request_reviewers',
+            detail:'Requests Jiwon Choi (QA) as a reviewer on PR #412.',
+            payload:'{ "repo": "payments/gateway", "pull_number": 412,\n  "reviewers": ["jiwon.choi"] }',
+            done:'Requested 1 reviewer' }
         ]
       };
     }
-    return { tools: genericTools(q || '질문'), answer: function(){ return ansGeneric(q || '질문'); } };
+    return { tools: genericTools(q || 'Question'), answer: function(){ return ansGeneric(q || 'Question'); } };
   }
 
   function route(text){
     var t = String(text || '').toLowerCase();
-    if (/회고|retro|문서|페이지|confluence/.test(t)) return 'retro';
-    if (/배포\s*가능|배포해도|릴리스|release|게이트|출시/.test(t)) return 'release';
-    if (/원인|장애|타임아웃|누수|분석|rca/.test(t)) return 'rca';
-    if (/영향|범위|impact|이웃|연결/.test(t)) return 'impact';
+    if (/postmortem|retro|doc|page|confluence/.test(t)) return 'retro';
+    if (/impact|blast|radius|neighbor|link|affect/.test(t)) return 'impact';
+    if (/release|ship|ready|gate|deploy/.test(t)) return 'release';
+    if (/root cause|cause|incident|timeout|leak|analy|rca/.test(t)) return 'rca';
     return 'generic';
   }
 
@@ -1936,7 +1935,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
   }
 
   async function runScenario(id, userText){
-    if (busy){ toast('에이전트가 실행 중입니다'); return; }
+    if (busy){ toast('The agent is already running'); return; }
     setBusy(true);
     runSeq++;
     var sc = scenarioFor(id, userText);
@@ -1951,7 +1950,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     var blocksEl = msg.querySelector('.blocks');
 
     traceReset();
-    $('#traceMeta').textContent = '0 / ' + tools.length + ' 도구';
+    $('#traceMeta').textContent = '0 / ' + tools.length + ' tools';
 
     var started = Date.now();
 
@@ -1961,7 +1960,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
         var row = document.createElement('div');
         row.className = 'step';
         row.setAttribute('data-state','run');
-        row.innerHTML = '<span class="sdot"></span><code>' + esc(tool.name) + '</code><span class="sres">실행 중…</span>';
+        row.innerHTML = '<span class="sdot"></span><code>' + esc(tool.name) + '</code><span class="sres">Running…</span>';
         stepsEl.appendChild(row);
 
         var trEl = traceAdd(tool);
@@ -1973,7 +1972,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
         row.setAttribute('data-state','ok');
         row.querySelector('.sres').textContent = tool.result + ' · ' + ms + 'ms';
         traceDone(trEl, tool, ms);
-        $('#traceMeta').textContent = (i + 1) + ' / ' + tools.length + ' 도구';
+        $('#traceMeta').textContent = (i + 1) + ' / ' + tools.length + ' tools';
         scrollChat();
       }
 
@@ -1993,7 +1992,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
 
       var foot = document.createElement('div');
       foot.style.cssText = 'font-size:10.5px;color:var(--ink-3);margin-top:8px';
-      foot.textContent = '도구 ' + tools.length + '회 · ' + ((Date.now() - started) / 1000).toFixed(1) + 's · 읽기 전용';
+      foot.textContent = 'Read-only · ' + tools.length + ' tool calls · ' + ((Date.now() - started) / 1000).toFixed(1) + 's';
       msg.querySelector('.bubble').appendChild(foot);
 
       scrollChat();
@@ -2003,14 +2002,14 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
   }
 
   function traceDone2(started, count){
-    $('#traceMeta').textContent = count + '개 도구 · ' + Math.max(1, Math.round((Date.now() - started) / 100) / 10).toFixed(1) + 's';
+    $('#traceMeta').textContent = count + ' tools · ' + Math.max(1, Math.round((Date.now() - started) / 100) / 10).toFixed(1) + 's';
   }
 
   /* ---------- events ---------- */
   function submit(){
     var v = askInput.value.trim();
     if (!v) return;
-    if (busy){ toast('에이전트가 실행 중입니다'); return; }
+    if (busy){ toast('The agent is already running'); return; }
     askInput.value = '';
     runScenario(route(v), v);
   }
@@ -2028,7 +2027,7 @@ body.is-busy .ask-chip{opacity:.5;pointer-events:none}
     var text = chip.textContent.trim();
     if (sid === 'impact'){
       var n = NODE_MAP[state.selected] || NODE_MAP['PROJ-104'];
-      text = n.label + ' 영향 범위 확인';
+      text = n.label + ' impact radius';
     }
     runScenario(sid, text);
   });

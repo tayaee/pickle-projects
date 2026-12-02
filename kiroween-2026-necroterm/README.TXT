@@ -7,18 +7,18 @@
 
 NECROTERM 94
 ------------
-1994년에 전원이 꺼진 터미널을 부활시킨 워크벤치.
-프로세스 테이블에 남은 유령 7개를 찾아 정화한다.
+A workbench that resurrects a terminal powered down in 1994.
+Find the seven ghosts left in the process table and exorcise them.
 
-시작하기
-  help            사용 가능한 명령 보기
-  scan            유령 탐지
-  exorcise 0666   PID 0666 정화
-  hex             30초 퍼즐 시작
-  kiro            .kiro 스펙/스티어링/훅 열기
+GETTING STARTED
+  help            List the available commands
+  scan            Detect ghosts
+  exorcise 0666   Exorcise PID 0666
+  hex             Start the 30-second puzzle
+  kiro            Open the .kiro specs / steering / hooks
 
-주의
-  이 앱은 시뮬레이션이다. 실제 프로세스를 종료하지 않는다.
-  저장된 상태를 지우려면: reset  (한 번 더 확인)
+NOTES
+  This app is a simulation. It does not terminate real processes.
+  To clear saved state: reset  (it asks once more)
 
-(C) 1994 RESURRECTION UNIT / 2026 로컬 체험판
+(C) 1994 RESURRECTION UNIT / 2026 LOCAL DEMO BUILD
