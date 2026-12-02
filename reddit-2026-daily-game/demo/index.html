@@ -1,0 +1,1579 @@
+<!doctype html>
+<html lang="ko" data-wide>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#ff4500" />
+    <title>RelayGrid — 데일리 논리 퍼즐</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --bg: #fff7ed;
+        --bg-deep: #ffedd5;
+        --surface: #ffffff;
+        --line: #fed7aa;
+        --ink: #3f1d0b;
+        --muted: #8a5a3c;
+        --cell: #fffcf7;
+        --cell-line: #f7cfa4;
+        --wall: #334155;
+        --wall-line: #1e293b;
+        --route: #f97316;
+        --waypoint: #ff4500;
+        --boost: #eab308;
+        --shadow: 0 18px 40px -24px rgba(124, 45, 18, 0.45);
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          color-scheme: dark;
+          --bg: #0b1220;
+          --bg-deep: #070d18;
+          --surface: #111c2e;
+          --line: #22304a;
+          --ink: #e8eef9;
+          --muted: #9bacc7;
+          --cell: #16233a;
+          --cell-line: #263750;
+          --wall: #050b16;
+          --wall-line: #02060d;
+          --route: #fb923c;
+          --waypoint: #ff5a2b;
+          --boost: #fbbf24;
+          --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+        }
+      }
+      html.dark {
+        color-scheme: dark;
+        --bg: #0b1220;
+        --bg-deep: #070d18;
+        --surface: #111c2e;
+        --line: #22304a;
+        --ink: #e8eef9;
+        --muted: #9bacc7;
+        --cell: #16233a;
+        --cell-line: #263750;
+        --wall: #050b16;
+        --wall-line: #02060d;
+        --route: #fb923c;
+        --waypoint: #ff5a2b;
+        --boost: #fbbf24;
+        --shadow: 0 18px 40px -24px rgba(0, 0, 0, 0.8);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family:
+          Pretendard, ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue',
+          Arial, sans-serif;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-user-select: none;
+        user-select: none;
+        overscroll-behavior: none;
+        padding-bottom: env(safe-area-inset-bottom);
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      .app {
+        display: flex;
+        flex-direction: column;
+        min-height: 100%;
+        max-width: 1024px;
+        margin: 0 auto;
+        padding: calc(10px + env(safe-area-inset-top)) 12px calc(16px + env(safe-area-inset-bottom));
+        gap: 12px;
+      }
+      header.top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+      .logo {
+        width: 36px;
+        height: 36px;
+        display: grid;
+        place-items: center;
+        border-radius: 12px;
+        background: var(--waypoint);
+        color: #fff;
+        font-size: 17px;
+      }
+      .brand h1 {
+        margin: 0;
+        font-size: 15px;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+      .brand .sub {
+        font-size: 11px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .chips {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+      .chip {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        padding: 3px 9px;
+        border-radius: 999px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 12px;
+        font-weight: 600;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .demo {
+        border-style: dashed;
+        color: var(--waypoint);
+      }
+      .layout {
+        display: grid;
+        gap: 12px;
+      }
+      section.play {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .stats {
+        display: flex;
+        width: 100%;
+        max-width: 480px;
+        justify-content: space-between;
+        padding: 8px 14px;
+        border-radius: 16px;
+        background: var(--surface);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+      }
+      .stat {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        line-height: 1;
+      }
+      .stat span.k {
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .stat span.v {
+        margin-top: 4px;
+        font-size: 17px;
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .board-wrap {
+        width: 100%;
+        max-width: 480px;
+        position: relative;
+      }
+      .meter {
+        height: 6px;
+        border-radius: 999px;
+        background: var(--line);
+        overflow: hidden;
+        margin-bottom: 6px;
+      }
+      .meter > i {
+        display: block;
+        height: 100%;
+        width: 0%;
+        background: var(--route);
+        transition: width 0.18s ease;
+      }
+      .headline {
+        margin: 0 0 8px;
+        text-align: center;
+        font-size: 12px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .board {
+        display: grid;
+        gap: 6px;
+        touch-action: none;
+        position: relative;
+      }
+      .cell {
+        position: relative;
+        aspect-ratio: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 12px;
+        background: var(--cell);
+        border: 1px solid var(--cell-line);
+        transition:
+          background-color 90ms ease,
+          transform 90ms ease;
+      }
+      .cell[data-wall='1'] {
+        background: repeating-linear-gradient(
+          135deg,
+          var(--wall),
+          var(--wall) 5px,
+          var(--wall-line) 5px,
+          var(--wall-line) 10px
+        );
+        border-color: var(--wall-line);
+      }
+      .cell[data-route='1'] {
+        background: var(--route);
+        border-color: var(--route);
+      }
+      .cell[data-head='1'] {
+        transform: scale(1.04);
+      }
+      .cell[data-hint='1'] {
+        outline: 2px dashed var(--route);
+        outline-offset: 2px;
+      }
+      .bar {
+        position: absolute;
+        background: var(--route);
+        border-radius: 6px;
+        z-index: 0;
+      }
+      .bar.up {
+        left: 50%;
+        top: -7px;
+        width: 12px;
+        height: calc(50% + 7px);
+        transform: translateX(-50%);
+      }
+      .bar.down {
+        left: 50%;
+        bottom: -7px;
+        width: 12px;
+        height: calc(50% + 7px);
+        transform: translateX(-50%);
+      }
+      .bar.left {
+        top: 50%;
+        left: -7px;
+        height: 12px;
+        width: calc(50% + 7px);
+        transform: translateY(-50%);
+      }
+      .bar.right {
+        top: 50%;
+        right: -7px;
+        height: 12px;
+        width: calc(50% + 7px);
+        transform: translateY(-50%);
+      }
+      .node {
+        position: relative;
+        z-index: 1;
+        width: 62%;
+        height: 62%;
+        border-radius: 999px;
+        display: grid;
+        place-items: center;
+        background: var(--waypoint);
+        color: #fff;
+        font-weight: 800;
+        font-size: clamp(13px, 4.4vw, 20px);
+        line-height: 1;
+        box-shadow: 0 2px 0 rgba(0, 0, 0, 0.18);
+      }
+      .cell[data-route='1'] .node {
+        box-shadow:
+          0 0 0 3px var(--cell),
+          0 2px 0 rgba(0, 0, 0, 0.25);
+      }
+      .cell[data-next='1'] .node {
+        animation: pulse 1.7s ease-in-out infinite;
+      }
+      .cell[data-done='1'] .node {
+        opacity: 0.72;
+      }
+      @keyframes pulse {
+        0%,
+        100% {
+          box-shadow:
+            0 0 0 0 rgba(255, 69, 0, 0.55),
+            0 2px 0 rgba(0, 0, 0, 0.18);
+        }
+        50% {
+          box-shadow:
+            0 0 0 7px rgba(255, 69, 0, 0),
+            0 2px 0 rgba(0, 0, 0, 0.18);
+        }
+      }
+      .bolt {
+        position: relative;
+        z-index: 1;
+        font-size: clamp(12px, 3.8vw, 18px);
+      }
+      .controls {
+        display: flex;
+        gap: 8px;
+        width: 100%;
+        max-width: 480px;
+      }
+      .btn {
+        flex: 1;
+        min-height: 44px;
+        border-radius: 14px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 13px;
+        font-weight: 700;
+        transition: transform 90ms ease;
+      }
+      .btn:active {
+        transform: scale(0.97);
+      }
+      .btn:disabled {
+        opacity: 0.45;
+      }
+      .btn.cta {
+        background: #ff4500;
+        border-color: #ff4500;
+        color: #fff;
+        font-size: 15px;
+        font-weight: 800;
+        box-shadow: 0 10px 24px -12px rgba(255, 69, 0, 0.9);
+      }
+      .nudge {
+        position: absolute;
+        inset-inline: 0;
+        bottom: -6px;
+        display: flex;
+        justify-content: center;
+        pointer-events: none;
+      }
+      .nudge span {
+        background: #b91c1c;
+        color: #fff;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 4px 10px;
+        border-radius: 999px;
+        box-shadow: 0 8px 20px -10px rgba(0, 0, 0, 0.6);
+        opacity: 0;
+        transform: translateY(4px);
+        transition:
+          opacity 0.15s ease,
+          transform 0.15s ease;
+      }
+      .nudge span.on {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      aside.side {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+      .card {
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        padding: 12px;
+      }
+      .card h2 {
+        margin: 0 0 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .card ul {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        font-size: 12px;
+        line-height: 1.35;
+        color: var(--muted);
+      }
+      ol.lb {
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 3px;
+      }
+      ol.lb li {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 3px 6px;
+        border-radius: 8px;
+        font-size: 12px;
+      }
+      ol.lb li.me {
+        background: var(--bg-deep);
+        font-weight: 800;
+      }
+      ol.lb .rank {
+        width: 18px;
+        text-align: center;
+      }
+      ol.lb .name {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-weight: 600;
+      }
+      ol.lb .time {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      ol.lb .moves {
+        font-weight: 800;
+        font-variant-numeric: tabular-nums;
+      }
+      .empty {
+        margin: 0;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .day-nav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .day-nav button {
+        width: 28px;
+        height: 28px;
+        border-radius: 9px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        font-size: 13px;
+        line-height: 1;
+      }
+      footer.note {
+        text-align: center;
+        font-size: 11px;
+        line-height: 1.5;
+        color: var(--muted);
+        padding: 4px 8px 0;
+      }
+      .modal {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        align-items: flex-end;
+        justify-content: center;
+        background: rgba(0, 0, 0, 0.55);
+        padding: 12px;
+        padding-bottom: calc(12px + env(safe-area-inset-bottom));
+      }
+      .modal.open {
+        display: flex;
+      }
+      .sheet {
+        width: 100%;
+        max-width: 420px;
+        max-height: 88vh;
+        overflow-y: auto;
+        border-radius: 24px;
+        border: 1px solid var(--line);
+        background: var(--surface);
+        box-shadow: var(--shadow);
+        padding: 20px;
+      }
+      .sheet .eyebrow {
+        margin: 0;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .sheet h2 {
+        margin: 4px 0 2px;
+        font-size: 23px;
+      }
+      .sheet p.summary {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .sheet .row {
+        display: flex;
+        gap: 6px;
+        margin-top: 12px;
+        flex-wrap: wrap;
+      }
+      .sheet h3 {
+        margin: 16px 0 8px;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .sheet .actions {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 18px;
+      }
+      .sheet .actions .btn {
+        width: 100%;
+        flex: none;
+      }
+      .copy-fallback {
+        display: none;
+        margin-top: 10px;
+        border: 1px dashed var(--line);
+        border-radius: 12px;
+        background: var(--bg);
+        padding: 10px;
+      }
+      .copy-fallback.on {
+        display: block;
+      }
+      .copy-fallback p {
+        margin: 0 0 6px;
+        font-size: 11px;
+        font-weight: 700;
+        color: var(--muted);
+      }
+      .copy-fallback pre {
+        margin: 0;
+        font-family: inherit;
+        font-size: 13px;
+        line-height: 1.45;
+        white-space: pre;
+        overflow-x: auto;
+        -webkit-user-select: text;
+        user-select: text;
+      }
+      .sheet .fine {
+        margin: 10px 0 0;
+        text-align: center;
+        font-size: 11px;
+        color: var(--muted);
+      }
+      @media (min-width: 760px) {
+        .layout {
+          grid-template-columns: minmax(0, 1fr) 280px;
+          align-items: start;
+        }
+        aside.side {
+          position: sticky;
+          top: 8px;
+        }
+        .modal {
+          align-items: center;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .cell,
+        .btn {
+          transition: none;
+        }
+        .cell[data-next='1'] .node {
+          animation: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="app">
+      <header class="top">
+        <div class="brand">
+          <div class="logo">⚡</div>
+          <div>
+            <h1>RelayGrid</h1>
+            <div class="sub" id="subtitle">#— · 데일리 논리 서킷</div>
+          </div>
+        </div>
+        <div class="chips">
+          <span class="chip demo">DEMO</span>
+          <span class="chip" id="streakChip">🔥 0</span>
+          <span class="chip" id="clockChip">⏱ 0:00</span>
+        </div>
+      </header>
+
+      <div class="layout">
+        <section class="play">
+          <div class="stats">
+            <div class="stat"><span class="k">Moves</span><span class="v" id="statMoves">0/0</span></div>
+            <div class="stat"><span class="k">Par</span><span class="v" id="statPar">0</span></div>
+            <div class="stat"><span class="k">Left</span><span class="v" id="statLeft">0</span></div>
+            <div class="stat"><span class="k">Next</span><span class="v" id="statNext">1</span></div>
+          </div>
+
+          <div class="board-wrap">
+            <div class="meter"><i id="meterFill"></i></div>
+            <p class="headline" id="headline">Start on node 1</p>
+            <div class="board" id="board" role="grid" aria-label="RelayGrid board"></div>
+            <div class="nudge"><span id="nudge"></span></div>
+          </div>
+
+          <div class="controls">
+            <button class="btn" id="undoBtn" type="button">↩ Undo</button>
+            <button class="btn" id="resetBtn" type="button">⟲ Reset</button>
+            <button class="btn" id="hintBtn" type="button">💡 Hint</button>
+          </div>
+        </section>
+
+        <aside class="side">
+          <div class="card">
+            <h2>Today's grid · <span id="playerCount">0</span> played</h2>
+            <ol class="lb" id="leaderboard"></ol>
+          </div>
+
+          <div class="card">
+            <h2>How to play</h2>
+            <ul>
+              <li>· Drag from node 1 and touch 1 → 2 → 3 → 4 → 5 in order.</li>
+              <li>· Blue blocks are walls; your route cannot enter them.</li>
+              <li>· Finish within the move budget. Par is the shortest route.</li>
+              <li>· 🟧 energy cells add +2 moves to the budget.</li>
+              <li>· One hint a day. Fewest moves tops the leaderboard.</li>
+            </ul>
+          </div>
+
+          <div class="card">
+            <h2>Demo controls</h2>
+            <div class="day-nav">
+              <button type="button" id="prevDay" aria-label="previous day">◀</button>
+              <span class="chip" id="dayLabel">today</span>
+              <button type="button" id="nextDay" aria-label="next day">▶</button>
+              <button type="button" id="clearData" class="btn" style="flex: 1; min-height: 32px; font-size: 12px">
+                Reset demo data
+              </button>
+            </div>
+            <ul style="margin-top: 8px">
+              <li>· 이 페이지는 Reddit에 올릴 앱과 완전히 같은 퍼즐 엔진을 씁니다.</li>
+              <li>· 리더보드·연속일수는 이 브라우저에만 저장되는 흉내입니다.</li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+
+      <footer class="note">
+        RelayGrid — one 6×6 circuit a day. Beat par, then paste your grid into the Reddit post
+        comments.
+      </footer>
+    </div>
+
+    <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="sheet">
+        <p class="eyebrow" id="modalDay">RelayGrid #—</p>
+        <h2 id="modalTitle">Cleared</h2>
+        <p class="summary" id="modalSummary"></p>
+        <div class="row" id="modalChips"></div>
+        <h3>Today's leaderboard</h3>
+        <ol class="lb" id="modalLb"></ol>
+        <div class="actions">
+          <button class="btn cta" type="button" id="copyBtn">Copy Reddit comment grid</button>
+          <button class="btn" type="button" id="closeBtn">Close</button>
+        </div>
+        <div class="copy-fallback" id="copyFallback">
+          <p>Press and hold the grid to copy it (works everywhere):</p>
+          <pre id="copyText"></pre>
+        </div>
+        <p class="fine">Paste the grid in the post comments and come back tomorrow.</p>
+      </div>
+    </div>
+
+    <script>
+      (() => {
+        'use strict';
+
+        // ---------------------------------------------------------------
+        // RelayGrid engine — mirror of src/shared/puzzle.ts
+        // ---------------------------------------------------------------
+
+        const SIZE = 6;
+        const WAYPOINTS = 5;
+        const PAR_SLACK = 4;
+        const BOOST_BUDGET = 2;
+        const DAY_MS = 86400000;
+        const EPOCH_MS = Date.UTC(2026, 0, 1);
+
+        const dateKeyFromDayIndex = (dayIndex) =>
+          new Date(EPOCH_MS + (dayIndex - 1) * DAY_MS).toISOString().slice(0, 10);
+
+        const dayIndexFor = (dateKey) => {
+          const ms = Date.parse(dateKey + 'T00:00:00.000Z');
+          if (Number.isNaN(ms)) return 1;
+          return Math.floor((ms - EPOCH_MS) / DAY_MS) + 1;
+        };
+
+        const hashString = (input) => {
+          let hash = 0x811c9dc5;
+          for (let i = 0; i < input.length; i += 1) {
+            hash ^= input.charCodeAt(i);
+            hash = Math.imul(hash, 0x01000193) >>> 0;
+          }
+          return hash >>> 0;
+        };
+
+        const mulberry32 = (seed) => {
+          let a = seed >>> 0;
+          return () => {
+            a = (a + 0x6d2b79f5) >>> 0;
+            let t = a;
+            t = Math.imul(t ^ (t >>> 15), t | 1);
+            t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+          };
+        };
+
+        const pick = (rng, items) => {
+          if (items.length === 0) return null;
+          const value = items[Math.floor(rng() * items.length)];
+          return value === undefined ? null : value;
+        };
+
+        const shuffled = (rng, items) => {
+          const copy = items.slice();
+          for (let i = copy.length - 1; i > 0; i -= 1) {
+            const j = Math.floor(rng() * (i + 1));
+            const a = copy[i];
+            const b = copy[j];
+            if (a === undefined || b === undefined) continue;
+            copy[i] = b;
+            copy[j] = a;
+          }
+          return copy;
+        };
+
+        const rowOf = (cell) => Math.floor(cell / SIZE);
+        const colOf = (cell) => cell % SIZE;
+        const cellAt = (row, col) => row * SIZE + col;
+
+        const neighborsOf = (cell) => {
+          const row = rowOf(cell);
+          const col = colOf(cell);
+          const out = [];
+          if (row > 0) out.push(cellAt(row - 1, col));
+          if (row < SIZE - 1) out.push(cellAt(row + 1, col));
+          if (col > 0) out.push(cellAt(row, col - 1));
+          if (col < SIZE - 1) out.push(cellAt(row, col + 1));
+          return out;
+        };
+
+        const areNeighbors = (a, b) =>
+          Math.abs(rowOf(a) - rowOf(b)) + Math.abs(colOf(a) - colOf(b)) === 1;
+
+        const bfsPath = (walls, from, to) => {
+          if (from === to) return [from];
+          const previous = new Map();
+          const seen = new Set([from]);
+          const queue = [from];
+          for (let head = 0; head < queue.length; head += 1) {
+            const current = queue[head];
+            for (const next of neighborsOf(current)) {
+              if (seen.has(next) || walls.has(next)) continue;
+              seen.add(next);
+              previous.set(next, current);
+              if (next === to) {
+                const route = [to];
+                let cursor = to;
+                while (cursor !== from) {
+                  const parent = previous.get(cursor);
+                  if (parent === undefined) return null;
+                  route.push(parent);
+                  cursor = parent;
+                }
+                return route.reverse();
+              }
+              queue.push(next);
+            }
+          }
+          return null;
+        };
+
+        const optimalRoute = (walls, waypoints) => {
+          const route = [];
+          for (let i = 0; i < waypoints.length - 1; i += 1) {
+            const from = waypoints[i];
+            const to = waypoints[i + 1];
+            const blocked = new Set(walls);
+            for (let j = i + 2; j < waypoints.length; j += 1) blocked.add(waypoints[j]);
+            const leg = bfsPath(blocked, from, to);
+            if (!leg) return null;
+            route.push(...(route.length === 0 ? leg : leg.slice(1)));
+          }
+          return route.length > 0 ? route : null;
+        };
+
+        const distanceBetween = (walls, from, to) => {
+          const route = bfsPath(walls, from, to);
+          return route ? route.length - 1 : null;
+        };
+
+        const chooseWalls = (rng, count) => {
+          const cells = Array.from({ length: SIZE * SIZE }, (_, i) => i);
+          return shuffled(rng, cells)
+            .slice(0, count)
+            .sort((a, b) => a - b);
+        };
+
+        const chooseWaypoints = (rng, walls) => {
+          const wallSet = new Set(walls);
+          const open = [];
+          for (let i = 0; i < SIZE * SIZE; i += 1) if (!wallSet.has(i)) open.push(i);
+          if (open.length < 14) return null;
+          for (let attempt = 0; attempt < 60; attempt += 1) {
+            const start = pick(rng, open);
+            if (start === null) return null;
+            const far = open.filter((cell) => {
+              if (cell === start) return false;
+              const d = distanceBetween(wallSet, start, cell);
+              return d !== null && d >= 7;
+            });
+            const end = pick(rng, far);
+            if (end === null) continue;
+            const middle = [];
+            let cursor = start;
+            let ok = true;
+            for (let step = 0; step < 3; step += 1) {
+              const candidates = open.filter((cell) => {
+                if (cell === start || cell === end || middle.indexOf(cell) >= 0) return false;
+                const fromCursor = distanceBetween(wallSet, cursor, cell);
+                const toEnd = distanceBetween(wallSet, cell, end);
+                return fromCursor !== null && fromCursor >= 2 && toEnd !== null && toEnd >= 2;
+              });
+              const next = pick(rng, candidates);
+              if (next === null) {
+                ok = false;
+                break;
+              }
+              middle.push(next);
+              cursor = next;
+            }
+            if (!ok) continue;
+            return [start].concat(middle, [end]);
+          }
+          return null;
+        };
+
+        const chooseBoosts = (rng, walls, waypoints, route, dayIndex) => {
+          const wallSet = new Set(walls);
+          const routeSet = new Set(route);
+          const reserved = new Set(waypoints);
+          const onRouteEdge = [];
+          const offRoute = [];
+          for (let cell = 0; cell < SIZE * SIZE; cell += 1) {
+            if (wallSet.has(cell) || routeSet.has(cell) || reserved.has(cell)) continue;
+            offRoute.push(cell);
+            if (neighborsOf(cell).some((n) => routeSet.has(n) && !reserved.has(n))) {
+              onRouteEdge.push(cell);
+            }
+          }
+          const target = dayIndex % 4 === 0 ? 2 : 1;
+          const chosen = [];
+          const first = pick(rng, onRouteEdge) ?? pick(rng, offRoute);
+          if (first !== null) chosen.push(first);
+          if (target === 2) {
+            const rest = offRoute.filter(
+              (cell) =>
+                chosen.indexOf(cell) < 0 && !neighborsOf(cell).some((n) => chosen.indexOf(n) >= 0)
+            );
+            const second = pick(rng, rest);
+            if (second !== null) chosen.push(second);
+          }
+          return chosen.sort((a, b) => a - b);
+        };
+
+        const generatePuzzle = (dateKey) => {
+          const dayIndex = dayIndexFor(dateKey);
+          const baseSeed = hashString('relaygrid:v1:' + dateKey);
+          const wallTarget = 7 + (((dayIndex % 5) + 5) % 5);
+          for (let attempt = 0; attempt < 160; attempt += 1) {
+            const rng = mulberry32((baseSeed + Math.imul(attempt, 0x9e3779b1)) >>> 0);
+            const walls = chooseWalls(rng, wallTarget);
+            const waypoints = chooseWaypoints(rng, walls);
+            if (!waypoints) continue;
+            const route = optimalRoute(walls, waypoints);
+            if (!route) continue;
+            if (new Set(route).size !== route.length) continue;
+            const par = route.length - 1;
+            if (par < 10 || par > 21) continue;
+            const boosts = chooseBoosts(rng, walls, waypoints, route, dayIndex);
+            return {
+              date: dateKey,
+              dayIndex,
+              size: SIZE,
+              walls,
+              waypoints,
+              boosts,
+              par,
+              budget: par + PAR_SLACK,
+            };
+          }
+          const walls = [];
+          const waypoints = [0, 5, 17, 30, 35];
+          const route = optimalRoute(walls, waypoints);
+          const par = route ? route.length - 1 : 20;
+          return {
+            date: dateKey,
+            dayIndex,
+            size: SIZE,
+            walls,
+            waypoints,
+            boosts: [9],
+            par,
+            budget: par + PAR_SLACK,
+          };
+        };
+
+        const waypointLabelAt = (puzzle, cell) => puzzle.waypoints.indexOf(cell);
+
+        const waypointsReached = (puzzle, path) => {
+          let next = 1;
+          for (const cell of path) {
+            const label = waypointLabelAt(puzzle, cell);
+            if (label === next) next += 1;
+            else if (label > next) return -1;
+          }
+          return next - 1;
+        };
+
+        const nextWaypointIndex = (puzzle, path) => {
+          if (path.length === 0) return 0;
+          const reached = waypointsReached(puzzle, path);
+          if (reached < 0) return 1;
+          return Math.min(reached + 1, WAYPOINTS - 1);
+        };
+
+        const boostsInPath = (puzzle, path) => {
+          const boosts = new Set(puzzle.boosts);
+          return new Set(path.filter((cell) => boosts.has(cell))).size;
+        };
+
+        const hintCell = (puzzle, path) => {
+          const last = path[path.length - 1];
+          if (last === undefined) return puzzle.waypoints[0] ?? null;
+          const reached = waypointsReached(puzzle, path);
+          const fromIndex = reached < 0 ? 1 : reached + 1;
+          let cursor = last;
+          for (let index = fromIndex; index < puzzle.waypoints.length; index += 1) {
+            const target = puzzle.waypoints[index];
+            if (target === undefined || target === cursor) continue;
+            const blocked = new Set(puzzle.walls);
+            for (const used of path) {
+              if (used !== cursor) blocked.add(used);
+            }
+            for (let later = index + 1; later < puzzle.waypoints.length; later += 1) {
+              const cell = puzzle.waypoints[later];
+              if (cell !== undefined) blocked.add(cell);
+            }
+            const leg = bfsPath(blocked, cursor, target);
+            if (!leg) continue;
+            const step = leg[1];
+            if (step !== undefined) return step;
+            cursor = target;
+          }
+          return null;
+        };
+
+        const cellEmoji = (puzzle, cell, route) => {
+          if (puzzle.walls.indexOf(cell) >= 0) return '🟦';
+          if (puzzle.waypoints.indexOf(cell) >= 0) return '🟨';
+          if (route.has(cell)) return '🟩';
+          if (puzzle.boosts.indexOf(cell) >= 0) return '🟧';
+          return '⬜';
+        };
+
+        const shareComment = (puzzle, path, moves, streak) => {
+          const route = new Set(path || []);
+          const rows = [];
+          for (let row = 0; row < puzzle.size; row += 1) {
+            let line = '';
+            for (let col = 0; col < puzzle.size; col += 1) {
+              line += cellEmoji(puzzle, cellAt(row, col), route);
+            }
+            rows.push(line);
+          }
+          const headline =
+            moves === null
+              ? 'RelayGrid #' + puzzle.dayIndex + ' · par ' + puzzle.par + ' · 🔥' + streak
+              : 'RelayGrid #' +
+                puzzle.dayIndex +
+                ' · ' +
+                moves +
+                ' moves (par ' +
+                puzzle.par +
+                ') · 🔥' +
+                streak;
+          return [headline].concat(rows).join('\n') + "\n\nPlay today's RelayGrid 🧩";
+        };
+
+        // ---------------------------------------------------------------
+        // Demo storage
+        // ---------------------------------------------------------------
+
+        const KEY = {
+          day: 'rg.demo.dayOffset',
+          streak: 'rg.demo.streak',
+          scores: 'rg.demo.scores',
+        };
+
+        const readJSON = (key, fallback) => {
+          try {
+            const raw = localStorage.getItem(key);
+            if (!raw) return fallback;
+            const value = JSON.parse(raw);
+            return value === null || value === undefined ? fallback : value;
+          } catch (err) {
+            return fallback;
+          }
+        };
+
+        const writeJSON = (key, value) => {
+          try {
+            localStorage.setItem(key, JSON.stringify(value));
+          } catch (err) {
+            /* storage may be full or blocked; the demo keeps working in memory */
+          }
+        };
+
+        const todayKey = () => new Date().toISOString().slice(0, 10);
+
+        const dayOffset = Number(readJSON(KEY.day, 0)) || 0;
+        const baseIndex = dayIndexFor(todayKey());
+        const activeIndex = baseIndex + dayOffset;
+        const dateKey = dateKeyFromDayIndex(activeIndex);
+        const puzzle = generatePuzzle(dateKey);
+
+        const scoresAll = readJSON(KEY.scores, {});
+        const dailyScores = Array.isArray(scoresAll[dateKey]) ? scoresAll[dateKey].slice() : [];
+        const savedResult = dailyScores.find((row) => row.me) || null;
+
+        let streakRecord = readJSON(KEY.streak, null);
+
+        const state = {
+          path: savedResult && Array.isArray(savedResult.path) ? savedResult.path.slice() : [],
+          status: savedResult ? 'won' : 'idle',
+          startedAt: null,
+          elapsed: savedResult ? savedResult.seconds : 0,
+          hint: null,
+          hintUsed: false,
+          nudgeTimer: 0,
+        };
+
+        // ---------------------------------------------------------------
+        // Mock leaderboard
+        // ---------------------------------------------------------------
+
+        const BOTS = [
+          'circuitfox',
+          'nand_gate',
+          'relay_rae',
+          'ohm_sweet_ohm',
+          'bitsnbobs',
+          'solder_sam',
+          'volt_ron',
+          'gridling',
+        ];
+
+        const botScores = () => {
+          const rng = mulberry32(hashString('bots:' + dateKey));
+          const count = 3 + Math.floor(rng() * 5);
+          const pool = shuffled(rng, BOTS).slice(0, count);
+          return pool.map((name) => ({
+            name,
+            moves: puzzle.par + Math.floor(rng() * 6),
+            seconds: 25 + Math.floor(rng() * 220),
+            me: false,
+          }));
+        };
+
+        const leaderboardRows = () => {
+          const rows = botScores().concat(
+            dailyScores.map((row) => ({
+              name: row.name,
+              moves: row.moves,
+              seconds: row.seconds,
+              me: !!row.me,
+              path: row.path,
+            }))
+          );
+          rows.sort((a, b) => a.moves - b.moves || a.seconds - b.seconds);
+          return rows;
+        };
+
+        // ---------------------------------------------------------------
+        // Rendering
+        // ---------------------------------------------------------------
+
+        const el = {
+          subtitle: document.getElementById('subtitle'),
+          streakChip: document.getElementById('streakChip'),
+          clockChip: document.getElementById('clockChip'),
+          statMoves: document.getElementById('statMoves'),
+          statPar: document.getElementById('statPar'),
+          statLeft: document.getElementById('statLeft'),
+          statNext: document.getElementById('statNext'),
+          meterFill: document.getElementById('meterFill'),
+          headline: document.getElementById('headline'),
+          board: document.getElementById('board'),
+          nudge: document.getElementById('nudge'),
+          undoBtn: document.getElementById('undoBtn'),
+          resetBtn: document.getElementById('resetBtn'),
+          hintBtn: document.getElementById('hintBtn'),
+          leaderboard: document.getElementById('leaderboard'),
+          playerCount: document.getElementById('playerCount'),
+          dayLabel: document.getElementById('dayLabel'),
+          modal: document.getElementById('modal'),
+          modalDay: document.getElementById('modalDay'),
+          modalTitle: document.getElementById('modalTitle'),
+          modalSummary: document.getElementById('modalSummary'),
+          modalChips: document.getElementById('modalChips'),
+          modalLb: document.getElementById('modalLb'),
+          copyBtn: document.getElementById('copyBtn'),
+          copyFallback: document.getElementById('copyFallback'),
+          copyText: document.getElementById('copyText'),
+          closeBtn: document.getElementById('closeBtn'),
+        };
+
+        const clock = (seconds) => {
+          const safe = Math.max(0, Math.floor(seconds));
+          return Math.floor(safe / 60) + ':' + String(safe % 60).padStart(2, '0');
+        };
+
+        const streakValue = () => {
+          if (!streakRecord || typeof streakRecord.streak !== 'number') return 0;
+          if (streakRecord.date === dateKey) return streakRecord.streak;
+          return streakRecord.date === dateKeyFromDayIndex(activeIndex - 1)
+            ? streakRecord.streak
+            : 0;
+        };
+
+        const moves = () => Math.max(state.path.length - 1, 0);
+        const budget = () => puzzle.budget + boostsInPath(puzzle, state.path) * BOOST_BUDGET;
+
+        const renderBoard = () => {
+          const route = state.path;
+          const head = route[route.length - 1];
+          const nextIndex = nextWaypointIndex(puzzle, route);
+          const nextTarget = state.status === 'won' ? null : puzzle.waypoints[nextIndex] ?? null;
+          let html = '';
+          for (let cell = 0; cell < puzzle.size * puzzle.size; cell += 1) {
+            const label = puzzle.waypoints.indexOf(cell);
+            const routeIndex = route.indexOf(cell);
+            const onRoute = routeIndex >= 0;
+            const isWall = puzzle.walls.indexOf(cell) >= 0;
+            const isBoost = puzzle.boosts.indexOf(cell) >= 0;
+            let bars = '';
+            const addBar = (target, dir) => {
+              if (target === undefined) return;
+              bars += '<span class="bar ' + dir + '"></span>';
+            };
+            if (routeIndex > 0) {
+              const back = route[routeIndex - 1];
+              const delta = back - cell;
+              if (delta === -SIZE) addBar(back, 'up');
+              else if (delta === SIZE) addBar(back, 'down');
+              else if (delta === -1) addBar(back, 'left');
+              else if (delta === 1) addBar(back, 'right');
+            }
+            if (routeIndex >= 0 && routeIndex < route.length - 1) {
+              const fwd = route[routeIndex + 1];
+              const delta = fwd - cell;
+              if (delta === -SIZE) addBar(fwd, 'up');
+              else if (delta === SIZE) addBar(fwd, 'down');
+              else if (delta === -1) addBar(fwd, 'left');
+              else if (delta === 1) addBar(fwd, 'right');
+            }
+            const inner =
+              label >= 0
+                ? '<span class="node">' + (label + 1) + '</span>'
+                : isBoost && !onRoute
+                  ? '<span class="bolt">⚡</span>'
+                  : '';
+            html +=
+              '<div class="cell" data-cell="' +
+              cell +
+              '" data-wall="' +
+              (isWall ? 1 : 0) +
+              '" data-route="' +
+              (onRoute ? 1 : 0) +
+              '" data-head="' +
+              (cell === head ? 1 : 0) +
+              '" data-next="' +
+              (cell === nextTarget ? 1 : 0) +
+              '" data-done="' +
+              (label >= 0 && onRoute && cell !== nextTarget ? 1 : 0) +
+              '" data-hint="' +
+              (cell === state.hint ? 1 : 0) +
+              '" role="gridcell">' +
+              bars +
+              inner +
+              '</div>';
+          }
+          el.board.innerHTML = html;
+          el.board.style.gridTemplateColumns = 'repeat(' + puzzle.size + ', minmax(0, 1fr))';
+        };
+
+        const renderLeaderboard = (target, rows, compact) => {
+          if (rows.length === 0) {
+            target.innerHTML = '<p class="empty">No one has finished today yet.</p>';
+            return;
+          }
+          const medals = ['🥇', '🥈', '🥉'];
+          target.innerHTML = rows
+            .slice(0, compact ? 3 : 5)
+            .map((row, index) => {
+              const rank = medals[index] || String(index + 1);
+              return (
+                '<li class="' +
+                (row.me ? 'me' : '') +
+                '"><span class="rank">' +
+                rank +
+                '</span><span class="name">' +
+                row.name +
+                (row.me ? ' (you)' : '') +
+                '</span>' +
+                (compact ? '' : '<span class="time">' + clock(row.seconds) + '</span>') +
+                '<span class="moves">' +
+                row.moves +
+                '</span></li>'
+              );
+            })
+            .join('');
+        };
+
+        const render = () => {
+          const rows = leaderboardRows();
+          el.subtitle.textContent = '#' + puzzle.dayIndex + ' · ' + puzzle.date;
+          el.streakChip.textContent = '🔥 ' + streakValue();
+          el.clockChip.textContent = '⏱ ' + clock(state.elapsed);
+          el.statMoves.textContent = moves() + '/' + budget();
+          el.statPar.textContent = String(puzzle.par);
+          el.statLeft.textContent = String(Math.max(budget() - moves(), 0));
+          el.statNext.textContent =
+            state.status === 'won' ? '✓' : String(Math.min(nextWaypointIndex(puzzle, state.path) + 1, 5));
+          const ratio = Math.min(1, moves() / Math.max(budget(), 1));
+          el.meterFill.style.width = Math.round(ratio * 100) + '%';
+          el.meterFill.style.background =
+            Math.max(budget() - moves(), 0) === 0 ? '#ef4444' : 'var(--route)';
+          el.headline.textContent =
+            state.status === 'won'
+              ? moves() === puzzle.par
+                ? 'Perfect route'
+                : 'Cleared'
+              : state.status === 'playing'
+                ? 'Node ' + Math.min(nextWaypointIndex(puzzle, state.path) + 1, 5) + ' next'
+                : 'Start on node 1';
+          renderBoard();
+          renderLeaderboard(el.leaderboard, rows, false);
+          el.playerCount.textContent = String(rows.length);
+          el.undoBtn.disabled = state.status === 'won' || state.path.length === 0;
+          el.resetBtn.disabled = state.status === 'won' || state.path.length === 0;
+          el.hintBtn.disabled = state.status === 'won' || state.hintUsed;
+          el.hintBtn.textContent = state.hintUsed ? '💡 Hint used' : '💡 Hint';
+          el.dayLabel.textContent =
+            dayOffset === 0 ? 'today' : dayOffset > 0 ? '+' + dayOffset + 'd' : dayOffset + 'd';
+        };
+
+        const showNudge = (text) => {
+          el.nudge.textContent = text;
+          el.nudge.classList.add('on');
+          window.clearTimeout(state.nudgeTimer);
+          state.nudgeTimer = window.setTimeout(() => el.nudge.classList.remove('on'), 2300);
+        };
+
+        // ---------------------------------------------------------------
+        // Play
+        // ---------------------------------------------------------------
+
+        const openModal = () => {
+          const rows = leaderboardRows();
+          const myRow = rows.findIndex((row) => row.me);
+          el.modalDay.textContent = 'RelayGrid #' + puzzle.dayIndex;
+          el.modalTitle.textContent = moves() === puzzle.par ? 'Perfect route 🏅' : 'Cleared 🧩';
+          el.modalSummary.textContent =
+            moves() +
+            ' moves · par ' +
+            puzzle.par +
+            ' · ' +
+            clock(state.elapsed) +
+            (myRow >= 0 ? ' · #' + (myRow + 1) + ' of ' + rows.length + ' today' : '');
+          el.modalChips.innerHTML =
+            '<span class="chip">🔥 ' +
+            streakValue() +
+            ' day streak</span>' +
+            (state.hintUsed ? '<span class="chip">💡 hint used</span>' : '');
+          renderLeaderboard(el.modalLb, rows, false);
+          el.copyText.textContent = shareComment(puzzle, state.path, moves(), streakValue());
+          el.copyFallback.classList.add('on');
+          el.modal.classList.add('open');
+        };
+
+        const closeModal = () => {
+          el.modal.classList.remove('open');
+        };
+
+        const finish = () => {
+          state.status = 'won';
+          const seconds =
+            state.startedAt === null
+              ? state.elapsed || 1
+              : Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+          state.elapsed = seconds;
+
+          const entry = {
+            name: 'you',
+            moves: moves(),
+            seconds,
+            me: true,
+            path: state.path.slice(),
+          };
+          const withoutMe = dailyScores.filter((row) => !row.me);
+          dailyScores.length = 0;
+          withoutMe.forEach((row) => dailyScores.push(row));
+          dailyScores.push(entry);
+          scoresAll[dateKey] = dailyScores;
+          writeJSON(KEY.scores, scoresAll);
+
+          let streak = 1;
+          if (streakRecord && streakRecord.date === dateKey) {
+            streak = Math.max(streakRecord.streak, 1);
+          } else if (streakRecord && streakRecord.date === dateKeyFromDayIndex(activeIndex - 1)) {
+            streak = streakRecord.streak + 1;
+          }
+          streakRecord = { date: dateKey, streak: streak };
+          writeJSON(KEY.streak, streakRecord);
+
+          render();
+          openModal();
+        };
+
+        const step = (cell) => {
+          if (state.status === 'won') return;
+          if (cell < 0 || cell >= puzzle.size * puzzle.size) return;
+          if (puzzle.walls.indexOf(cell) >= 0) return;
+
+          if (state.path.length === 0) {
+            if (cell !== puzzle.waypoints[0]) {
+              showNudge('Start on node 1');
+              return;
+            }
+            state.path = [cell];
+            state.status = 'playing';
+            state.startedAt = Date.now();
+            state.elapsed = 1;
+            render();
+            return;
+          }
+
+          const last = state.path[state.path.length - 1];
+          if (cell === last) return;
+          if (state.path.length >= 2 && cell === state.path[state.path.length - 2]) {
+            state.path = state.path.slice(0, -1);
+            render();
+            return;
+          }
+          if (!areNeighbors(last, cell) || state.path.indexOf(cell) >= 0) return;
+
+          const label = puzzle.waypoints.indexOf(cell);
+          const nextIndex = nextWaypointIndex(puzzle, state.path);
+          if (label >= 0 && label > nextIndex) {
+            showNudge('Touch node ' + (nextIndex + 1) + ' first');
+            return;
+          }
+
+          const nextPath = state.path.concat([cell]);
+          const allowance = puzzle.budget + boostsInPath(puzzle, nextPath) * BOOST_BUDGET;
+          if (nextPath.length - 1 > allowance) {
+            showNudge('Out of moves — undo or reset');
+            return;
+          }
+
+          state.path = nextPath;
+          if (state.hint !== null && nextPath.indexOf(state.hint) >= 0) state.hint = null;
+          render();
+
+          const allNodes = puzzle.waypoints.every((waypoint) => nextPath.indexOf(waypoint) >= 0);
+          if (cell === puzzle.waypoints[4] && allNodes) finish();
+        };
+
+        const cellFromPoint = (clientX, clientY) => {
+          const rect = el.board.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) return null;
+          const col = Math.min(SIZE - 1, Math.max(0, Math.floor(((clientX - rect.left) / rect.width) * SIZE)));
+          const row = Math.min(SIZE - 1, Math.max(0, Math.floor(((clientY - rect.top) / rect.height) * SIZE)));
+          return cellAt(row, col);
+        };
+
+        let dragging = false;
+
+        el.board.addEventListener('pointerdown', (event) => {
+          if (state.status === 'won') return;
+          dragging = true;
+          if (el.board.setPointerCapture) {
+            try {
+              el.board.setPointerCapture(event.pointerId);
+            } catch (err) {
+              /* pointer capture is best effort */
+            }
+          }
+          const cell = cellFromPoint(event.clientX, event.clientY);
+          if (cell !== null) step(cell);
+          event.preventDefault();
+        });
+
+        el.board.addEventListener('pointermove', (event) => {
+          if (!dragging || state.status === 'won') return;
+          const cell = cellFromPoint(event.clientX, event.clientY);
+          if (cell !== null) step(cell);
+          event.preventDefault();
+        });
+
+        const stopDrag = () => {
+          dragging = false;
+        };
+        el.board.addEventListener('pointerup', stopDrag);
+        el.board.addEventListener('pointercancel', stopDrag);
+        el.board.addEventListener('pointerleave', stopDrag);
+
+        el.undoBtn.addEventListener('click', () => {
+          if (state.status === 'won' || state.path.length === 0) return;
+          if (state.path.length <= 1) {
+            state.path = [];
+            state.status = 'idle';
+            state.startedAt = null;
+            state.elapsed = 0;
+          } else {
+            state.path = state.path.slice(0, -1);
+          }
+          render();
+        });
+
+        el.resetBtn.addEventListener('click', () => {
+          if (state.status === 'won') return;
+          state.path = [];
+          state.status = 'idle';
+          state.startedAt = null;
+          state.elapsed = 0;
+          state.hint = null;
+          render();
+        });
+
+        el.hintBtn.addEventListener('click', () => {
+          if (state.status === 'won' || state.hintUsed) return;
+          state.hint = hintCell(puzzle, state.path);
+          state.hintUsed = true;
+          render();
+        });
+
+        const copyLabel = () => {
+          const label = el.copyBtn.textContent;
+          el.copyBtn.textContent = 'Copied ✓ — paste it in the comments';
+          window.setTimeout(() => {
+            el.copyBtn.textContent = label;
+          }, 2200);
+        };
+
+        const showCopyTextPlaceholder = (text) => {
+          el.copyText.textContent = text;
+          el.copyFallback.classList.add('on');
+        };
+
+        el.copyBtn.addEventListener('click', () => {
+          const text = shareComment(puzzle, state.path, moves(), streakValue());
+          showCopyTextPlaceholder(text);
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(text).then(copyLabel, () => {
+              if (!fallbackCopy(text, copyLabel)) el.copyBtn.textContent = 'Press and hold the grid below';
+            });
+          } else {
+            el.copyBtn.textContent = 'Press and hold the grid below';
+          }
+        });
+
+        const fallbackCopy = (text, done) => {
+          const area = document.createElement('textarea');
+          area.value = text;
+          area.style.position = 'fixed';
+          area.style.top = '-1000px';
+          document.body.appendChild(area);
+          area.focus();
+          area.select();
+          let ok = false;
+          try {
+            ok = document.execCommand('copy');
+          } catch (err) {
+            ok = false;
+          }
+          document.body.removeChild(area);
+          if (ok) done();
+          return ok;
+        };
+
+        el.closeBtn.addEventListener('click', closeModal);
+        el.modal.addEventListener('click', (event) => {
+          if (event.target === el.modal) closeModal();
+        });
+
+        document.getElementById('prevDay').addEventListener('click', () => {
+          writeJSON(KEY.day, Math.min(dayOffset - 1, -1));
+          location.reload();
+        });
+        document.getElementById('nextDay').addEventListener('click', () => {
+          writeJSON(KEY.day, Math.max(dayOffset + 1, 1));
+          location.reload();
+        });
+        document.getElementById('clearData').addEventListener('click', () => {
+          try {
+            localStorage.removeItem(KEY.streak);
+            localStorage.removeItem(KEY.scores);
+            localStorage.removeItem(KEY.day);
+          } catch (err) {
+            /* ignore */
+          }
+          location.reload();
+        });
+
+        window.setInterval(() => {
+          if (state.status !== 'playing' || state.startedAt === null) return;
+          state.elapsed = Math.max(1, Math.round((Date.now() - state.startedAt) / 1000));
+          el.clockChip.textContent = '⏱ ' + clock(state.elapsed);
+        }, 500);
+
+        render();
+        if (state.status === 'won') openModal();
+      })();
+    </script>
+  </body>
+</html>

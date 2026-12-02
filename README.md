@@ -14,3 +14,4 @@
 | --- | --- | --- |
 | `kiroween-2026-necroterm/` | NecroTerm 94 — 1994 CRT 터미널 부활 로컬 데모 (Kiroween 2026 컨셉) | 로컬 데모 |
 | `codegeist-2026-contextforge/` | ContextForge — Teamwork Graph & Rovo/MCP 시뮬레이터 (Codegeist 2026 컨셉) | 로컬 데모 |
+| `reddit-2026-daily-game/` | RelayGrid — Reddit 데일리 6×6 논리 서킷 퍼즐 (Devvit Web + 로컬 데모) | Devvit 앱 + 로컬 데모 |
