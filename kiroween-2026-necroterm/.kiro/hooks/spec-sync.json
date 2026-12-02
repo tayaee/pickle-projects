@@ -1,0 +1,13 @@
+{
+  "name": "Spec Sync",
+  "version": "1",
+  "description": "스펙 문서가 바뀌면 구현 태스크 목록과 화면 코드를 대조한다.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [".kiro/specs/**/*.md", ".kiro/steering/**/*.md"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "스펙 또는 스티어링 문서가 수정되었다. app-spec.md 8장의 태스크 체크리스트와 index.html 의 실제 구현을 대조해, 스펙에만 있고 구현에 없는 항목을 찾아라. 발견한 항목은 파일과 줄 번호를 붙여 보고하고, 스펙이 틀렸다면 스펙 쪽 수정안을 먼저 제안해라."
+  }
+}

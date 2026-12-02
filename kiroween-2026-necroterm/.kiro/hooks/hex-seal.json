@@ -1,0 +1,12 @@
+{
+  "name": "Hex Seal",
+  "version": "1",
+  "description": "사용자가 수동으로 호출하는 봉인 검증. HEX EXORCISM 점수와 봉인된 PID를 대조한다.",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "저장된 영혼 수(necroterm94:souls)를 읽고, PID 4096 봉인 해제 조건(영혼 3개 이상)을 만족하는지 보고해라. 만족하면 봉인 해제 명령을 대화에 제시하고, 부족하면 남은 개수를 한 줄로 알려라."
+  }
+}

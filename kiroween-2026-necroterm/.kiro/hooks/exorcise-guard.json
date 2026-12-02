@@ -1,0 +1,13 @@
+{
+  "name": "Exorcise Guard",
+  "version": "1",
+  "description": "유령 기록이 바뀌면 스펙의 상태 모델과 어긋나지 않았는지 검사한다.",
+  "when": {
+    "type": "fileEdited",
+    "patterns": ["ghosts/*.json", "src/ghosts/**"]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "ghosts/*.json 이 수정되었다. .kiro/specs/app-spec.md 의 7장 상태 모델(HAUNTED -> SEALING -> EXORCISED)과 비교해, 새로 추가되거나 빠진 상태 전이가 있는지 확인하고, 있으면 스펙 갱신안을 diff로 제안해라. 실제 프로세스를 종료하는 코드는 어떤 경우에도 추가하지 마라."
+  }
+}
