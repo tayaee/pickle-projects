@@ -1,0 +1,5 @@
+karina_raw.mp4
+dist/
+build/
+*.spec
+__pycache__/

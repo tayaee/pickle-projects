@@ -1,0 +1,4 @@
+yt-dlp
+opencv-python-headless
+pillow
+rembg[gpu]
