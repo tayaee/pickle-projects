@@ -78,3 +78,23 @@ Devvit Web, TypeScript, React 19, Vite, Tailwind CSS, Hono, Redis, Node.js
 - App listing: https://developers.reddit.com/apps/relaygrid-daily
 - Subreddit: https://www.reddit.com/r/relaygrid_daily_dev
 - Demo post: https://www.reddit.com/r/relaygrid_daily_dev/comments/1ycptqx/relaygrid_338_daily_logic_circuit/
+
+## Remaining steps on Devpost (deadline Dec 8, 2026 6:00pm PT / 9:00pm ET)
+
+On the submission form at https://devpost.com/submit-to/31644-reddit-s-game-of-the-day-hackathon/manage/submissions
+(join the hackathon with the Devpost account first):
+
+| # | Item | Status |
+| --- | --- | --- |
+| 1 | Join the hackathon on Devpost, open "Submit project" | Needs the Devpost account (not automatable) |
+| 2 | Project name + tagline + description | Draft above, ready to paste |
+| 3 | App listing link | https://developers.reddit.com/apps/relaygrid-daily |
+| 4 | Demo post: subreddit + a post running the game | https://www.reddit.com/r/relaygrid_daily_dev + the post above |
+| 5 | README in the app root | Done (`README.md`) |
+| 6 | Optional demo video ≤ 60 s (YouTube/Vimeo) | Not recorded |
+| 7 | Optional public repository link | https://github.com/tayaee/pickle-projects/tree/main/reddit-2026-daily-game |
+| 8 | Optional developer feedback survey ($200 bonus) | https://forms.gle/dW45UgK6SctevE756 |
+| 9 | Do **not** submit the app for publishing (`devvit publish`) | Respected — version 0.1.0 stays private |
+
+Entry category: **Best Daily Game** (not the "Ported" subcategory — RelayGrid is original).
+
