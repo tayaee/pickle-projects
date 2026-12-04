@@ -7,6 +7,12 @@ posts their emoji grid in the comments.
 
 Built with **Devvit Web** (`@devvit/web` 0.15, React 19, Hono, Vite, Tailwind 4, Redis).
 
+**Live on Reddit** — uploaded as private version `0.1.0` for judging (not published, per the hackathon rules):
+
+- App listing: https://developers.reddit.com/apps/relaygrid-daily
+- Test subreddit: https://www.reddit.com/r/relaygrid_daily_dev
+- Today's demo post: https://www.reddit.com/r/relaygrid_daily_dev/comments/1ycptqx/relaygrid_338_daily_logic_circuit/
+
 ```
 RelayGrid #336 · 12 moves (par 12) · 🔥4
 🟦⬜⬜⬜🟦⬜

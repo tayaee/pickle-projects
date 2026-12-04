@@ -1,6 +1,16 @@
 # Devpost submission draft — RelayGrid
 
-Copy these fields into the Devpost form. Replace the two bracketed links once the app is uploaded.
+Copy these fields into the Devpost form. Deployment status (2026-12-04):
+
+- Uploaded version: **0.1.0** (private, as the hackathon asks — no `devvit publish`)
+- App listing: https://developers.reddit.com/apps/relaygrid-daily
+- Test subreddit: https://www.reddit.com/r/relaygrid_daily_dev (private, Devvit Admin Helper App v0.0.6 installed)
+- Demo post: https://www.reddit.com/r/relaygrid_daily_dev/comments/1ycptqx/relaygrid_338_daily_logic_circuit/
+
+Before submitting, decide whether the test subreddit should be made **public** (two taps in
+Mod Tools → Community Type). The rules accept a private subreddit when the Devvit Admin Helper
+App (devvit-dev-bot) is installed, which it already is, but judges see a public subreddit
+without friction.
 
 **Project name**
 RelayGrid — a daily logic circuit for Reddit
@@ -66,5 +76,5 @@ Devvit Web, TypeScript, React 19, Vite, Tailwind CSS, Hono, Redis, Node.js
 
 **Try it**
 - App listing: https://developers.reddit.com/apps/relaygrid-daily
-- Subreddit: `r/[test-subreddit]`
-- Demo post: `[link to the post running today's grid]`
+- Subreddit: https://www.reddit.com/r/relaygrid_daily_dev
+- Demo post: https://www.reddit.com/r/relaygrid_daily_dev/comments/1ycptqx/relaygrid_338_daily_logic_circuit/
