@@ -5,9 +5,9 @@ set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 DATA_DIR="${PICKLE_DATA_DIR:-$HOME/pickle-inbox}"
 TOKEN_FILE="${PICKLE_TOKEN_FILE:-$HOME/.config/pickle-inbox/.token}"
+PID_FILE="${PICKLE_PID_FILE:-$HOME/.config/pickle-inbox/.pid}"
 PORT="${PORT:-8443}"
 HOST="${HOST:-127.0.0.1}"
-PID_FILE="$DIR/.pid"
 LOG_FILE="$DATA_DIR/logs/server.log"
 
 # Abbreviate paths under $HOME to ~ for friendlier output.

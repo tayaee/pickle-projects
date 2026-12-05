@@ -28,13 +28,14 @@ or an assistant can drop files onto a home server without opening router ports.
 | `status.sh` | Shows process state, token location (masked), and health response |
 | `restart.sh` | `stop.sh` followed by `start.sh` |
 | `~/.config/pickle-inbox/.token` | Generated token (owner-only permissions) |
+| `~/.config/pickle-inbox/.pid` | PID of the background server |
 | `~/pickle-inbox/logs/server.log` | Runtime log |
 | `~/pickle-inbox/inbox/` | Default destination directory |
 
 Runtime data (log and inbox) lives under `~/pickle-inbox` by default; set
-`PICKLE_DATA_DIR` to keep it somewhere else. The token lives in
-`~/.config/pickle-inbox/.token` (override with `PICKLE_TOKEN_FILE`), and `.pid`
-stays next to the scripts.
+`PICKLE_DATA_DIR` to keep it somewhere else. The token and PID file live in
+`~/.config/pickle-inbox` (override with `PICKLE_TOKEN_FILE` and
+`PICKLE_PID_FILE`).
 
 ## Quick start
 
@@ -68,6 +69,7 @@ cat ~/.config/pickle-inbox/.token
 | --- | --- | --- |
 | `PICKLE_TOKEN` | generated into `~/.config/pickle-inbox/.token` | Bearer token required by `POST .../upload` |
 | `PICKLE_TOKEN_FILE` | `~/.config/pickle-inbox/.token` | Where the generated token is stored |
+| `PICKLE_PID_FILE` | `~/.config/pickle-inbox/.pid` | Where the background server PID is stored |
 | `PICKLE_DATA_DIR` | `~/pickle-inbox` | Base directory for the log and default inbox |
 | `PICKLE_INBOX_DIR` | `$PICKLE_DATA_DIR/inbox` | Directory that receives the files |
 | `PORT` | `8443` | Local listening port (always bound to `127.0.0.1`) |

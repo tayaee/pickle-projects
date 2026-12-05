@@ -3,7 +3,7 @@
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PID_FILE="$DIR/.pid"
+PID_FILE="${PICKLE_PID_FILE:-$HOME/.config/pickle-inbox/.pid}"
 
 # A process counts as running only while it exists and is not a zombie.
 is_running() {

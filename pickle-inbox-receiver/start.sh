@@ -7,9 +7,9 @@ cd "$DIR"
 
 DATA_DIR="${PICKLE_DATA_DIR:-$HOME/pickle-inbox}"
 TOKEN_FILE="${PICKLE_TOKEN_FILE:-$HOME/.config/pickle-inbox/.token}"
+PID_FILE="${PICKLE_PID_FILE:-$HOME/.config/pickle-inbox/.pid}"
 PORT="${PORT:-8443}"
 HOST="${HOST:-127.0.0.1}"
-PID_FILE="$DIR/.pid"
 LOG_DIR="$DATA_DIR/logs"
 LOG_FILE="$LOG_DIR/server.log"
 
@@ -55,7 +55,7 @@ rm -f "$PID_FILE"
 
 # Resolve the token: environment first, then the persisted .token file,
 # otherwise generate a new random token and store it with owner-only access.
-mkdir -p "$LOG_DIR" "$(dirname "$TOKEN_FILE")"
+mkdir -p "$LOG_DIR" "$(dirname "$TOKEN_FILE")" "$(dirname "$PID_FILE")"
 TOKEN_SOURCE="environment variable PICKLE_TOKEN"
 if [[ -z "${PICKLE_TOKEN:-}" ]]; then
   if [[ -f "$TOKEN_FILE" ]]; then
