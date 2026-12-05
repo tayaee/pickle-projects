@@ -16,7 +16,8 @@ is always confined to the inbox directory.
 
 Environment:
     PICKLE_TOKEN      Bearer token required by /upload (required)
-    PICKLE_INBOX_DIR  Directory that receives the files (default: ./inbox)
+    PICKLE_DATA_DIR   Base directory for runtime data (default: ~/pickle-inbox)
+    PICKLE_INBOX_DIR  Directory that receives the files (default: $PICKLE_DATA_DIR/inbox)
     PORT              Listening port on 127.0.0.1 (default: 8443)
 """
 
@@ -28,9 +29,9 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
 
-PROJECT_DIR = Path(__file__).resolve().parent
 TOKEN = os.environ.get("PICKLE_TOKEN", "")
-BASE_DIR = Path(os.environ.get("PICKLE_INBOX_DIR") or (PROJECT_DIR / "inbox")).resolve()
+DATA_DIR = Path(os.environ.get("PICKLE_DATA_DIR") or (Path.home() / "pickle-inbox"))
+BASE_DIR = Path(os.environ.get("PICKLE_INBOX_DIR") or (DATA_DIR / "inbox")).resolve()
 MAX_BYTES = 100 * 1024 * 1024  # 100 MB upload ceiling
 
 

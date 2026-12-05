@@ -5,11 +5,21 @@ set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
+DATA_DIR="${PICKLE_DATA_DIR:-$HOME/pickle-inbox}"
 PORT="${PORT:-8443}"
 HOST="${HOST:-127.0.0.1}"
 PID_FILE="$DIR/.pid"
-LOG_FILE="$DIR/server.log"
-TOKEN_FILE="$DIR/.token"
+LOG_FILE="$DATA_DIR/server.log"
+TOKEN_FILE="$DATA_DIR/.token"
+
+# Abbreviate paths under $HOME to ~ for friendlier output.
+pretty_path() {
+  case "$1" in
+    "$HOME") printf '~' ;;
+    "$HOME"/*) printf '~/%s' "${1#"$HOME"/}" ;;
+    *) printf '%s' "$1" ;;
+  esac
+}
 
 # A process counts as running only while it exists and is not a zombie.
 is_running() {
@@ -36,21 +46,22 @@ fi
 
 # Resolve the token: environment first, then the persisted .token file,
 # otherwise generate a new random token and store it with owner-only access.
+mkdir -p "$DATA_DIR"
 TOKEN_SOURCE="environment variable PICKLE_TOKEN"
 if [[ -z "${PICKLE_TOKEN:-}" ]]; then
   if [[ -f "$TOKEN_FILE" ]]; then
     PICKLE_TOKEN="$(tr -d '\r\n' <"$TOKEN_FILE")"
-    TOKEN_SOURCE="token file $TOKEN_FILE"
+    TOKEN_SOURCE="token file $(pretty_path "$TOKEN_FILE")"
   else
     PICKLE_TOKEN="$(python3 -c 'import secrets; print(secrets.token_hex(24))')"
     ( umask 077; printf '%s\n' "$PICKLE_TOKEN" >"$TOKEN_FILE" )
     chmod 600 "$TOKEN_FILE"
-    TOKEN_SOURCE="new token written to $TOKEN_FILE"
+    TOKEN_SOURCE="new token written to $(pretty_path "$TOKEN_FILE")"
   fi
 fi
 export PICKLE_TOKEN
 
-export PICKLE_INBOX_DIR="${PICKLE_INBOX_DIR:-$DIR/inbox}"
+export PICKLE_INBOX_DIR="${PICKLE_INBOX_DIR:-$DATA_DIR/inbox}"
 mkdir -p "$PICKLE_INBOX_DIR"
 
 nohup python3 "$DIR/receiver.py" >>"$LOG_FILE" 2>&1 &
@@ -68,6 +79,6 @@ fi
 MASKED="****${PICKLE_TOKEN: -4}"
 echo "Started Pickle Inbox receiver (PID: $PID)"
 echo "  Listen:  http://${HOST}:${PORT}"
-echo "  Inbox:   $PICKLE_INBOX_DIR"
+echo "  Inbox:   $(pretty_path "$PICKLE_INBOX_DIR")"
 echo "  Token:   $MASKED ($TOKEN_SOURCE)"
-echo "  Log:     $LOG_FILE"
+echo "  Log:     $(pretty_path "$LOG_FILE")"
