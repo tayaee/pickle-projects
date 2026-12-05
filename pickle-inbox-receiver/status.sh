@@ -8,7 +8,7 @@ TOKEN_FILE="${PICKLE_TOKEN_FILE:-$HOME/.config/pickle-inbox/.token}"
 PORT="${PORT:-8443}"
 HOST="${HOST:-127.0.0.1}"
 PID_FILE="$DIR/.pid"
-LOG_FILE="$DATA_DIR/server.log"
+LOG_FILE="$DATA_DIR/logs/server.log"
 
 # Abbreviate paths under $HOME to ~ for friendlier output.
 pretty_path() {

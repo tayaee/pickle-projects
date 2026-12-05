@@ -28,7 +28,7 @@ or an assistant can drop files onto a home server without opening router ports.
 | `status.sh` | Shows process state, token location (masked), and health response |
 | `restart.sh` | `stop.sh` followed by `start.sh` |
 | `~/.config/pickle-inbox/.token` | Generated token (owner-only permissions) |
-| `~/pickle-inbox/server.log` | Runtime log |
+| `~/pickle-inbox/logs/server.log` | Runtime log |
 | `~/pickle-inbox/inbox/` | Default destination directory |
 
 Runtime data (log and inbox) lives under `~/pickle-inbox` by default; set
