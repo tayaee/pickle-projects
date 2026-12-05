@@ -64,6 +64,10 @@ cat .token
 | `PICKLE_INBOX_DIR` | `./inbox` next to `receiver.py` | Directory that receives the files |
 | `PORT` | `8443` | Local listening port (always bound to `127.0.0.1`) |
 
+`start.sh`, `stop.sh`, and `status.sh` read `PORT` from the environment. If you
+start on a different port, export the same value before running the other
+scripts, for example `export PORT=8445`.
+
 A home server with shared storage usually keeps the inbox on that storage:
 
 ```bash

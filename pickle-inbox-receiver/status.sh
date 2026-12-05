@@ -45,7 +45,7 @@ if [[ -f "$LOG_FILE" ]]; then
   echo "  Log:     $LOG_FILE"
 fi
 
-python3 - "$HOST" "$PORT" <<'PY' || echo "  Health:  unreachable"
+python3 - "$HOST" "$PORT" <<'PY'
 import json
 import sys
 import urllib.error
@@ -57,4 +57,6 @@ try:
         print(f"  Health:  {resp.status} {json.dumps(json.load(resp))}")
 except urllib.error.HTTPError as exc:
     print(f"  Health:  {exc.code} {exc.reason}")
+except Exception as exc:  # noqa: BLE001 - report any connection failure plainly
+    print(f"  Health:  unreachable ({type(exc).__name__})")
 PY
