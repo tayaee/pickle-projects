@@ -5,6 +5,6 @@ Plaintext
 `Pickle-projects` 리포지토리를 최신 상태로 받고 `santa-karina-pet`을 Windows 10용 단일 `.exe` 실행 파일로 빌드해라.
 
 1. `$HOME\Pickle-projects`로 이동해 `git pull`을 실행하고 `santa-karina-pet\frames_rgba\` 폴더에 PNG 시퀀스가 정상적으로 들어왔는지 확인해라.
-2. `pip install -r requirements-win.txt`로 `PySide6`, `pywin32`, `pyinstaller`를 설치해라.
-3. `pyinstaller --onefile --noconsole --add-data "frames_rgba;frames_rgba" --name "SantaKarinaPet" santa_karina_pet.py` 명령으로 단일 실행 파일을 빌드해라.
+2. `uv sync --group win`으로 `PySide6`, `pywin32`, `pyinstaller`를 설치해라.
+3. `3-build.bat`를 실행하거나, 동일 명령(`uv run --group win pyinstaller --onefile --noconsole --add-data "frames_rgba;frames_rgba" --name "SantaKarinaPet" santa_karina_pet.py`)으로 단일 실행 파일을 빌드해라.
 4. `dist\SantaKarinaPet.exe` 생성 여부를 확인한 뒤 백그라운드로 실행(`Start-Process .\dist\SantaKarinaPet.exe`)하고, 프로세스가 정상 기동 중인지 확인해 보고해라.

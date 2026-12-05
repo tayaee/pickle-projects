@@ -1,5 +1,7 @@
 karina_raw.mp4
+videos/
 dist/
 build/
 *.spec
 __pycache__/
+.venv/

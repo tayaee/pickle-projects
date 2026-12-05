@@ -1,6 +1,6 @@
 이제 생성된 `frames_rgba/`와 수정된 스크립트들을 `Pickle-projects/santa-karina-pet` 리포지토리에 반영하고 푸시해라.
 
 1. `~/Pickle-projects` 경로에 리포지토리가 클론되어 있는지 확인하고, 없으면 `git@github.com:tayaee/Pickle-projects.git` (또는 설정된 remote URL)에서 클론해라.
-2. `santa-karina-pet` 폴더의 모든 소스 코드(`extract_karina.py`, `santa_karina_pet.py`, `run_pickle_karina.sh`, `build_win.bat`, `requirements-spark.txt`, `requirements-win.txt`, `README.md`, `.gitignore`)와 `frames_rgba/` 전체를 `~/Pickle-projects/santa-karina-pet/`에 동기화해라.
-3. 대용량 원본 영상(`karina_raw.mp4`)이 `.gitignore`에 의해 제외되었는지 `git status`로 확인한 뒤 커밋하고 원격 저장소로 `git push` 해라.
+2. `santa-karina-pet` 폴더의 모든 소스 코드(`1-download-videos.sh`, `2-extract-cutouts.sh`, `3-build.bat`, `santa_karina_pet.py`, `4-add.sh`, `5-commit.sh`, `6-bump-version.sh`, `7-tag.sh`, `8-push.sh`, `pyproject.toml`, `uv.lock`, `.python-version`, `README.md`, `.gitignore`)와 `frames_rgba/` 전체를 `~/Pickle-projects/santa-karina-pet/`에 동기화해라.
+3. 대용량 원본 영상(`videos/`)이 `.gitignore`에 의해 제외되었는지 `git status`로 확인한 뒤 `./4-add.sh` → `./5-commit.sh "<message>"`로 커밋하고 원격 저장소로 `git push` 해라.
 4. 푸시된 커밋 해시와 `frames_rgba` 총 용량을 출력해라.

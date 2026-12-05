@@ -1,0 +1,38 @@
+[project]
+name = "santa-karina-pet"
+version = "0.1.0"
+description = "Windows 활성 창 옆에 붙어 고개를 내밀어 들여다보는 투명 데스크탑 펫"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = []
+
+[project.optional-dependencies]
+# Linux/spark2 에셋 추출용
+spark = [
+  "yt-dlp",
+  "opencv-python-headless",
+  "pillow",
+  "rembg[gpu]",
+]
+# Windows 10 빌드/실행용 (pywin32는 Windows에서만 설치)
+win = [
+  "PySide6",
+  "pywin32; sys_platform == 'win32'",
+  "pyinstaller",
+]
+
+[dependency-groups]
+spark = [
+  "yt-dlp",
+  "opencv-python-headless",
+  "pillow",
+  "rembg[gpu]",
+]
+win = [
+  "PySide6",
+  "pywin32; sys_platform == 'win32'",
+  "pyinstaller",
+]
+
+[tool.uv]
+package = false

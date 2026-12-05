@@ -1,9 +1,6 @@
-1단계: spark2 에이전트용 — 유튜브 검색·다운로드 및 누끼 자동 추출 프롬프트
-
-현재 디렉토리의 `extract_karina.py`와 `run_pickle_karina.sh`는 `YOUTUBE_URL`이 플레이스홀더 상태라 그대로 실행하면 실패한다. 아래 작업을 순서대로 직접 실행해서 완료해라.
+1단계: spark2 에이전트용 — 유튜브 검색·다운로드 프롬프트
 
 1. `yt-dlp`의 검색 기능(`ytsearch10:산타 카리나 직캠` 또는 `ytsearch10:카리나 산타걸 직캠`)을 사용해 실제 존재하는 고화질(1080p 이상) 세로 직캠 영상 목록과 길이, 조회수를 조회해라.
-2. 가장 화질이 좋고 구도가 깔끔한 영상 1개를 선정해 `karina_raw.mp4`로 다운로드하고, `ffprobe`로 실제 해상도와 FPS, 전체 길이를 확인해라.
-3. 영상 중간의 하이라이트 8초 구간(`START_SEC` ~ `START_SEC + 8`)을 선정해 `extract_karina.py`와 `run_pickle_karina.sh`의 `YOUTUBE_URL`, `START_SEC`, `DURATION_SEC` 값을 실제 값으로 하드코딩 업데이트해라.
-4. `requirements-spark.txt` 패키지를 설치하고 `python3 extract_karina.py`를 실행해 `frames_rgba/` 폴더에 누끼 PNG 시퀀스를 생성해라.
-5. 생성된 첫 프레임(`frame_0000.png`)과 중간 프레임의 해상도, 알파 채널 존재 여부, 총 파일 개수를 검증해 보고해라.
+2. 가장 화질이 좋고 구도가 깔끔한 영상 1개를 선정해 `./1-download-videos.sh "<URL>" -o videos`로 다운로드하고, `ffprobe`로 실제 해상도와 FPS, 전체 길이를 확인해라.
+3. 필요하면 여러 URL을 추가로 `./1-download-videos.sh`에 전달해 `videos/`에 누적해라 (기존 파일은 삭제되지 않는다).
+4. 다운로드된 파일명과 개수, `.downloaded.txt` 누적 상태를 보고해라.
