@@ -19,30 +19,39 @@ is_running() {
   return 0
 }
 
-if [[ ! -f "$PID_FILE" ]]; then
-  echo "Not running (no PID file)"
-  exit 0
-fi
-
-PID="$(cat "$PID_FILE" 2>/dev/null || true)"
+# Collect the recorded PID plus any receiver process from this checkout,
+# so an orphan that lost its PID file can still be stopped.
+PIDS="$( { [[ -f "$PID_FILE" ]] && cat "$PID_FILE"; pgrep -f -x "python3 $DIR/receiver.py" || true; } | sort -u )"
 rm -f "$PID_FILE"
 
-if ! is_running "${PID:-}"; then
-  echo "Not running (stale PID file removed)"
+RUNNING=()
+while IFS= read -r PID; do
+  [[ -n "$PID" ]] || continue
+  is_running "$PID" && RUNNING+=("$PID")
+done <<<"$PIDS"
+
+if [[ ${#RUNNING[@]} -eq 0 ]]; then
+  echo "Not running"
   exit 0
 fi
 
-kill "$PID" 2>/dev/null || true
-for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
-  if ! is_running "$PID"; then
-    break
-  fi
+for PID in "${RUNNING[@]}"; do
+  kill "$PID" 2>/dev/null || true
+done
+for _ in $(seq 1 20); do
+  ALIVE=0
+  for PID in "${RUNNING[@]}"; do
+    is_running "$PID" && ALIVE=1
+  done
+  [[ "$ALIVE" -eq 0 ]] && break
   sleep 0.1
 done
 
-if is_running "$PID"; then
-  kill -9 "$PID" 2>/dev/null || true
-  echo "Force-stopped (PID: $PID)"
-else
-  echo "Stopped (PID: $PID)"
-fi
+for PID in "${RUNNING[@]}"; do
+  if is_running "$PID"; then
+    kill -9 "$PID" 2>/dev/null || true
+    echo "Force-stopped (PID: $PID)"
+  else
+    echo "Stopped (PID: $PID)"
+  fi
+done

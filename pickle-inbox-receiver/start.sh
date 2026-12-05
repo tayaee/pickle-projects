@@ -36,14 +36,22 @@ is_running() {
   return 0
 }
 
+PID=""
 if [[ -f "$PID_FILE" ]]; then
   PID="$(cat "$PID_FILE" 2>/dev/null || true)"
-  if is_running "${PID:-}"; then
-    echo "Already running (PID: $PID) -> http://${HOST}:${PORT}"
-    exit 0
-  fi
-  rm -f "$PID_FILE"
+  is_running "${PID:-}" || PID=""
 fi
+if ! is_running "${PID:-}"; then
+  # A previous run may have lost its PID file (crash, cleanup, reboot).
+  # Adopt the receiver process that still belongs to this checkout.
+  PID="$(pgrep -f -x "python3 $DIR/receiver.py" | head -n 1 || true)"
+fi
+if is_running "${PID:-}"; then
+  echo "$PID" >"$PID_FILE"
+  echo "Already running (PID: $PID) -> http://${HOST}:${PORT}"
+  exit 0
+fi
+rm -f "$PID_FILE"
 
 # Resolve the token: environment first, then the persisted .token file,
 # otherwise generate a new random token and store it with owner-only access.

@@ -45,7 +45,11 @@ else
 fi
 
 PID="$(cat "$PID_FILE" 2>/dev/null || true)"
-if [[ -f "$PID_FILE" ]] && is_running "${PID:-}"; then
+if ! is_running "${PID:-}"; then
+  # Fall back to the process itself when the PID file is missing or stale.
+  PID="$(pgrep -f -x "python3 $DIR/receiver.py" | head -n 1 || true)"
+fi
+if is_running "${PID:-}"; then
   echo "  Process: running (PID $PID)"
 else
   echo "  Process: stopped"
