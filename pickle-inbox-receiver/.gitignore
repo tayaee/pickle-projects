@@ -1,0 +1,6 @@
+.token
+*.pid
+.pid
+*.log
+inbox/
+__pycache__/
