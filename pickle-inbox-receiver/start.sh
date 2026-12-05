@@ -6,11 +6,11 @@ DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 
 DATA_DIR="${PICKLE_DATA_DIR:-$HOME/pickle-inbox}"
+TOKEN_FILE="${PICKLE_TOKEN_FILE:-$HOME/.config/pickle-inbox/.token}"
 PORT="${PORT:-8443}"
 HOST="${HOST:-127.0.0.1}"
 PID_FILE="$DIR/.pid"
 LOG_FILE="$DATA_DIR/server.log"
-TOKEN_FILE="$DATA_DIR/.token"
 
 # Abbreviate paths under $HOME to ~ for friendlier output.
 pretty_path() {
@@ -46,7 +46,7 @@ fi
 
 # Resolve the token: environment first, then the persisted .token file,
 # otherwise generate a new random token and store it with owner-only access.
-mkdir -p "$DATA_DIR"
+mkdir -p "$DATA_DIR" "$(dirname "$TOKEN_FILE")"
 TOKEN_SOURCE="environment variable PICKLE_TOKEN"
 if [[ -z "${PICKLE_TOKEN:-}" ]]; then
   if [[ -f "$TOKEN_FILE" ]]; then

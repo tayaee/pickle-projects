@@ -27,12 +27,14 @@ or an assistant can drop files onto a home server without opening router ports.
 | `stop.sh` | Stops the background server |
 | `status.sh` | Shows process state, token location (masked), and health response |
 | `restart.sh` | `stop.sh` followed by `start.sh` |
-| `~/pickle-inbox/.token` | Generated token (owner-only permissions) |
+| `~/.config/pickle-inbox/.token` | Generated token (owner-only permissions) |
 | `~/pickle-inbox/server.log` | Runtime log |
 | `~/pickle-inbox/inbox/` | Default destination directory |
 
-Runtime data lives under `~/pickle-inbox` by default; set `PICKLE_DATA_DIR`
-to keep it somewhere else. `.pid` stays next to the scripts.
+Runtime data (log and inbox) lives under `~/pickle-inbox` by default; set
+`PICKLE_DATA_DIR` to keep it somewhere else. The token lives in
+`~/.config/pickle-inbox/.token` (override with `PICKLE_TOKEN_FILE`), and `.pid`
+stays next to the scripts.
 
 ## Quick start
 
@@ -44,8 +46,8 @@ cd pickle-inbox-receiver
 
 `start.sh` prints the listening address, the inbox directory, and the token
 masked to its last four characters. On the first run, if `PICKLE_TOKEN` is not
-set, a random token is generated and stored in `~/pickle-inbox/.token` with
-`chmod 600`.
+set, a random token is generated and stored in
+`~/.config/pickle-inbox/.token` with `chmod 600`.
 
 To use a token you already have, export it before starting:
 
@@ -57,15 +59,16 @@ export PICKLE_TOKEN=your-token
 To read the generated token:
 
 ```bash
-cat ~/pickle-inbox/.token
+cat ~/.config/pickle-inbox/.token
 ```
 
 ## Configuration
 
 | Variable | Default | Description |
 | --- | --- | --- |
-| `PICKLE_TOKEN` | generated into `~/pickle-inbox/.token` | Bearer token required by `POST .../upload` |
-| `PICKLE_DATA_DIR` | `~/pickle-inbox` | Base directory for the token, log, and default inbox |
+| `PICKLE_TOKEN` | generated into `~/.config/pickle-inbox/.token` | Bearer token required by `POST .../upload` |
+| `PICKLE_TOKEN_FILE` | `~/.config/pickle-inbox/.token` | Where the generated token is stored |
+| `PICKLE_DATA_DIR` | `~/pickle-inbox` | Base directory for the log and default inbox |
 | `PICKLE_INBOX_DIR` | `$PICKLE_DATA_DIR/inbox` | Directory that receives the files |
 | `PORT` | `8443` | Local listening port (always bound to `127.0.0.1`) |
 
@@ -174,10 +177,10 @@ curl -s -X POST --data-binary @note.txt \
 
 ## Security notes
 
-- Keep `PICKLE_TOKEN` secret; `~/pickle-inbox/.token` is readable only by its
-  owner.
+- Keep `PICKLE_TOKEN` secret; `~/.config/pickle-inbox/.token` is readable only
+  by its owner.
 - Rotate the token by stopping the server, deleting
-  `~/pickle-inbox/.token`, and running `./start.sh` again.
+  `~/.config/pickle-inbox/.token`, and running `./start.sh` again.
 - The server only listens on `127.0.0.1`. Do not bind it to `0.0.0.0` unless
   you put another authenticated layer in front of it.
 - Uploads are confined to `PICKLE_INBOX_DIR`; traversal attempts such as
