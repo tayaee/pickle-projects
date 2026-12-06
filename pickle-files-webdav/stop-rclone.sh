@@ -1,11 +1,12 @@
 #!/usr/bin/env bash
-# Stop the Pickle Inbox receiver.
+# Stop the Pickle Inbox WebDAV (rclone).
 set -euo pipefail
 
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PID_FILE="${PICKLE_PID_FILE:-$HOME/.config/pickle-inbox/.pid}"
+PID_FILE="${PICKLE_PID_FILE:-$HOME/.config/pickle-files-webdav/.pid}"
+DATA_DIR="${PICKLE_DATA_DIR:-$HOME/pickle-files-webdav}"
+INBOX_DIR="${PICKLE_INBOX_DIR:-$DATA_DIR/inbox}"
 
-# A process counts as running only while it exists and is not a zombie.
 is_running() {
   local pid="${1:-}" stat_line state
   [[ -n "$pid" ]] || return 1
@@ -19,9 +20,7 @@ is_running() {
   return 0
 }
 
-# Collect the recorded PID plus any receiver process from this checkout,
-# so an orphan that lost its PID file can still be stopped.
-PIDS="$( { [[ -f "$PID_FILE" ]] && cat "$PID_FILE"; pgrep -f -x "python3 $DIR/receiver.py" || true; } | sort -u )"
+PIDS="$( { [[ -f "$PID_FILE" ]] && cat "$PID_FILE"; pgrep -f "rclone.*serve.*webdav.*${INBOX_DIR}" || true; pgrep -f "rclone serve webdav" || true; } | sort -u )"
 rm -f "$PID_FILE"
 
 RUNNING=()
