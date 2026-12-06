@@ -10,6 +10,10 @@ TOKEN_FILE="${PICKLE_TOKEN_FILE:-$HOME/.config/pickle-inbox/.token}"
 PID_FILE="${PICKLE_PID_FILE:-$HOME/.config/pickle-inbox/.pid}"
 PORT="${PORT:-8443}"
 HOST="${HOST:-127.0.0.1}"
+TAILSCALE_IP="$(tailscale ip -4 2>/dev/null | head -n 1 || true)"
+# Listen on localhost plus the Tailscale interface when it is available,
+# so tailnet clients can reach the receiver without exposing the LAN.
+export PICKLE_BIND_HOSTS="${PICKLE_BIND_HOSTS:-$HOST${TAILSCALE_IP:+,$TAILSCALE_IP}}"
 LOG_DIR="$DATA_DIR/logs"
 LOG_FILE="$LOG_DIR/server.log"
 
@@ -87,7 +91,10 @@ fi
 
 MASKED="****${PICKLE_TOKEN: -4}"
 echo "Started Pickle Inbox receiver (PID: $PID)"
-echo "  Listen:  http://${HOST}:${PORT}"
+echo "  Listen:  http://${HOST}:${PORT} (local)"
+if [[ -n "$TAILSCALE_IP" ]]; then
+  echo "  Tailnet: http://${TAILSCALE_IP}:${PORT}"
+fi
 echo "  Inbox:   $(pretty_path "$PICKLE_INBOX_DIR")"
 echo "  Token:   $MASKED ($TOKEN_SOURCE)"
 echo "  Log:     $(pretty_path "$LOG_FILE")"

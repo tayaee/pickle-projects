@@ -15,16 +15,18 @@ file name is read from the ?path= query parameter or the X-Filename header and
 is always confined to the inbox directory.
 
 Environment:
-    PICKLE_TOKEN      Bearer token required by /upload (required)
-    PICKLE_DATA_DIR   Base directory for runtime data (default: ~/pickle-inbox)
-    PICKLE_INBOX_DIR  Directory that receives the files (default: $PICKLE_DATA_DIR/inbox)
-    PORT              Listening port on 127.0.0.1 (default: 8443)
+    PICKLE_TOKEN       Bearer token required by /upload (required)
+    PICKLE_DATA_DIR    Base directory for runtime data (default: ~/pickle-inbox)
+    PICKLE_INBOX_DIR   Directory that receives the files (default: $PICKLE_DATA_DIR/inbox)
+    PICKLE_BIND_HOSTS  Comma-separated addresses to listen on (default: 127.0.0.1)
+    PORT               Listening port (default: 8443)
 """
 
 import hmac
 import json
 import os
 import sys
+import threading
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -32,6 +34,11 @@ from urllib.parse import parse_qs, urlparse
 TOKEN = os.environ.get("PICKLE_TOKEN", "")
 DATA_DIR = Path(os.environ.get("PICKLE_DATA_DIR") or (Path.home() / "pickle-inbox"))
 BASE_DIR = Path(os.environ.get("PICKLE_INBOX_DIR") or (DATA_DIR / "inbox")).resolve()
+BIND_HOSTS = [
+    host.strip()
+    for host in os.environ.get("PICKLE_BIND_HOSTS", "127.0.0.1").split(",")
+    if host.strip()
+]
 MAX_BYTES = 100 * 1024 * 1024  # 100 MB upload ceiling
 
 
@@ -111,8 +118,19 @@ def main() -> int:
 
     port = int(os.environ.get("PORT", "8443"))
     BASE_DIR.mkdir(parents=True, exist_ok=True)
-    print(f"Listening on 127.0.0.1:{port} -> {BASE_DIR}", flush=True)
-    ThreadingHTTPServer(("127.0.0.1", port), InboxHandler).serve_forever()
+    servers = []
+    for host in BIND_HOSTS:
+        try:
+            servers.append(ThreadingHTTPServer((host, port), InboxHandler))
+        except OSError as exc:
+            sys.stderr.write(f"cannot listen on {host}:{port}: {exc}\n")
+    if not servers:
+        return 1
+    for server in servers:
+        print(f"Listening on {server.server_address[0]}:{port} -> {BASE_DIR}", flush=True)
+    for server in servers[1:]:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+    servers[0].serve_forever()
     return 0
 
 

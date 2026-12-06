@@ -8,7 +8,8 @@ or an assistant can drop files onto a home server without opening router ports.
 ## Features
 
 - Python 3 standard library only — no `pip install`, no virtualenv.
-- Listens on `127.0.0.1` only; the outside world is reached through Funnel.
+- Listens on `127.0.0.1` plus the Tailscale interface when available, so
+  tailnet clients can reach it; Funnel adds public HTTPS access.
 - Bearer-token authentication on every upload, compared in constant time.
 - Path traversal is rejected: files can only be written inside the inbox.
 - Upload size limit of 100 MB per request (`0 < Content-Length <= 100 MB`).
@@ -72,7 +73,8 @@ cat ~/.config/pickle-inbox/.token
 | `PICKLE_PID_FILE` | `~/.config/pickle-inbox/.pid` | Where the background server PID is stored |
 | `PICKLE_DATA_DIR` | `~/pickle-inbox` | Base directory for the log and default inbox |
 | `PICKLE_INBOX_DIR` | `$PICKLE_DATA_DIR/inbox` | Directory that receives the files |
-| `PORT` | `8443` | Local listening port (always bound to `127.0.0.1`) |
+| `PICKLE_BIND_HOSTS` | `127.0.0.1` + Tailscale IP | Comma-separated addresses the server listens on |
+| `PORT` | `8443` | Listening port |
 
 `start.sh`, `stop.sh`, and `status.sh` read `PORT` from the environment. If you
 start on a different port, export the same value before running the other
@@ -92,6 +94,19 @@ export PICKLE_TOKEN=your-token
 export PICKLE_INBOX_DIR=/rosenas/data/pickle-inbox
 python3 receiver.py
 ```
+
+## Access over Tailscale
+
+`start.sh` automatically adds the machine's Tailscale IPv4 address to the
+listen list, so other devices in the tailnet can reach the receiver directly:
+
+```bash
+tailscale ip -4          # e.g. 100.64.12.50
+curl http://100.64.12.50:8443/health
+```
+
+The server still listens on `127.0.0.1` for local checks. Set
+`PICKLE_BIND_HOSTS` to override the list of addresses.
 
 ## Publish through Tailscale Funnel
 
@@ -183,7 +198,8 @@ curl -s -X POST --data-binary @note.txt \
   by its owner.
 - Rotate the token by stopping the server, deleting
   `~/.config/pickle-inbox/.token`, and running `./start.sh` again.
-- The server only listens on `127.0.0.1`. Do not bind it to `0.0.0.0` unless
-  you put another authenticated layer in front of it.
+- The server listens on `127.0.0.1` and the Tailscale interface by default.
+  Do not bind it to `0.0.0.0` unless you put another authenticated layer in
+  front of it.
 - Uploads are confined to `PICKLE_INBOX_DIR`; traversal attempts such as
   `?path=../../etc/passwd` return `403`.

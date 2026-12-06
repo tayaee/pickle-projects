@@ -8,6 +8,7 @@ TOKEN_FILE="${PICKLE_TOKEN_FILE:-$HOME/.config/pickle-inbox/.token}"
 PID_FILE="${PICKLE_PID_FILE:-$HOME/.config/pickle-inbox/.pid}"
 PORT="${PORT:-8443}"
 HOST="${HOST:-127.0.0.1}"
+TAILSCALE_IP="$(tailscale ip -4 2>/dev/null | head -n 1 || true)"
 LOG_FILE="$DATA_DIR/logs/server.log"
 
 # Abbreviate paths under $HOME to ~ for friendlier output.
@@ -34,7 +35,10 @@ is_running() {
 }
 
 echo "Pickle Inbox receiver"
-echo "  Port:    ${HOST}:${PORT}"
+echo "  Local:   http://${HOST}:${PORT}"
+if [[ -n "$TAILSCALE_IP" ]]; then
+  echo "  Tailnet: http://${TAILSCALE_IP}:${PORT}"
+fi
 echo "  Inbox:   $(pretty_path "${PICKLE_INBOX_DIR:-$DATA_DIR/inbox}")"
 if [[ -f "$TOKEN_FILE" ]]; then
   echo "  Token:   ****$(tr -d '\r\n' <"$TOKEN_FILE" | tail -c 4) (file $(pretty_path "$TOKEN_FILE"))"
