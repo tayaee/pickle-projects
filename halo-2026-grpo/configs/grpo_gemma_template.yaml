@@ -1,0 +1,81 @@
+# Online GRPO (RLVR) starter: Gemma 4 26B-A4B, expert parallel 2.
+#
+# Gemma 4 is a MoE (26B total, 4B active). A 4th-generation card or a single H100 cannot
+# hold the trainer and a vLLM server, so this template keeps the reference recipe's
+# shape: vLLM on GPU 0, the trainer on 1 and 2 with expert_parallel_size 2.
+#
+# Before launching:
+#   python3 src/build_dataset.py
+#   python3 src/eval_local.py
+#
+# Launch, as the Halo reference recipe does it (patched vllm-server image, triton MoE):
+#   vllm-server with --weight-transfer-config '{"backend":"nccl"}' and --moe-backend triton on GPU 0
+#   CUDA_VISIBLE_DEVICES=1,2 torchrun --nproc_per_node=2 \
+#       scripts/training/grpo/online.py configs/grpo_gemma_template.yaml
+#
+# From the host with whitehalo:
+#   whitehalo launch grpo/online configs/grpo_gemma_template.yaml -n 2 -- --report_to=none
+#
+# Batch geometry: 1 * 8 * 2 = 16, and 16 / 8 = 2.
+
+# --- Model ---
+model_name_or_path: google/gemma-4-26B-A4B-it
+attn_implementation: sdpa    # the only viable backend here: global_head_dim 512 forces it
+moe_balancing: none          # Gemma 4 has no aux-loss wiring
+
+# --- Parallelism ---
+expert_parallel_size: 2
+
+# --- Dataset ---
+dataset: ./data/arithmetic/train.jsonl
+test_size: 0.05
+prompt_field: prompt
+answer_field: answer
+system_prompt: "Solve the problem step by step. Put the final numeric answer in \\boxed{}."
+
+# --- Rewards ---
+rewards:
+  - {source: accuracy}
+
+# --- GRPO hyperparameters ---
+beta: 0.0
+num_iterations: 1
+epsilon: 0.15
+scale_rewards: group
+num_generations: 8
+temperature: 1.0
+loss_type: grpo
+
+# --- Training ---
+per_device_train_batch_size: 1
+gradient_accumulation_steps: 8
+learning_rate: 1.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 20
+num_train_epochs: 1.0
+gradient_checkpointing_kwargs:
+  use_reentrant: true        # expert parallelism requires reentrant checkpointing
+
+# --- Sequence lengths ---
+max_prompt_length: 512
+max_completion_length: 1024
+
+# --- vLLM generation ---
+use_vllm: true
+vllm_mode: server
+
+# --- Output ---
+output_dir: checkpoints/grpo-gemma-4-26b-a4b-arithmetic
+save_steps: 100
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: []
+log_completions: true
+remove_unused_columns: false
+
+# --- PEFT (optional) ---
+use_peft: false

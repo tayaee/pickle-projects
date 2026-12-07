@@ -1,0 +1,8 @@
+# Generated data, logs and runtime files
+data/
+runtime/
+__pycache__/
+*.pyc
+.dashboard.pid
+.dashboard.log
+.pytest_cache/

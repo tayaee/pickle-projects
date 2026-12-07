@@ -1,0 +1,93 @@
+# Online GRPO with a judge term: the structured (JSON) dataset.
+#
+# Why a judge here: Halo's `accuracy` term only reads a number inside \\boxed{}, and its
+# `format` term only checks a regex. Neither can say whether the JSON keys and values are
+# right, so this config scores the final answer with a generative judge that is given the
+# rubric as `requirements`. The judge needs OPENROUTER_API_KEY in .env, and every graded
+# completion costs tokens, so watch `judge/schema_match/scored` and the judge cost metrics.
+#
+# Before launching:
+#   python3 src/build_dataset.py --family structured
+#   python3 src/eval_local.py
+#
+# Launch:
+#   whitehalo launch grpo/online configs/grpo_qwen3_4b_structured_judge.yaml -n 7 -- --report_to=none
+#
+# The judge is probed once at launch, so a bad key or model name fails there rather than
+# on every rollout.
+#
+# Batch geometry: 4 * 2 * 7 = 56, and 56 / 8 = 7.
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+
+# --- Dataset ---
+dataset: ./data/structured/train.jsonl
+test_size: 0.05
+prompt_field: prompt
+answer_field: answer
+
+# --- Rewards ---
+rewards:
+  - source: judge
+    name: schema_match
+    weight: 1.0
+    view: final
+    requirements:
+      - name: single_object
+        description: >-
+          The final answer is exactly one JSON object and nothing else. It has the keys
+          vendor, invoice_id, amount_usd, due_date and line_items, and no other keys.
+      - name: formats
+        description: >-
+          invoice_id looks like INV- followed by four digits, due_date is an ISO date
+          (YYYY-MM-DD), amount_usd is a number, and every line item has sku, qty and
+          unit_price_usd with qty a whole number.
+      - name: arithmetic
+        description: >-
+          amount_usd equals the sum of qty * unit_price_usd over line_items, to the cent.
+
+# --- GRPO hyperparameters ---
+beta: 0.0
+num_iterations: 1
+epsilon: 0.15
+scale_rewards: group
+num_generations: 8
+temperature: 1.0
+loss_type: grpo
+
+# --- Training ---
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 2
+learning_rate: 1.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Sequence lengths ---
+max_prompt_length: 768
+max_completion_length: 512
+
+# --- vLLM generation ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+# --- Output ---
+output_dir: checkpoints/grpo-qwen3-4b-invoice
+save_steps: 100
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: []
+log_completions: true
+remove_unused_columns: false
+
+# --- PEFT (optional) ---
+use_peft: false

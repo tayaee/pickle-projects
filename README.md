@@ -16,4 +16,5 @@ Monorepo for hackathon submissions and interactive project demos.
 | `kiroween-2026-necroterm/` | NecroTerm 94 — 1994 CRT terminal resurrection local demo (Kiroween 2026 concept) | Local demo |
 | `codegeist-2026-contextforge/` | ContextForge — Teamwork Graph & Rovo/MCP simulator (Codegeist 2026 concept) | Local demo |
 | `reddit-2026-daily-game/` | RelayGrid — Daily 6x6 logic circuit puzzle (Reddit Game of the Day, Devvit Web + local demo) | Submission-ready |
+| `halo-2026-grpo/` | Halo Post-Training Competition starter — GRPO datasets, verifiable reward stack with tests, Halo training configs and submission scaffold | Starter |
 | `pickle-inbox-receiver/` | Token-protected HTTP file inbox for Tailscale Funnel (Python standard library only) | Utility |

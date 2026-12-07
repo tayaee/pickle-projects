@@ -1,0 +1,66 @@
+# Online GRPO smoke run: 3 steps, short sequences, one checkpoint that is never saved.
+# Its whole job is to prove the pieces connect before a real run:
+#   - vLLM serves the model and the NCCL weight sync round-trips
+#   - the trainer reads the dataset and renders the chat template
+#   - the accuracy term scores a group and `frac_reward_zero_std` is below 1
+#
+# Launch on the reference example, or against this repository's data:
+#   whitehalo launch grpo/online configs/grpo_qwen3_4b_smoke.yaml -n 3 -- --report_to=none
+#
+# What to read in the log:
+#   rewards/accuracy/mean            must move off 0 within a few steps
+#   frac_reward_zero_std             near 1 means every group is flat: check the prompt
+#   completions/clipped_ratio        near 1 means max_completion_length is too small
+#   sampling/importance_sampling_ratio/mean   should sit near 1
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+
+# --- Dataset ---
+dataset: ./data/arithmetic/train.jsonl
+test_size: 0.05
+prompt_field: prompt
+answer_field: answer
+system_prompt: "Solve the problem step by step. Put the final numeric answer in \\boxed{}."
+
+# --- Rewards ---
+rewards:
+  - {source: accuracy}
+
+# --- GRPO hyperparameters ---
+beta: 0.0
+num_iterations: 1
+epsilon: 0.15
+scale_rewards: group
+num_generations: 4
+temperature: 1.0
+loss_type: grpo
+
+# --- Training ---
+per_device_train_batch_size: 4
+gradient_accumulation_steps: 1
+max_steps: 3
+learning_rate: 1.0e-06
+lr_scheduler_type: constant
+
+# --- Sequence lengths ---
+max_prompt_length: 256
+max_completion_length: 128
+
+# --- vLLM generation ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+# --- Output ---
+output_dir: checkpoints/grpo-smoke
+save_strategy: "no"
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: []
+
+# --- PEFT ---
+use_peft: false

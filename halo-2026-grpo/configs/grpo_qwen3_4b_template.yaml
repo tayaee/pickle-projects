@@ -1,0 +1,79 @@
+# Online GRPO (RLVR) starter: Qwen3-4B on the arithmetic dataset built by src/build_dataset.py.
+#
+# Before spending a GPU hour:
+#   python3 src/build_dataset.py            # writes data/arithmetic/{train,test}.jsonl
+#   python3 src/eval_local.py               # the reward must pass the gold probe and fail the rest
+#
+# Launch, vLLM on GPU 7 and the trainer on 0-6 (the compose default split):
+#   VLLM_MODEL=Qwen/Qwen3-4B-Instruct-2507 docker compose -f docker-compose.vllm.yml up vllm-server
+#   CUDA_VISIBLE_DEVICES=0,1,2,3,4,5,6 torchrun --nproc_per_node=7 \
+#       scripts/training/grpo/online.py configs/grpo_qwen3_4b_template.yaml
+#
+# Launch from the host with whitehalo, which mounts this checkout at /workspace:
+#   whitehalo launch grpo/online configs/grpo_qwen3_4b_template.yaml -n 7 -- --report_to=none
+#
+# Batch geometry rule: per_device_train_batch_size * gradient_accumulation_steps *
+# data_parallel_size must divide by num_generations. Here 4 * 2 * 7 = 56, and 56 / 8 = 7.
+
+# --- Model ---
+model_name_or_path: Qwen/Qwen3-4B-Instruct-2507
+attn_implementation: flash_attention_2
+
+# --- Dataset (this repository's builder writes it; the ./ prefix keeps Halo from
+# --- reading the path as a Hub repo id) ---
+dataset: ./data/arithmetic/train.jsonl
+test_size: 0.05
+prompt_field: prompt
+answer_field: answer
+system_prompt: "Solve the problem step by step. Put the final numeric answer in \\boxed{}."
+
+# --- Rewards: one binary term, priced at weight 1.0 ---
+rewards:
+  - {source: accuracy}
+  # A shape term helps only once the probes pass. With two terms the reward is shaped,
+  # so switch scale_rewards to batch in the same edit.
+  # - {source: format, name: tagged, weight: 0.2, pattern: "<think>.*?</think>\\s*<answer>.*?</answer>"}
+
+# --- GRPO hyperparameters ---
+beta: 0.0                 # no KL anchor, no reference model
+num_iterations: 1
+epsilon: 0.15
+scale_rewards: group      # right for a single binary reward
+num_generations: 8        # the GRPO group size
+temperature: 1.0
+loss_type: grpo
+
+# --- Training ---
+per_device_train_batch_size: 4      # completions, not prompts
+gradient_accumulation_steps: 2
+learning_rate: 1.0e-06
+lr_scheduler_type: cosine
+warmup_steps: 10
+num_train_epochs: 1.0
+gradient_checkpointing_kwargs:
+  use_reentrant: false
+
+# --- Sequence lengths ---
+max_prompt_length: 512
+max_completion_length: 1024
+
+# --- vLLM generation (server mode is the only one this trainer accepts) ---
+use_vllm: true
+vllm_mode: server
+vllm_server_host: 127.0.0.1
+
+# --- Output ---
+output_dir: checkpoints/grpo-qwen3-4b-arithmetic
+save_steps: 100
+save_total_limit: 2
+save_only_model: true
+
+# --- Logging ---
+logging_steps: 1
+logging_first_step: true
+report_to: []
+log_completions: true
+remove_unused_columns: false
+
+# --- PEFT (optional) ---
+use_peft: false

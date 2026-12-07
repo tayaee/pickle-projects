@@ -1,0 +1,119 @@
+# Halo Competition submission manifest -- scaffold for a post-training (GRPO) entry.
+#
+# This file mirrors competition/submission.yaml of whitecircle/halo's competition
+# branch, field for field. Nothing here is filled in: it is the shape the judges parse,
+# with a comment on each section saying what to put there. Keep the key names and the
+# value types exactly as they are, and keep competition/SUBMISSION.md in step with it.
+#
+# Real submission: copy the filled file into competition/submission.yaml of your own
+# public fork of whitecircle/halo (created by competition/setup.sh) and push before the
+# cutoff. Pull requests are not submissions.
+#
+# Cutoff: Dec 13, 11:59 PM PT (Dec 14, 7:59 AM UTC). Judging: Dec 14-20. Results: Dec 21.
+
+schema: 1
+
+# ---------------------------------------------------------------------------------
+# 1. What this is (every track)
+# ---------------------------------------------------------------------------------
+
+# Track ID: "ft-<model>" for post-training on a partner model, "opt-<model>" for an
+# optimization. For this project the natural choices are ft-hf (Qwen3-4B, any Hub
+# model) or ft-gemma (Gemma 4 26B-A4B).
+track: ""
+
+# Partner platforms this project also enters (modal, baseten, nebius, openrouter,
+# firecrawl, lovable, white-circle). List one only if you actually used it, and say so
+# again in the writeup's "Platforms used" section.
+partner_tracks: []
+
+# One line naming what you did.
+title: ""
+
+# What you changed, where, and why it is better.
+description: ""
+
+# The whitecircle/halo competition-branch commit your work starts from: 40 lowercase
+# hex characters. competition/setup.sh writes it for you.
+base_commit: ""
+
+# ---------------------------------------------------------------------------------
+# 2. How to run it (every track)
+# ---------------------------------------------------------------------------------
+# The judges run ONE command from a clean checkout on the public Halo image, on a single
+# node, twice on the base commit and twice on yours, inside 30 minutes. No tokens, no
+# installs, public models and data only, logging off (--report_to=none).
+run:
+  command: ""      # e.g. "bash run_train.sh"
+  config: ""       # e.g. "configs/grpo_qwen3_4b_template.yaml"
+  gpus: 1          # 1 to 8, one node
+  hardware: ""     # H100 | H200 | B200 | B300 | RTX 6000 PRO
+  minutes: null    # how long the command takes on that hardware
+
+# ---------------------------------------------------------------------------------
+# 3. What you measured (every track)
+# ---------------------------------------------------------------------------------
+# For post-training, measure the base model and your post-trained model with the same
+# eval command, seeds and data. At least 3 repeats per side.
+result:
+  metric: ""        # e.g. "task success on held-out invoices" or "exact match"
+  unit: ""
+  baseline: null    # the base model's number
+  value: null       # your model's number
+  repeats: null     # at least 3
+  seed: null
+  conditions: ""    # evaluation settings that fix the number
+  points: []        # - {label: "held-out 200", baseline: 0.41, value: 0.63}
+
+# ---------------------------------------------------------------------------------
+# 4. Optimization tracks (opt-* only) -- leave empty for a post-training entry
+# ---------------------------------------------------------------------------------
+optimization:
+  category: ""      # data-processing | tokenization | sft-step-time | async-rl | weight-sync | other
+  dataset: ""
+  subset: ""
+  dataset_reason: ""
+  post: ""          # address of your post on X
+
+# ---------------------------------------------------------------------------------
+# 5. Post-training tracks (ft-* only)
+# ---------------------------------------------------------------------------------
+finetune:
+  checkpoint: ""       # HuggingFace repo with the checkpoint or adapter; public by the final submission
+  recipe: ""           # e.g. "configs/grpo_qwen3_4b_template.yaml"
+  command: ""          # the exact training command; its seed goes in result.seed
+  dataset: ""          # where the FULL training dataset is, on HuggingFace
+  dataset_code: ""     # path of the code that generated it, e.g. "src/build_dataset.py"
+  generated_with: []   # models that generated the data, each as "<service>: <model>"
+  eval_command: ""     # ONE command that scores a model; run on the base model and yours, 3 seeds
+  eval_data: ""        # where the eval data is
+  post: ""             # address of your post on X about the fine-tune
+
+# ---------------------------------------------------------------------------------
+# 6. Best-use tracks (only if partner_tracks is not empty)
+# ---------------------------------------------------------------------------------
+partner:
+  used: ""
+  url: ""
+  video: ""
+
+# ---------------------------------------------------------------------------------
+# 7. Which submission is judged, and the rest (every track)
+# ---------------------------------------------------------------------------------
+# The last commit your public fork holds at the cutoff is the one judged, and it has to
+# carry final_review: true, which also makes `writeup` required.
+final_review: false
+
+# Session logs of the coding agents you worked with. Scan for secrets first
+# (trufflehog filesystem ./trajectories), then upload the archive and list it here.
+trajectories: []
+
+builds_on: []     # anyone else's published work reused, with links; you are credited only for what you add
+writeup: ""       # HuggingFace Space or Lovable URL, open without signing in
+artifacts: []     # paths with logs, traces or profiles
+agents: []        # - {name: "Claude Code", model: "..."}
+notes: ""         # anything else the judges should know
+limitations: ""   # where it does not help, what it costs, what you did not test
+
+# The exact model, by Hub ID. Every value here is a quoted string.
+extra: {}         # e.g. {model: "Qwen/Qwen3-4B-Instruct-2507"}
